@@ -40,6 +40,66 @@
     ]
   },
   {
+    "objectID": "enseignant.html",
+    "href": "enseignant.html",
+    "title": "L’enseignant",
+    "section": "",
+    "text": "Formation\nAboubacar HEMA est statisticien, data scientist et développeur de logiciels. Il est Research Analyst à l’IFPRI, au sein de l’unité Development Strategies and Governance, où ses travaux portent sur les systèmes alimentaires, la sécurité alimentaire et la gouvernance en Afrique de l’Ouest et au Sahel. Ancien élève de l’ENSAE Pierre Ndiaye, il enseigne ce cours de statistique exploratoire spatiale aux étudiants d’ISEP3.",
+    "crumbs": [
+      "L'enseignant"
+    ]
+  },
+  {
+    "objectID": "enseignant.html#formation",
+    "href": "enseignant.html#formation",
+    "title": "L’enseignant",
+    "section": "",
+    "text": "ENSAE Pierre Ndiaye (École nationale de la statistique et de l’analyse économique), Dakar.\nMicroMasters en statistique et science des données, Massachusetts Institute of Technology (MIT).\nLicence 3 en informatique, Université de Ouagadougou (Burkina Faso).",
+    "crumbs": [
+      "L'enseignant"
+    ]
+  },
+  {
+    "objectID": "enseignant.html#parcours",
+    "href": "enseignant.html#parcours",
+    "title": "L’enseignant",
+    "section": "Parcours",
+    "text": "Parcours\n\n\n\nTableau 1: Parcours professionnel\n\n\n\n\n\n\n\n\n\nInstitution\nFonction\n\n\n\n\nInstitut international de recherche sur les politiques alimentaires (IFPRI)\nResearch Analyst, unité Development Strategies and Governance\n\n\nOrganisation internationale pour les migrations (OIM)\nAnalyste de données : enquêtes de santé mentale et de soutien psychosocial (MHPSS) et enquêtes finales au Sénégal, en Guinée, au Nigeria et en Gambie\n\n\nInstitut sénégalais de recherches agricoles (ISRA-BAME)\nStatisticien\n\n\nConsortium pour la recherche économique et sociale (CRES)\nStatisticien : conception, collecte et analyse d’enquêtes auprès des ménages\n\n\nCentre de coopération internationale en recherche agronomique pour le développement (CIRAD)\nDéveloppeur R : paquet sdmApp",
+    "crumbs": [
+      "L'enseignant"
+    ]
+  },
+  {
+    "objectID": "enseignant.html#travaux-en-lien-avec-le-cours",
+    "href": "enseignant.html#travaux-en-lien-avec-le-cours",
+    "title": "L’enseignant",
+    "section": "Travaux en lien avec le cours",
+    "text": "Travaux en lien avec le cours\nPlusieurs travaux de l’enseignant mobilisent directement les outils du cours : données spatiales, indicateurs construits par unité géographique, diffusion d’un phénomène dans l’espace, applications interactives.\n\nDiffusion spatiale des conflits. Political violence in the G5 Sahel countries. Conflict diffusion indicator: methodology and implementation (avec W. Marivoet, 2025) : un indicateur de diffusion de la violence politique dans l’espace et le temps, avec son code ouvert (notice, code).\nChocs et stratégies d’adaptation des ménages. How did households in Mali cope with covariate shocks between 2018 and 2023? Exploration of a unique dataset (avec W. Marivoet, 2024) : onze vagues d’enquêtes auprès des ménages croisées avec des indicateurs de chocs, qui varient selon les lieux et les années (notice).\nSystèmes alimentaires. Food system institutional mapping and capacity assessment in Niger (IFPRI Discussion Paper 2355, 2025, avec des coauteurs) (notice).\nÉvaluation de programmes. Cost–benefit analysis of WFP’s integrated resilience programme in Chad (2018–2023) (2026, avec des coauteurs) (notice).",
+    "crumbs": [
+      "L'enseignant"
+    ]
+  },
+  {
+    "objectID": "enseignant.html#logiciel",
+    "href": "enseignant.html#logiciel",
+    "title": "L’enseignant",
+    "section": "Logiciel",
+    "text": "Logiciel\nsdmApp (avec B. Ndao, L. Leroux et A. A. Diouf) est une application Shiny qui permet à des utilisateurs de R non spécialistes de modéliser la distribution d’espèces à partir de rasters et de points d’occurrence, avec une option de validation croisée par blocs spatiaux : la même idée que la validation spatiale du chapitre 6. Le paquet a été publié sur le CRAN en 2021 (version 0.0.2) puis archivé ; le code reste disponible sur GitHub.",
+    "crumbs": [
+      "L'enseignant"
+    ]
+  },
+  {
+    "objectID": "enseignant.html#contacter-lenseignant",
+    "href": "enseignant.html#contacter-lenseignant",
+    "title": "L’enseignant",
+    "section": "Contacter l’enseignant",
+    "text": "Contacter l’enseignant\n\n\n\n\n\n\nAstuceUne question sur le cours ?\n\n\n\n\nQuestion sur un TP, le projet ou le dépôt : ouvrez une issue dans le dépôt de la promotion (ou dans votre dépôt tp-pays) : la réponse profite à toute la classe.\nQuestion personnelle (absence, note, situation particulière) : adressez-vous à l’enseignant en séance ou par courriel.\n\n\n\nSources : profil IFPRI et site personnel de l’enseignant, notices CGSpace et RePEc, CRAN ; consultés le 13 décembre 2026.",
+    "crumbs": [
+      "L'enseignant"
+    ]
+  },
+  {
     "objectID": "ch1.html",
     "href": "ch1.html",
     "title": "1  Conséquences de l’introduction de l’espace dans l’analyse économique",
