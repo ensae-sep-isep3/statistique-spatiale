@@ -1274,7 +1274,7 @@
     "href": "tp.html#rendre-un-tp",
     "title": "Travaux pratiques",
     "section": "Rendre un TP",
-    "text": "Rendre un TP\nChaque étudiant dispose d’un dépôt de rendu privé dans l’organisation GitHub du cours ; la marche à suivre est dans le fichier FAQ.md du dépôt de la classe.",
+    "text": "Rendre un TP\nChaque étudiant dispose d’un dépôt privé tp-pays-&lt;pays&gt; dans l’organisation GitHub du cours : il y refait les TP1 à TP7 sur le pays qui lui est attribué, avec un logiciel imposé pour chaque TP, et y dépose tous ses rendus (TP notés, TP8, TP9, projet). La marche à suivre est dans le README de ce dépôt et dans le fichier FAQ.md du dépôt de la classe.",
     "crumbs": [
       "Pratiquer",
       "Travaux pratiques"
