@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Cartographie et données géographiques – Statistique exploratoire spatiale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch4.html" rel="next">
+<link href="./ch2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f995b1373103c555eae3fdcb9dedd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch3.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Statistique exploratoire spatiale</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./avant_propos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Le cours</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux dirigés</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 · L’espace dans l’analyse économique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 · Techniques exploratoires spatiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 · Cartographie et données géographiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 · Matrices de voisinage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 · Autocorrélation spatiale</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pratiquer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aide_memoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aide-mémoire R et Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ressources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ressources à télécharger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#repérer-un-lieu-sur-la-terre" id="toc-repérer-un-lieu-sur-la-terre" class="nav-link active" data-scroll-target="#repérer-un-lieu-sur-la-terre"><span class="header-section-number">3.1</span> Repérer un lieu sur la Terre</a>
+  <ul class="collapse">
+  <li><a href="#géoïde-ellipsoïde-et-datum" id="toc-géoïde-ellipsoïde-et-datum" class="nav-link" data-scroll-target="#géoïde-ellipsoïde-et-datum">Géoïde, ellipsoïde et datum</a></li>
+  <li><a href="#coordonnées-géographiques" id="toc-coordonnées-géographiques" class="nav-link" data-scroll-target="#coordonnées-géographiques">Coordonnées géographiques</a></li>
+  </ul></li>
+  <li><a href="#projections-cartographiques" id="toc-projections-cartographiques" class="nav-link" data-scroll-target="#projections-cartographiques"><span class="header-section-number">3.2</span> Projections cartographiques</a>
+  <ul class="collapse">
+  <li><a href="#aucune-projection-ne-conserve-tout" id="toc-aucune-projection-ne-conserve-tout" class="nav-link" data-scroll-target="#aucune-projection-ne-conserve-tout">Aucune projection ne conserve tout</a></li>
+  <li><a href="#mercator" id="toc-mercator" class="nav-link" data-scroll-target="#mercator">Mercator</a></li>
+  <li><a href="#utm-mercator-transverse-universelle" id="toc-utm-mercator-transverse-universelle" class="nav-link" data-scroll-target="#utm-mercator-transverse-universelle">UTM : Mercator transverse universelle</a></li>
+  <li><a href="#lambert-conique-conforme-et-albers" id="toc-lambert-conique-conforme-et-albers" class="nav-link" data-scroll-target="#lambert-conique-conforme-et-albers">Lambert conique conforme et Albers</a></li>
+  <li><a href="#les-codes-epsg-utiles-au-sénégal" id="toc-les-codes-epsg-utiles-au-sénégal" class="nav-link" data-scroll-target="#les-codes-epsg-utiles-au-sénégal">Les codes EPSG utiles au Sénégal</a></li>
+  <li><a href="#mesurer-une-surface-le-système-compte" id="toc-mesurer-une-surface-le-système-compte" class="nav-link" data-scroll-target="#mesurer-une-surface-le-système-compte">Mesurer une surface : le système compte</a></li>
+  </ul></li>
+  <li><a href="#les-sig-mode-vecteur-et-mode-raster" id="toc-les-sig-mode-vecteur-et-mode-raster" class="nav-link" data-scroll-target="#les-sig-mode-vecteur-et-mode-raster"><span class="header-section-number">3.3</span> Les SIG : mode vecteur et mode raster</a>
+  <ul class="collapse">
+  <li><a href="#pixels-mixtes-et-statistique-zonale" id="toc-pixels-mixtes-et-statistique-zonale" class="nav-link" data-scroll-target="#pixels-mixtes-et-statistique-zonale">Pixels mixtes et statistique zonale</a></li>
+  <li><a href="#rééchantillonner-sans-fabriquer-de-valeurs" id="toc-rééchantillonner-sans-fabriquer-de-valeurs" class="nav-link" data-scroll-target="#rééchantillonner-sans-fabriquer-de-valeurs">Rééchantillonner sans fabriquer de valeurs</a></li>
+  </ul></li>
+  <li><a href="#formats-et-sources-de-données" id="toc-formats-et-sources-de-données" class="nav-link" data-scroll-target="#formats-et-sources-de-données"><span class="header-section-number">3.4</span> Formats et sources de données</a></li>
+  <li><a href="#images-satellitaires-et-google-earth-engine" id="toc-images-satellitaires-et-google-earth-engine" class="nav-link" data-scroll-target="#images-satellitaires-et-google-earth-engine"><span class="header-section-number">3.5</span> Images satellitaires et Google Earth Engine</a>
+  <ul class="collapse">
+  <li><a href="#client-et-serveur-lévaluation-différée" id="toc-client-et-serveur-lévaluation-différée" class="nav-link" data-scroll-target="#client-et-serveur-lévaluation-différée">Client et serveur : l’évaluation différée</a></li>
+  <li><a href="#de-limage-à-lindicateur-filtrer-appliquer-réduire-exporter" id="toc-de-limage-à-lindicateur-filtrer-appliquer-réduire-exporter" class="nav-link" data-scroll-target="#de-limage-à-lindicateur-filtrer-appliquer-réduire-exporter">De l’image à l’indicateur : filtrer, appliquer, réduire, exporter</a></li>
+  </ul></li>
+  <li><a href="#une-donnée-modélisée-se-lit-avec-esprit-critique" id="toc-une-donnée-modélisée-se-lit-avec-esprit-critique" class="nav-link" data-scroll-target="#une-donnée-modélisée-se-lit-avec-esprit-critique"><span class="header-section-number">3.6</span> Une donnée modélisée se lit avec esprit critique</a></li>
+  <li><a href="#code-minimal" id="toc-code-minimal" class="nav-link" data-scroll-target="#code-minimal"><span class="header-section-number">3.7</span> Code minimal</a></li>
+  <li><a href="#testez-vous" id="toc-testez-vous" class="nav-link" data-scroll-target="#testez-vous"><span class="header-section-number">3.8</span> Testez-vous</a></li>
+  <li><a href="#réponses" id="toc-réponses" class="nav-link" data-scroll-target="#réponses"><span class="header-section-number">3.9</span> Réponses</a></li>
+  <li><a href="#bibliographie-commentée" id="toc-bibliographie-commentée" class="nav-link" data-scroll-target="#bibliographie-commentée"><span class="header-section-number">3.10</span> Bibliographie commentée</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch3.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch3" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Objectifs du chapitre.</strong> Savoir repérer un lieu sur la Terre (ellipsoïde, datum, coordonnées) ; choisir une projection selon ce que l’on mesure ; reconnaître les deux modes de représentation d’un SIG (vecteur, raster) et les formats de fichiers ; passer d’une image à un indicateur par unité administrative (statistique zonale, Google Earth Engine) ; lire une donnée modélisée avec esprit critique.</p>
+<p><strong>Lien avec les chapitres précédents.</strong> Les chapitres 1 et 2 ont utilisé des distances entre centroïdes, des superficies et des moyennes par département sans dire comment on les obtient. Ce chapitre ouvre la « boîte noire » : chacun de ces chiffres dépend d’un système de coordonnées et d’une règle d’agrégation des pixels.</p>
+<section id="repérer-un-lieu-sur-la-terre" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="repérer-un-lieu-sur-la-terre"><span class="header-section-number">3.1</span> Repérer un lieu sur la Terre</h2>
+<section id="géoïde-ellipsoïde-et-datum" class="level3">
+<h3 class="anchored" data-anchor-id="géoïde-ellipsoïde-et-datum">Géoïde, ellipsoïde et datum</h3>
+<p>La Terre n’est pas une sphère. Sa forme physique, le <strong>géoïde</strong> (la surface équipotentielle de la pesanteur qui prolonge le niveau moyen des mers), est irrégulière. On l’approche par un <strong>ellipsoïde de révolution</strong>, défini par son demi-grand axe <span class="math inline">\(a\)</span> et son aplatissement <span class="math inline">\(f = (a-b)/a\)</span>, où <span class="math inline">\(b\)</span> est le demi-petit axe. Pour l’ellipsoïde du système WGS 84, utilisé par le GPS, <span class="math inline">\(a\)</span> = 6 378 137 m et <span class="math inline">\(1/f\)</span> = 298,257224, d’où <span class="math inline">\(b \approx\)</span> 6 356 752,3 m et un carré de l’excentricité <span class="math inline">\(e^2 = 2f - f^2 \approx\)</span> 0,00669.</p>
+<p>Un <strong>datum géodésique</strong> (système géodésique) fixe un ellipsoïde <strong>et</strong> sa position par rapport à la Terre (origine, orientation). Le même point a des coordonnées différentes dans deux datums. Au Sénégal, les cartes anciennes de l’IGN utilisent le datum <strong>Yoff</strong> (ellipsoïde de Clarke 1880, EPSG:4310) ; les données récentes, dont toutes celles du cours, sont en <strong>WGS 84</strong>. Superposer deux couches dans des datums différents sans transformation produit des décalages qui se comptent en dizaines, voire en centaines de mètres.</p>
+</section>
+<section id="coordonnées-géographiques" class="level3">
+<h3 class="anchored" data-anchor-id="coordonnées-géographiques">Coordonnées géographiques</h3>
+<p>Un point est repéré par sa <strong>latitude</strong> <span class="math inline">\(\varphi\)</span> (angle avec le plan de l’équateur, positive au nord) et sa <strong>longitude</strong> <span class="math inline">\(\lambda\)</span> (angle avec le méridien de Greenwich, négative à l’ouest). Le Sénégal s’étend de 12,31° à 16,69° de latitude nord et de 11,35° à 17,53° de longitude ouest.</p>
+<p>Les degrés ne sont pas des unités de longueur. Sur l’ellipsoïde, le rayon de courbure dans le premier vertical est <span class="math inline">\(N(\varphi) = a / \sqrt{1 - e^2 \sin^2\varphi}\)</span>, et la longueur d’un degré de longitude (un arc de parallèle) vaut <span id="eq-c3-deglon"><span class="math display">\[
+L_\lambda(\varphi) = \frac{\pi}{180}\, N(\varphi) \cos\varphi \;\approx\; 111{,}32 \cos\varphi \ \text{km},
+\tag{3.1}\]</span></span> l’approximation correspondant à une sphère de rayon <span class="math inline">\(a\)</span>. Au Sénégal, un degré de longitude vaut donc de 106,7 km au nord à 108,8 km au sud (contre 111,3 km à l’équateur), alors qu’un degré de latitude vaut environ 110,6 km. Une distance euclidienne calculée en degrés traite ces deux longueurs comme égales : elle est fausse, et une « surface » en degrés carrés n’a pas de sens physique.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : calculer en degrés">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : calculer en degrés
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un fichier en EPSG:4326 donne des coordonnées en degrés. <code>st_area()</code> (R, avec s2) calcule correctement sur l’ellipsoïde, mais <code>dep.area</code> (geopandas) ou une distance euclidienne entre centroïdes renvoient des degrés carrés ou des degrés, sans signification (geopandas émet un avertissement). Premier réflexe devant un fichier : afficher son système de coordonnées.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="projections-cartographiques" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="projections-cartographiques"><span class="header-section-number">3.2</span> Projections cartographiques</h2>
+<section id="aucune-projection-ne-conserve-tout" class="level3">
+<h3 class="anchored" data-anchor-id="aucune-projection-ne-conserve-tout">Aucune projection ne conserve tout</h3>
+<p>Une <strong>projection</strong> est une application <span class="math inline">\((\varphi, \lambda) \mapsto (x, y)\)</span> de l’ellipsoïde vers le plan. Le <em>theorema egregium</em> de Gauss implique qu’aucune ne conserve toutes les longueurs : la sphère et le plan n’ont pas la même courbure. On mesure la déformation en un point par les <strong>facteurs d’échelle</strong> <span class="math inline">\(h\)</span> le long du méridien et <span class="math inline">\(k\)</span> le long du parallèle (rapport entre longueur sur la carte et longueur sur l’ellipsoïde, à l’échelle près). On distingue trois familles.</p>
+<ul>
+<li><strong>Conformes</strong> : <span class="math inline">\(h = k\)</span> en tout point ; les angles et la forme locale des objets sont conservés, les surfaces non. Exemples : Mercator, UTM, Lambert conique conforme.</li>
+<li><strong>Équivalentes</strong> : le produit des échelles est égal à 1 (pour des méridiens et parallèles orthogonaux sur la carte, <span class="math inline">\(h\,k = 1\)</span>) ; les surfaces sont conservées, les formes non. Exemples : Albers, Lambert azimutale équivalente.</li>
+<li><strong>Équidistantes</strong> : l’échelle est exacte le long de certaines lignes (par exemple <span class="math inline">\(h = 1\)</span> le long de tous les méridiens pour la projection équirectangulaire), ou à partir d’un point.</li>
+</ul>
+<p>Aucune projection n’est à la fois conforme et équivalente : on choisit selon ce que l’on mesure.</p>
+</section>
+<section id="mercator" class="level3">
+<h3 class="anchored" data-anchor-id="mercator">Mercator</h3>
+<p>Sur la sphère de rayon <span class="math inline">\(R\)</span>, la projection de Mercator s’écrit <span id="eq-c3-mercator"><span class="math display">\[
+x = R\,(\lambda - \lambda_0), \qquad y = R \ln \tan\Big(\frac{\pi}{4} + \frac{\varphi}{2}\Big),
+\tag{3.2}\]</span></span> avec <span class="math inline">\(\lambda, \varphi\)</span> en radians. En dérivant, <span class="math inline">\(\mathrm{d}y/\mathrm{d}\varphi = R/\cos\varphi\)</span>, alors qu’un arc de méridien mesure <span class="math inline">\(R\,\mathrm{d}\varphi\)</span> : <span class="math inline">\(h = 1/\cos\varphi\)</span>. Un arc de parallèle mesure <span class="math inline">\(R\cos\varphi\,\mathrm{d}\lambda\)</span> et devient <span class="math inline">\(R\,\mathrm{d}\lambda\)</span> : <span class="math inline">\(k = 1/\cos\varphi\)</span>. Donc <span id="eq-c3-kmerc"><span class="math display">\[
+h = k = \frac{1}{\cos\varphi}, \qquad \text{facteur de surface} = h\,k = \frac{1}{\cos^2\varphi}.
+\tag{3.3}\]</span></span> La projection est conforme, mais elle gonfle les surfaces d’un facteur qui croît avec la latitude. Au centre du Sénégal (<span class="math inline">\(\varphi \approx\)</span> 14,4°), <span class="math inline">\(1/\cos^2\varphi \approx\)</span> 1,065 : les surfaces sont gonflées d’environ 6,5 %, de 4,8 % au sud à 9,0 % au nord. Le <strong>Mercator web</strong> (« pseudo-Mercator », EPSG:3857), utilisé par les fonds de carte en ligne, applique les formules sphériques à des coordonnées WGS 84 : il n’est pas exactement conforme, et il est fait pour afficher, pas pour mesurer.</p>
+</section>
+<section id="utm-mercator-transverse-universelle" class="level3">
+<h3 class="anchored" data-anchor-id="utm-mercator-transverse-universelle">UTM : Mercator transverse universelle</h3>
+<p>La projection <strong>UTM</strong> enroule le cylindre le long d’un méridien plutôt que de l’équateur. Le globe est divisé en 60 <strong>fuseaux</strong> de 6° de longitude ; dans chacun, on applique une Mercator transverse centrée sur le méridien central <span class="math inline">\(\lambda_0\)</span>, avec un facteur d’échelle <span class="math inline">\(k_0 = 0{,}9996\)</span> sur ce méridien, une abscisse fictive de 500 000 m au méridien central et des ordonnées comptées depuis l’équateur dans l’hémisphère nord. À une distance <span class="math inline">\(x\)</span> du méridien central (en km), le facteur d’échelle vaut approximativement <span id="eq-c3-kutm"><span class="math display">\[
+k(x) \approx k_0 \Big(1 + \frac{x^2}{2R^2}\Big),
+\tag{3.4}\]</span></span> il est donc égal à 1 sur deux lignes situées à environ 180 km de part et d’autre du méridien central, inférieur à 1 entre elles et supérieur à 1 au-delà. Le Sénégal est couvert par le fuseau <strong>28 N</strong> (<span class="math inline">\(\lambda_0 = -15°\)</span>, de −18° à −12°) et, pour son extrémité orientale, par le fuseau <strong>29 N</strong> (<span class="math inline">\(\lambda_0 = -9°\)</span>). La frontière orientale est à environ 394 km du méridien central du fuseau 28 : <a href="#eq-c3-kutm" class="quarto-xref">équation&nbsp;<span>3.4</span></a> y donne <span class="math inline">\(k \approx\)</span> 1,0015, soit une surface surestimée d’environ 0,30 %. Le cours calcule tout en UTM 28 N : l’erreur, faible, est documentée ci-dessous.</p>
+</section>
+<section id="lambert-conique-conforme-et-albers" class="level3">
+<h3 class="anchored" data-anchor-id="lambert-conique-conforme-et-albers">Lambert conique conforme et Albers</h3>
+<p>Les projections <strong>coniques</strong> enroulent un cône sécant le long de deux <strong>parallèles standards</strong> <span class="math inline">\(\varphi_1\)</span> et <span class="math inline">\(\varphi_2\)</span>, où l’échelle est exacte. Elles conviennent aux pays étendus en longitude aux latitudes moyennes. Sur la sphère, la <strong>Lambert conique conforme</strong> s’écrit (Snyder, 1987) <span id="eq-c3-lambert"><span class="math display">\[
+x = \rho \sin\big(n(\lambda - \lambda_0)\big), \qquad y = \rho_0 - \rho \cos\big(n(\lambda - \lambda_0)\big),
+\qquad \rho = \frac{R\,F}{\tan^n\big(\frac{\pi}{4} + \frac{\varphi}{2}\big)},
+\tag{3.5}\]</span></span> où <span class="math inline">\(n = \dfrac{\ln(\cos\varphi_1 / \cos\varphi_2)}{\ln\big[\tan(\frac{\pi}{4}+\frac{\varphi_2}{2}) /
+\tan(\frac{\pi}{4}+\frac{\varphi_1}{2})\big]}\)</span>, <span class="math inline">\(F = \cos\varphi_1 \tan^n(\frac{\pi}{4}+\frac{\varphi_1}{2}) / n\)</span> et <span class="math inline">\(\rho_0\)</span> est la valeur de <span class="math inline">\(\rho\)</span> à la latitude d’origine. C’est la projection officielle de la France (Lambert-93, EPSG:2154). La projection <strong>conique équivalente d’Albers</strong> a la même géométrie mais conserve les surfaces ; la variante « Afrique » (ESRI:102022 ; parallèles standards 20° N et 23° S, méridien central 25° E) sert ici de référence équivalente.</p>
+</section>
+<section id="les-codes-epsg-utiles-au-sénégal" class="level3">
+<h3 class="anchored" data-anchor-id="les-codes-epsg-utiles-au-sénégal">Les codes EPSG utiles au Sénégal</h3>
+<p>Un système de coordonnées se désigne par un code du registre <strong>EPSG</strong> (European Petroleum Survey Group).</p>
+<div id="tbl-c3-epsg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c3-epsg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.1: Systèmes de coordonnées utiles au Sénégal.
+</figcaption>
+<div aria-describedby="tbl-c3-epsg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 34%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code</th>
+<th style="text-align: left;">Système</th>
+<th style="text-align: left;">Usage dans le cours</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">EPSG:4326</td>
+<td style="text-align: left;">WGS 84, coordonnées géographiques (degrés)</td>
+<td style="text-align: left;">Stockage et échange de toutes les données du cours</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EPSG:32628</td>
+<td style="text-align: left;">WGS 84 / UTM 28 N (mètres)</td>
+<td style="text-align: left;">Calcul des distances, des surfaces, des densités ; export</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EPSG:32629</td>
+<td style="text-align: left;">WGS 84 / UTM 29 N (mètres)</td>
+<td style="text-align: left;">Travail local à l’extrémité est (Bakel, Kédougou)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EPSG:3857</td>
+<td style="text-align: left;">WGS 84 / Pseudo-Mercator</td>
+<td style="text-align: left;">Affichage sur fond de carte web ; jamais pour mesurer</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">EPSG:4310 et 31028</td>
+<td style="text-align: left;">Yoff (Clarke 1880) et Yoff / UTM 28 N</td>
+<td style="text-align: left;">Données anciennes de l’IGN, à transformer</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ESRI:102022</td>
+<td style="text-align: left;">Albers équivalente, Afrique</td>
+<td style="text-align: left;">Comparaison de surfaces à l’échelle du continent</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="La règle du cours">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>La règle du cours
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Stocker en degrés (EPSG:4326) ; calculer et exporter en mètres (EPSG:32628) ; afficher, si besoin, en EPSG:3857. Reprojeter les couches une seule fois, au début de l’analyse.</p>
+</div>
+</div>
+</section>
+<section id="mesurer-une-surface-le-système-compte" class="level3">
+<h3 class="anchored" data-anchor-id="mesurer-une-surface-le-système-compte">Mesurer une surface : le système compte</h3>
+<p>Le <a href="#tbl-c3-surfaces" class="quarto-xref">tableau&nbsp;<span>3.2</span></a> calcule la superficie du Sénégal dans quatre systèmes, à partir des limites OCHA/ANAT 2024. La référence est la surface <strong>géodésique</strong>, calculée directement sur l’ellipsoïde WGS 84 (algorithme de Karney, fonction <code>geometry_area_perimeter</code> de pyproj ; <code>st_area</code> avec s2 en R donne un résultat voisin, sur la sphère).</p>
+<div id="tbl-c3-surfaces" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c3-surfaces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.2: Superficie du Sénégal selon le système de calcul. Limites OCHA/ANAT 2024.
+</figcaption>
+<div aria-describedby="tbl-c3-surfaces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 28%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Système</th>
+<th style="text-align: right;">Superficie du Sénégal (km²)</th>
+<th style="text-align: right;">Écart à la surface géodésique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Géodésique (ellipsoïde WGS 84, référence)</td>
+<td style="text-align: right;">196 795</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">UTM 28 N (EPSG:32628)</td>
+<td style="text-align: right;">196 766</td>
+<td style="text-align: right;">−0,01 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mercator web (EPSG:3857)</td>
+<td style="text-align: right;">211 017</td>
+<td style="text-align: right;">+7,23 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Albers équivalente, Afrique (ESRI:102022)</td>
+<td style="text-align: right;">196 795</td>
+<td style="text-align: right;">+0,00 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Le Mercator web gonfle la superficie de 7,23 %, ce que <a href="#eq-c3-kmerc" class="quarto-xref">équation&nbsp;<span>3.3</span></a> permettait de prévoir. L’UTM 28 N la sous-estime de 0,01 % seulement : les zones proches du méridien central (<span class="math inline">\(k &lt; 1\)</span>) et celles de l’est (<span class="math inline">\(k &gt; 1\)</span>) se compensent presque. L’Albers, équivalente, retrouve la surface géodésique. La <a href="#fig-c3-ecarts" class="quarto-xref">figure&nbsp;<span>3.1</span></a> détaille l’écart par département : en Mercator web, il va de 5,5 % (Oussouye, au sud) à 9,1 % (Dagana, au nord) et croît parallèlement à la courbe <span class="math inline">\(1/\cos^2\varphi - 1\)</span> (le décalage, inférieur à un point, vient de ce que le Mercator web applique des formules sphériques à des coordonnées de l’ellipsoïde) ; en UTM 28 N, il reste entre −0,08 % (Koungheul) et 0,21 % (Saraya, à l’est, hors du fuseau 28).</p>
+<div id="cell-fig-c3-ecarts" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-c3-ecarts" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c3-ecarts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch3_files/figure-html/fig-c3-ecarts-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c3-ecarts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Écart relatif entre la surface projetée et la surface géodésique, par département. Gauche : Mercator web, selon la latitude du centroïde ; droite : UTM 28 N, selon la longitude (trait pointillé : limite du fuseau 29). Courbes grises : formules approchées du texte.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div id="cell-fig-c3-projections" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div id="fig-c3-projections" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c3-projections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch3_files/figure-html/fig-c3-projections-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c3-projections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Les 14 régions du Sénégal dans quatre systèmes de coordonnées. Axes en degrés pour EPSG:4326, en mètres pour les autres (non gradués).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="les-sig-mode-vecteur-et-mode-raster" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="les-sig-mode-vecteur-et-mode-raster"><span class="header-section-number">3.3</span> Les SIG : mode vecteur et mode raster</h2>
+<p>Un <strong>système d’information géographique</strong> (SIG) représente le monde de deux manières.</p>
+<ul>
+<li><strong>Mode vecteur</strong> : des objets géométriques (points, lignes, polygones), chacun associé à une ligne d’une <strong>table attributaire</strong>. Les départements du cours sont des polygones (parfois des multipolygones, pour les îles). Les opérations typiques sont géométriques : intersection, union, tampon, jointure spatiale.</li>
+<li><strong>Mode raster</strong> (maillé) : une grille régulière de <strong>pixels</strong>, avec une valeur par pixel et par <strong>bande</strong>. Une grille est entièrement décrite par son origine <span class="math inline">\((x_0, y_0)\)</span> (coin haut gauche), sa résolution <span class="math inline">\((\Delta x, \Delta y)\)</span>, ses dimensions et son système de coordonnées : le centre du pixel de ligne <span class="math inline">\(r\)</span> et de colonne <span class="math inline">\(c\)</span> (numérotées à partir de 0) a pour coordonnées <span class="math inline">\(x = x_0 + (c + \tfrac12)\Delta x\)</span>, <span class="math inline">\(y = y_0 - (r + \tfrac12)\Delta y\)</span>. Une valeur conventionnelle (<em>NoData</em>) marque les pixels sans donnée.</li>
+</ul>
+<p>Passer de l’un à l’autre fixe une résolution et perd de l’information. Les données du cours combinent les deux : limites en vecteur, population à 100 m, temps d’accès à environ 1 km, pluie et paludisme à environ 5 km.</p>
+<section id="pixels-mixtes-et-statistique-zonale" class="level3">
+<h3 class="anchored" data-anchor-id="pixels-mixtes-et-statistique-zonale">Pixels mixtes et statistique zonale</h3>
+<p>Un pixel <strong>pur</strong> est entièrement contenu dans une unité ; un pixel <strong>mixte</strong> est coupé par une limite. La <strong>statistique zonale</strong> résume les pixels d’une unité <span class="math inline">\(A\)</span>. Notons <span class="math inline">\(v_p\)</span> la valeur du pixel <span class="math inline">\(p\)</span>, <span class="math inline">\(w_p\)</span> un poids éventuel (la population du pixel, ou 1) et <span class="math display">\[
+c_p = \frac{\text{aire de la partie de } p \text{ située dans } A}{\text{aire de } p} \in [0, 1]
+\]</span> la <strong>fraction de couverture</strong> du pixel par l’unité. La moyenne exacte pondérée s’écrit <span id="eq-c3-zonale"><span class="math display">\[
+\bar v_A = \frac{\sum_p c_p\, w_p\, v_p}{\sum_p c_p\, w_p},
+\tag{3.6}\]</span></span> et un total (la population de l’unité, par exemple) s’écrit <span class="math inline">\(\sum_p c_p v_p\)</span>. Le temps d’accès d’un département est <a href="#eq-c3-zonale" class="quarto-xref">équation&nbsp;<span>3.6</span></a> avec <span class="math inline">\(w_p\)</span> égal à la population du pixel ; la pluie normale, avec <span class="math inline">\(w_p = 1\)</span>. La règle simplifiée du <strong>centre du pixel</strong> remplace <span class="math inline">\(c_p\)</span> par 1 si le centre du pixel est dans <span class="math inline">\(A\)</span>, 0 sinon. Les bibliothèques <code>exactextract</code> (Python) et <code>exactextractr</code> (R) calculent les <span class="math inline">\(c_p\)</span> exactement : ce sont elles qui ont produit les tables du cours (TP2).</p>
+<div id="cell-fig-c3-pixels" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div id="fig-c3-pixels" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c3-pixels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch3_files/figure-html/fig-c3-pixels-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c3-pixels-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: Pixels mixtes : la grille de pluie normale CHIRPS (0,05°, environ 5,4 km) autour du département de Bignona (contour rouge). Gauche : fraction c_p de chaque pixel couverte par le département ; droite : pluie normale des pixels touchés.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Sur la grille de pluie, de résolution 0,05° (environ 5,4 km), la part médiane de pixels mixtes parmi les pixels touchés par un département est de 48 %, et elle dépasse la moitié dans 21 départements sur 46. Les plus petits départements de la région de Dakar ne touchent que quelques pixels, tous mixtes (Guédiawaye : 5 pixels), et aucun centre de pixel ne tombe dans Pikine : la règle du centre n’y donne aucune valeur. Pour Bignona (<a href="#fig-c3-pixels" class="quarto-xref">figure&nbsp;<span>3.3</span></a>), 71 des 218 pixels touchés sont mixtes ; la moyenne exacte vaut 1 148 mm et la règle du centre donne 1 159 mm. Sur l’ensemble des départements, l’écart absolu moyen entre les deux règles est de 1,8 mm. Le recalcul exact reproduit la table du cours à 0,05 mm près (arrondi de la table).</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : la résolution limite la précision des agrégats">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : la résolution limite la précision des agrégats
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un agrégat ne peut pas être plus fin que la grille dont il provient. Pour une petite unité couverte par quelques pixels de 5 km, la moyenne zonale dépend de la règle de traitement des pixels mixtes et décrit surtout les pixels voisins. Il faut documenter la règle, et se méfier des comparaisons entre petites unités.</p>
+</div>
+</div>
+</section>
+<section id="rééchantillonner-sans-fabriquer-de-valeurs" class="level3">
+<h3 class="anchored" data-anchor-id="rééchantillonner-sans-fabriquer-de-valeurs">Rééchantillonner sans fabriquer de valeurs</h3>
+<p>Changer la grille d’un raster (reprojection, changement de résolution) impose d’attribuer une valeur à chaque nouveau pixel à partir des anciens. Soit <span class="math inline">\((t, u) \in [0,1]^2\)</span> la position du centre du nouveau pixel entre les centres de quatre anciens pixels de valeurs <span class="math inline">\(v_{00}, v_{10}, v_{01}, v_{11}\)</span>.</p>
+<ul>
+<li><strong>Plus proche voisin</strong> : la valeur de l’ancien pixel le plus proche. Ne crée aucune valeur nouvelle : seul choix possible pour une variable de classes (occupation du sol).</li>
+<li><strong>Bilinéaire</strong> : <span class="math inline">\(v = (1-t)(1-u)\,v_{00} + t(1-u)\,v_{10} + (1-t)u\,v_{01} + tu\,v_{11}\)</span>, moyenne pondérée des quatre voisins. Adaptée aux grandeurs continues (pluie, température) ; elle lisse.</li>
+<li><strong>Cubique</strong> : un polynôme sur 16 voisins ; plus lisse, mais peut sortir de l’intervalle des valeurs.</li>
+<li><strong>Agrégation</strong> vers une grille plus grossière : <strong>somme</strong> pour un effectif (la population, qui doit se conserver), <strong>moyenne</strong> pour une grandeur intensive, <strong>mode</strong> pour des classes.</li>
+</ul>
+<p>Chaque rééchantillonnage dégrade un peu l’information : on reprojette une seule fois, au moment de l’analyse ou de l’export. C’est pourquoi la population du cours a été sommée sur la grille d’accès (environ 1 km) pour servir de poids, plutôt qu’interpolée.</p>
+</section>
+</section>
+<section id="formats-et-sources-de-données" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="formats-et-sources-de-données"><span class="header-section-number">3.4</span> Formats et sources de données</h2>
+<div id="tbl-c3-formats" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c3-formats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;3.3: Les principaux formats de fichiers spatiaux.
+</figcaption>
+<div aria-describedby="tbl-c3-formats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 39%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Format</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Contenu</th>
+<th style="text-align: left;">Limites</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Shapefile (.shp)</td>
+<td style="text-align: left;">Vecteur</td>
+<td style="text-align: left;">.shp géométries, .shx index, .dbf attributs, .prj système, .cpg encodage</td>
+<td style="text-align: left;">Plusieurs fichiers ; noms de champs de 10 caractères ; 2 Go au plus</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MapInfo MIF/MID</td>
+<td style="text-align: left;">Vecteur</td>
+<td style="text-align: left;">.mif géométries et système, .mid attributs, en texte</td>
+<td style="text-align: left;">Format ancien, encore fréquent dans les administrations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">GeoPackage (.gpkg)</td>
+<td style="text-align: left;">Vecteur et raster</td>
+<td style="text-align: left;">Une base SQLite : plusieurs couches et leur système</td>
+<td style="text-align: left;">Moins connu des anciens logiciels</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GeoJSON, KML</td>
+<td style="text-align: left;">Vecteur</td>
+<td style="text-align: left;">Texte : géométries et propriétés</td>
+<td style="text-align: left;">Volumineux ; conçus pour le web</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CSV avec coordonnées</td>
+<td style="text-align: left;">Points</td>
+<td style="text-align: left;">Latitude, longitude, attributs</td>
+<td style="text-align: left;">Système implicite ; inversions fréquentes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GeoTIFF, COG</td>
+<td style="text-align: left;">Raster</td>
+<td style="text-align: left;">Une grille par bande et son géoréférencement</td>
+<td style="text-align: left;">Volumineux sans compression</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NetCDF, HDF, GRIB, Zarr</td>
+<td style="text-align: left;">Raster multidimensionnel</td>
+<td style="text-align: left;">Des variables sur une grille et dans le temps</td>
+<td style="text-align: left;">Métadonnées à vérifier</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Trois formats suffisent au cours. Le <strong>GeoPackage</strong> réunit dans un seul fichier plusieurs couches vecteur avec leur système : c’est le format recommandé pour échanger des limites. Le <strong>GeoTIFF</strong> est une image TIFF complétée du géoréférencement (origine, résolution, code EPSG, valeur <em>NoData</em>) ; sa variante COG (<em>Cloud Optimized GeoTIFF</em>), découpée en tuiles avec des aperçus internes, se lit à distance par morceaux. Le <strong>NetCDF</strong>, suivant les conventions CF (<em>Climate and Forecast</em>), stocke des tableaux à plusieurs dimensions (ici le temps, la latitude et la longitude de la pluie CHIRPS mensuelle, 396 mois), décrits par leurs attributs (unités, valeur manquante) : on le lit avec <code>xarray</code> en Python ou <code>terra</code> en R.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : le shapefile incomplet">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : le shapefile incomplet
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un shapefile sans son fichier <code>.prj</code> n’a plus de système connu, et sans <code>.cpg</code> les accents des noms de départements peuvent être mal lus. Les fichiers se transmettent ensemble, dans une archive, ou mieux en GeoPackage.</p>
+</div>
+</div>
+<p>Les données du Sénégal viennent de sources publiques : limites OCHA et ANAT sur HDX, population WorldPop, accès aux soins et paludisme du Malaria Atlas Project, pluie CHIRPS du Climate Hazards Center, images Sentinel-2 du programme Copernicus, occupation du sol ESA WorldCover, routes et localités d’OpenStreetMap. Chaque source se cite, et sa licence se lit avant toute rediffusion (<code>03_donnees/LISEZMOI.md</code>).</p>
+</section>
+<section id="images-satellitaires-et-google-earth-engine" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="images-satellitaires-et-google-earth-engine"><span class="header-section-number">3.5</span> Images satellitaires et Google Earth Engine</h2>
+<p><strong>Google Earth Engine</strong> (Gorelick et al., 2017) est une plateforme d’analyse géospatiale dans le nuage : un catalogue de plusieurs dizaines de pétaoctets d’images et de produits (Sentinel, Landsat, CHIRPS, WorldPop…) et un calcul distribué sur les serveurs de Google, accessible par un éditeur JavaScript ou par une API Python.</p>
+<section id="client-et-serveur-lévaluation-différée" class="level3">
+<h3 class="anchored" data-anchor-id="client-et-serveur-lévaluation-différée">Client et serveur : l’évaluation différée</h3>
+<p>La notion clé est la séparation entre <strong>client</strong> et <strong>serveur</strong>. Le script, exécuté dans le navigateur ou dans Python, ne manipule pas les images : il construit la <strong>description</strong> d’un calcul. Un objet <code>ee.Image</code> ou <code>ee.FeatureCollection</code> est une référence vers un objet du serveur, pas une valeur. Le calcul n’est exécuté, par tuiles et à l’échelle demandée, que lorsqu’un résultat est réclamé : affichage (<code>print</code>, <code>Map.addLayer</code>), conversion en valeur locale (<code>getInfo()</code> en Python) ou export. C’est l’<strong>évaluation différée</strong> (<em>lazy evaluation</em>).</p>
+<p>Deux conséquences pratiques : une boucle <code>for</code> du langage client sur des objets <code>ee</code> ne fonctionne pas comme attendu (on utilise <code>map</code> côté serveur) ; et le paramètre <code>scale</code> (taille des pixels de calcul, en mètres) fixe la résolution à laquelle un résultat est calculé, donc sa valeur pour les petites unités, comme pour les pixels mixtes plus haut.</p>
+</section>
+<section id="de-limage-à-lindicateur-filtrer-appliquer-réduire-exporter" class="level3">
+<h3 class="anchored" data-anchor-id="de-limage-à-lindicateur-filtrer-appliquer-réduire-exporter">De l’image à l’indicateur : filtrer, appliquer, réduire, exporter</h3>
+<p>Le passage d’une collection d’images à une table par département suit quatre étapes.</p>
+<ol type="1">
+<li><strong>Filtrer</strong> la collection : la zone (<code>filterBounds</code>), les dates (<code>filterDate</code>), la couverture nuageuse.</li>
+<li><strong>Appliquer</strong> une fonction à chaque image (<code>map</code>) : masque des nuages, calcul d’un indice. L’indice de végétation par différence normalisée est <span class="math inline">\(\mathrm{NDVI} = (\mathrm{PIR} - \mathrm{R}) / (\mathrm{PIR} +
+\mathrm{R})\)</span>, où PIR est la réflectance dans le proche infrarouge (bande B8 de Sentinel-2) et R dans le rouge (B4) ; il varie de −1 à 1 et croît avec la densité de végétation verte.</li>
+<li><strong>Réduire</strong> : une médiane dans le temps (<code>median</code>), qui écarte les valeurs résiduelles de nuages, puis une moyenne par département (<code>reduceRegions</code>), qui est une statistique zonale.</li>
+<li><strong>Exporter</strong> la table (CSV), qui rejoint la base du cours par le code du département.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Earth Engine, éditeur JavaScript : NDVI médian de la saison des pluies 2023 par département</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> dep <span class="op">=</span> ee<span class="op">.</span><span class="fu">FeatureCollection</span>(<span class="st">'FAO/GAUL/2015/level2'</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">eq</span>(<span class="st">'ADM0_NAME'</span><span class="op">,</span> <span class="st">'Senegal'</span>))<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> s2 <span class="op">=</span> ee<span class="op">.</span><span class="fu">ImageCollection</span>(<span class="st">'COPERNICUS/S2_SR_HARMONIZED'</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filterBounds</span>(dep)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filterDate</span>(<span class="st">'2023-08-01'</span><span class="op">,</span> <span class="st">'2023-10-01'</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">.</span><span class="fu">filter</span>(ee<span class="op">.</span><span class="at">Filter</span><span class="op">.</span><span class="fu">lt</span>(<span class="st">'CLOUDY_PIXEL_PERCENTAGE'</span><span class="op">,</span> <span class="dv">40</span>))<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> ndvi <span class="op">=</span> s2<span class="op">.</span><span class="fu">map</span>(<span class="kw">function</span> (img) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> img<span class="op">.</span><span class="fu">normalizedDifference</span>([<span class="st">'B8'</span><span class="op">,</span> <span class="st">'B4'</span>])<span class="op">.</span><span class="fu">rename</span>(<span class="st">'NDVI'</span>)<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>})<span class="op">.</span><span class="fu">median</span>()<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">var</span> tab <span class="op">=</span> ndvi<span class="op">.</span><span class="fu">reduceRegions</span>({<span class="dt">collection</span><span class="op">:</span> dep<span class="op">,</span> <span class="dt">reducer</span><span class="op">:</span> ee<span class="op">.</span><span class="at">Reducer</span><span class="op">.</span><span class="fu">mean</span>()<span class="op">,</span> <span class="dt">scale</span><span class="op">:</span> <span class="dv">100</span>})<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>Export<span class="op">.</span><span class="at">table</span><span class="op">.</span><span class="fu">toDrive</span>({<span class="dt">collection</span><span class="op">:</span> tab<span class="op">,</span> <span class="dt">description</span><span class="op">:</span> <span class="st">'ndvi_departements_2023'</span><span class="op">,</span> <span class="dt">fileFormat</span><span class="op">:</span> <span class="st">'CSV'</span>})<span class="op">;</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Les limites GAUL 2015 de la FAO servent à apprendre ; pour un produit officiel, on importe les limites OCHA/ANAT du cours comme <em>asset</em>. La version complète du TP4, avec un masque de nuages, est dans <code>04_TP/TP4</code>.</p>
+</section>
+</section>
+<section id="une-donnée-modélisée-se-lit-avec-esprit-critique" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="une-donnée-modélisée-se-lit-avec-esprit-critique"><span class="header-section-number">3.6</span> Une donnée modélisée se lit avec esprit critique</h2>
+<p>Le taux de parasitémie à <em>P. falciparum</em> (PfPR) du Malaria Atlas Project n’est pas une mesure : c’est la prédiction d’un modèle géostatistique ajusté sur des enquêtes de prévalence et des covariables environnementales. La <a href="#fig-c3-paludisme" class="quarto-xref">figure&nbsp;<span>3.4</span></a> compare 2000 et 2022.</p>
+<div id="cell-fig-c3-paludisme" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div id="fig-c3-paludisme" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c3-paludisme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch3_files/figure-html/fig-c3-paludisme-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c3-paludisme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.4: Prévalence du paludisme modélisée par le Malaria Atlas Project (PfPR, 2-10 ans, %), moyenne par département, 2000 et 2022 ; classes en seuils naturels, propres à chaque carte.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>En 2000, les valeurs les plus fortes sont au sud et au sud-est : Goudomp (40 %), Salémata (40 %), Nioro du Rip (39 %). En 2022, les niveaux sont très bas partout (moyenne des départements : 21,9 % en 2000, 3,0 % en 2022) et le classement s’inverse en partie : Saraya (5,0 %), Louga (4,8 %), Dagana (4,2 %), le nord en tête. La corrélation de rang de Spearman entre les deux années n’est que de 0,31. Ce classement de 2022 contredit les données du Programme national de lutte contre le paludisme, qui placent l’incidence la plus forte à Kédougou, Tambacounda et Kolda.</p>
+<p>Ce que ces cartes montrent : les sorties d’un modèle, version 202406. Ce qu’elles ne montrent pas : une mesure de la prévalence, ni son incertitude (les intervalles de prédiction, souvent larges là où les enquêtes sont rares, ne sont pas dans les fichiers diffusés). Des valeurs très faibles peuvent aussi être dominées par le bruit du modèle, ce qui rend leur classement fragile. Les données d’accès aux soins appellent la même prudence : elles résultent d’un modèle de déplacement, et 12 % des pixels du département de Dakar ont été comblés par interpolation. C’est pourquoi le cours utilise le paludisme pour un exercice de lecture critique et non comme variable d’analyse principale.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Stocker en degrés, mesurer en mètres : EPSG:4326 puis EPSG:32628 ; le Mercator web gonfle les surfaces de <span class="math inline">\(1/\cos^2\varphi\)</span>, environ 7 % au Sénégal.</li>
+<li>Conforme ou équivalente : aucune projection ne conserve à la fois les angles et les surfaces.</li>
+<li>Vecteur ou raster : la question décide ; la résolution et la règle des pixels mixtes limitent la précision des agrégats (<span class="math inline">\(\bar v_A = \sum c_p w_p v_p / \sum c_p w_p\)</span>).</li>
+<li>Earth Engine décrit un calcul : filtrer, appliquer, réduire, exporter.</li>
+<li>Une donnée modélisée est une estimation : on la confronte à d’autres sources avant de l’interpréter.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="code-minimal" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="code-minimal"><span class="header-section-number">3.7</span> Code minimal</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf); <span class="fu">library</span>(terra); <span class="fu">library</span>(exactextractr)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>pays <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"03_donnees/limites/senegal_limites_2024.gpkg"</span>, <span class="at">layer =</span> <span class="st">"pays"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dep  <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"03_donnees/limites/senegal_limites_2024.gpkg"</span>, <span class="at">layer =</span> <span class="st">"departements"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">st_crs</span>(dep)<span class="sc">$</span>epsg                                  <span class="co"># 4326 : des degrés</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">st_area</span>(pays)) <span class="sc">/</span> <span class="fl">1e6</span>                          <span class="co"># sur l'ellipsoïde (s2)</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (crs <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">32628</span>, <span class="dv">3857</span>)) <span class="fu">print</span>(<span class="fu">st_area</span>(<span class="fu">st_transform</span>(pays, crs)) <span class="sc">/</span> <span class="fl">1e6</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>pluie <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"03_donnees/rasters/pluie_normale_1991_2020.tif"</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">res</span>(pluie); <span class="fu">crs</span>(pluie, <span class="at">describe =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>dep<span class="sc">$</span>pluie <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(pluie, dep, <span class="st">"mean"</span>)    <span class="co"># moyenne pondérée par c_p</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Moyenne pondérée par la population (grilles alignées) :</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>acc <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"03_donnees/rasters/acces_soins_pied_2020.tif"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>pop <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">"03_donnees/rasters/population_2020_grille_acces.tif"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>dep<span class="sc">$</span>acces <span class="ot">&lt;-</span> <span class="fu">exact_extract</span>(acc, dep, <span class="st">"weighted_mean"</span>, <span class="at">weights =</span> pop)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd, rasterio</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pyproj <span class="im">import</span> Geod</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> exactextract <span class="im">import</span> exact_extract</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>lim <span class="op">=</span> <span class="st">"03_donnees/limites/senegal_limites_2024.gpkg"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>pays <span class="op">=</span> gpd.read_file(lim, layer<span class="op">=</span><span class="st">"pays"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>dep <span class="op">=</span> gpd.read_file(lim, layer<span class="op">=</span><span class="st">"departements"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(dep.crs)                                     <span class="co"># EPSG:4326 : des degrés</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>geod <span class="op">=</span> Geod(ellps<span class="op">=</span><span class="st">"WGS84"</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">abs</span>(geod.geometry_area_perimeter(pays.geometry.iloc[<span class="dv">0</span>])[<span class="dv">0</span>]) <span class="op">/</span> <span class="fl">1e6</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> crs <span class="kw">in</span> (<span class="dv">32628</span>, <span class="dv">3857</span>, <span class="st">"ESRI:102022"</span>):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(crs, pays.to_crs(crs).area.iloc[<span class="dv">0</span>] <span class="op">/</span> <span class="fl">1e6</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>tif <span class="op">=</span> <span class="st">"03_donnees/rasters/pluie_normale_1991_2020.tif"</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> rasterio.<span class="bu">open</span>(tif) <span class="im">as</span> r:</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(r.crs, r.res, r.bounds, r.nodata)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>dep[<span class="st">"pluie"</span>] <span class="op">=</span> exact_extract(tif, dep, <span class="st">"mean"</span>, output<span class="op">=</span><span class="st">"pandas"</span>)[<span class="st">"mean"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="testez-vous" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="testez-vous"><span class="header-section-number">3.8</span> Testez-vous</h2>
+<ol type="1">
+<li><strong>Petit calcul.</strong> Quelle est la longueur approximative d’un degré de longitude à Saint-Louis (<span class="math inline">\(\varphi \approx 16°\)</span>) ? Quelle erreur commet-on sur une distance est-ouest de 1° si on la prend égale à 111 km ?</li>
+<li><strong>QCM.</strong> La projection de Mercator est : (a) équivalente ; (b) conforme ; (c) équidistante le long des parallèles ; (d) conforme et équivalente au voisinage de l’équateur seulement.</li>
+<li><strong>Petit calcul.</strong> À partir de <a href="#eq-c3-kmerc" class="quarto-xref">équation&nbsp;<span>3.3</span></a>, de combien le Mercator gonfle-t-il les surfaces à 60° de latitude ? Pourquoi le Groenland paraît-il aussi grand que l’Afrique sur les fonds de carte web ?</li>
+<li><strong>Vrai ou faux ?</strong> Calculer la superficie des départements de Kédougou en UTM 28 N plutôt qu’en UTM 29 N change le résultat de plusieurs pour cent.</li>
+<li><strong>Statistique zonale.</strong> Un département est couvert par trois pixels de temps d’accès : (60 min, population 1 000, couverture 1), (120 min, 500, 0,4), (30 min, 4 000, 0,25). Calculez le temps d’accès moyen pondéré par la population, puis la valeur obtenue par la règle du centre si seul le premier pixel a son centre dans le département.</li>
+<li><strong>Rééchantillonnage.</strong> Quelle méthode utiliser pour passer la carte d’occupation du sol ESA WorldCover (10 m) à 100 m ? Et la population WorldPop de 100 m à 1 km ?</li>
+<li><strong>Earth Engine.</strong> Pourquoi <code>print(ndvi)</code> affiche-t-il une description et non des valeurs ? Quand le calcul est-il effectivement réalisé ?</li>
+<li><strong>Esprit critique.</strong> Un rapport écrit : « En 2022, le paludisme est le plus élevé dans le département de Saraya ». Reformulez la phrase de manière correcte.</li>
+</ol>
+</section>
+<section id="réponses" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="réponses"><span class="header-section-number">3.9</span> Réponses</h2>
+<ol type="1">
+<li><span class="math inline">\(111{,}32 \times \cos 16° \approx 107{,}0\)</span> km. Prendre 111 km surestime la distance d’environ 4 km, soit près de 4 %.</li>
+<li><strong>(b).</strong> <span class="math inline">\(h = k = 1/\cos\varphi\)</span> : conforme, ni équivalente ni équidistante (sauf l’échelle exacte le long de l’équateur).</li>
+<li><span class="math inline">\(1/\cos^2 60° = 4\)</span> : les surfaces sont multipliées par 4. Le Groenland, au-delà de 60° N, est très agrandi, alors que l’Afrique, centrée sur l’équateur, ne l’est presque pas ; en réalité, l’Afrique est environ quatorze fois plus étendue.</li>
+<li><strong>Faux.</strong> Kédougou est à environ 3° du méridien central du fuseau 28 : le facteur d’échelle y reste inférieur à 1,0015 (<a href="#eq-c3-kutm" class="quarto-xref">équation&nbsp;<span>3.4</span></a>), d’où un écart de surface de quelques dixièmes de pour cent au plus. Dans la <a href="#fig-c3-ecarts" class="quarto-xref">figure&nbsp;<span>3.1</span></a>, l’écart maximal en UTM 28 N est de 0,21 %.</li>
+<li>Poids <span class="math inline">\(c_p w_p\)</span> : 1 000, 200, 1 000. Moyenne : <span class="math inline">\((60 \times 1000 + 120 \times 200 + 30 \times 1000) / 2200 =
+114\,000 / 2200 \approx 51{,}8\)</span> min. Règle du centre : 60 min. Les pixels mixtes changent ici le résultat de plus de 8 minutes.</li>
+<li>WorldCover : agrégation par la <strong>classe majoritaire</strong> (mode), ou plus proche voisin ; jamais une moyenne de codes de classe. WorldPop : <strong>somme</strong> des 100 pixels de 100 m qui composent chaque pixel de 1 km, pour conserver le nombre d’habitants.</li>
+<li><code>ndvi</code> est une référence vers un calcul décrit, pas une image calculée. Le calcul est exécuté sur les serveurs lorsqu’un résultat est demandé : affichage d’une carte, extraction de valeurs (<code>getInfo</code>, réduction affichée) ou export ; c’est l’évaluation différée.</li>
+<li>Par exemple : « Selon les estimations modélisées du Malaria Atlas Project (version 202406), le taux de parasitémie moyen de 2022 est le plus élevé à Saraya, avec un niveau très faible (5,0 %) ; ce classement, sans intervalle d’incertitude, diffère des données du programme national et doit être confronté à celles-ci. »</li>
+</ol>
+</section>
+<section id="bibliographie-commentée" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="bibliographie-commentée"><span class="header-section-number">3.10</span> Bibliographie commentée</h2>
+<ul>
+<li><strong>Snyder, J. P. (1987).</strong> <em>Map Projections: A Working Manual</em>. USGS Professional Paper 1395. Toutes les formules de projection, sphériques et ellipsoïdales, avec des exemples numériques ; la référence.</li>
+<li><strong>Iliffe, J., et Lott, R. (2008).</strong> <em>Datums and Map Projections</em>, 2e édition. Whittles. Une introduction claire aux datums et aux transformations entre systèmes.</li>
+<li><strong>Pebesma, E., et Bivand, R. (2023).</strong> <em>Spatial Data Science, with Applications in R</em>. CRC Press. Chapitres 2 (coordonnées), 4 (sphère et s2), 7 (rasters et cubes de données).</li>
+<li><strong>Gorelick, N., et al.&nbsp;(2017).</strong> Google Earth Engine: Planetary-scale geospatial analysis for everyone. <em>Remote Sensing of Environment</em>, 202, 18-27. L’architecture client-serveur et l’évaluation différée.</li>
+<li><strong>Weiss, D. J., et al.&nbsp;(2020).</strong> Global maps of travel time to healthcare facilities. <em>Nature Medicine</em>, 26, 1835-1838. La méthode, et les limites, des données d’accès aux soins du cours.</li>
+<li><strong>Baston, D. (2023).</strong> <em>exactextractr: Fast extraction from raster datasets using polygons</em>. Paquet R. La statistique zonale avec fractions de couverture.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch2.html" class="pagination-link" aria-label="Techniques exploratoires spatiales de données">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch4.html" class="pagination-link" aria-label="Matrice de voisinage W">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Statistique exploratoire spatiale · ENSAE Pierre Ndiaye · ISEP3</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>CC BY-NC-SA 4.0 · Aboubacar HEMA</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Techniques exploratoires spatiales de données – Statistique exploratoire spatiale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch3.html" rel="next">
+<link href="./ch1.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f995b1373103c555eae3fdcb9dedd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch2.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Statistique exploratoire spatiale</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./avant_propos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Le cours</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux dirigés</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 · L’espace dans l’analyse économique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 · Techniques exploratoires spatiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 · Cartographie et données géographiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 · Matrices de voisinage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 · Autocorrélation spatiale</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pratiquer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aide_memoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aide-mémoire R et Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ressources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ressources à télécharger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#analyser-une-variable-qualitative" id="toc-analyser-une-variable-qualitative" class="nav-link active" data-scroll-target="#analyser-une-variable-qualitative"><span class="header-section-number">2.1</span> Analyser une variable qualitative</a></li>
+  <li><a href="#analyser-une-variable-quantitative" id="toc-analyser-une-variable-quantitative" class="nav-link" data-scroll-target="#analyser-une-variable-quantitative"><span class="header-section-number">2.2</span> Analyser une variable quantitative</a>
+  <ul class="collapse">
+  <li><a href="#résumés-usuels" id="toc-résumés-usuels" class="nav-link" data-scroll-target="#résumés-usuels">Résumés usuels</a></li>
+  <li><a href="#atypiques-globaux-et-atypiques-spatiaux" id="toc-atypiques-globaux-et-atypiques-spatiaux" class="nav-link" data-scroll-target="#atypiques-globaux-et-atypiques-spatiaux">Atypiques globaux et atypiques spatiaux</a></li>
+  <li><a href="#la-moyenne-des-départements-nest-pas-la-moyenne-nationale" id="toc-la-moyenne-des-départements-nest-pas-la-moyenne-nationale" class="nav-link" data-scroll-target="#la-moyenne-des-départements-nest-pas-la-moyenne-nationale">La moyenne des départements n’est pas la moyenne nationale</a></li>
+  </ul></li>
+  <li><a href="#discrétiser-une-variable-quantitative" id="toc-discrétiser-une-variable-quantitative" class="nav-link" data-scroll-target="#discrétiser-une-variable-quantitative"><span class="header-section-number">2.3</span> Discrétiser une variable quantitative</a>
+  <ul class="collapse">
+  <li><a href="#les-méthodes" id="toc-les-méthodes" class="nav-link" data-scroll-target="#les-méthodes">Les méthodes</a></li>
+  <li><a href="#le-critère-de-fisher-jenks" id="toc-le-critère-de-fisher-jenks" class="nav-link" data-scroll-target="#le-critère-de-fisher-jenks">Le critère de Fisher-Jenks</a></li>
+  <li><a href="#combien-de-classes" id="toc-combien-de-classes" class="nav-link" data-scroll-target="#combien-de-classes">Combien de classes ?</a></li>
+  </ul></li>
+  <li><a href="#sémiologie-graphique" id="toc-sémiologie-graphique" class="nav-link" data-scroll-target="#sémiologie-graphique"><span class="header-section-number">2.4</span> Sémiologie graphique</a></li>
+  <li><a href="#analyser-une-tendance-directionnelle" id="toc-analyser-une-tendance-directionnelle" class="nav-link" data-scroll-target="#analyser-une-tendance-directionnelle"><span class="header-section-number">2.5</span> Analyser une tendance directionnelle</a>
+  <ul class="collapse">
+  <li><a href="#la-driftmap" id="toc-la-driftmap" class="nav-link" data-scroll-target="#la-driftmap">La driftmap</a></li>
+  <li><a href="#langleplotmap" id="toc-langleplotmap" class="nav-link" data-scroll-target="#langleplotmap">L’angleplotmap</a></li>
+  </ul></li>
+  <li><a href="#code-minimal" id="toc-code-minimal" class="nav-link" data-scroll-target="#code-minimal"><span class="header-section-number">2.6</span> Code minimal</a></li>
+  <li><a href="#testez-vous" id="toc-testez-vous" class="nav-link" data-scroll-target="#testez-vous"><span class="header-section-number">2.7</span> Testez-vous</a></li>
+  <li><a href="#réponses" id="toc-réponses" class="nav-link" data-scroll-target="#réponses"><span class="header-section-number">2.8</span> Réponses</a></li>
+  <li><a href="#bibliographie-commentée" id="toc-bibliographie-commentée" class="nav-link" data-scroll-target="#bibliographie-commentée"><span class="header-section-number">2.9</span> Bibliographie commentée</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch2.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch2" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Objectifs du chapitre.</strong> Décrire la répartition d’une variable observée sur un territoire, qualitative ou quantitative ; choisir une moyenne qui réponde à la question posée ; discrétiser et cartographier une variable sans trahir les données ; rechercher une tendance selon une direction (driftmap, angleplotmap).</p>
+<p><strong>Lien avec le chapitre 1.</strong> Le chapitre 1 a montré que la position des unités fait partie de l’information. Ce chapitre en tire la première conséquence pratique : une variable spatiale se décrit avec les outils usuels (tableaux, histogrammes) <strong>et</strong> avec une carte, parce que certaines structures ne se voient que sur la carte. Les mesures formelles de la ressemblance entre voisins viendront aux chapitres 4 et 5.</p>
+<p><strong>Données.</strong> Sauf mention contraire, l’unité est le département (<span class="math inline">\(n\)</span> = 46) et la variable est le temps d’accès à pied à la structure de santé la plus proche (minutes, moyenne pondérée par la population à l’intérieur de chaque département ; Weiss et al., 2020). Pour la tendance directionnelle, on utilise la pluie annuelle normale 1991-2020 des 125 arrondissements (CHIRPS).</p>
+<section id="analyser-une-variable-qualitative" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="analyser-une-variable-qualitative"><span class="header-section-number">2.1</span> Analyser une variable qualitative</h2>
+<p>Une variable qualitative prend ses valeurs dans un ensemble fini de <strong>modalités</strong> <span class="math inline">\(\{m_1, \dots, m_K\}\)</span>. On la résume par les <strong>effectifs</strong> <span class="math inline">\(n_k\)</span> (nombre d’unités de modalité <span class="math inline">\(m_k\)</span>), les <strong>fréquences</strong> <span class="math inline">\(f_k = n_k / n\)</span> et, si les modalités sont ordonnées, les fréquences cumulées. Le <strong>mode</strong> est la modalité la plus fréquente.</p>
+<p>Pour l’exemple, on construit une variable ordinale d’<strong>enclavement</strong> à partir de la part <span class="math inline">\(p_i\)</span> de la population du département <span class="math inline">\(i\)</span> qui vit à plus d’une heure de marche d’une structure de santé : faible si <span class="math inline">\(p_i &lt; 20\)</span> %, modéré si <span class="math inline">\(20 \le p_i &lt; 50\)</span> %, fort si <span class="math inline">\(p_i \ge 50\)</span> %. Ces seuils sont un choix pédagogique ; dans un travail réel, ils se justifient par une norme nationale ou un objectif de politique publique, et ils s’annoncent.</p>
+<div id="tbl-c2-freq" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c2-freq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.1: Enclavement des départements : effectifs et fréquences. Temps d’accès à pied d’après Weiss et al.&nbsp;(2020) ; population WorldPop 2020.
+</figcaption>
+<div aria-describedby="tbl-c2-freq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modalité</th>
+<th style="text-align: right;">Effectif</th>
+<th style="text-align: right;">Fréquence</th>
+<th style="text-align: right;">Fréquence cumulée</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">faible (moins de 20 %)</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">39,1 %</td>
+<td style="text-align: right;">39,1 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">modéré (20 à 50 %)</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">41,3 %</td>
+<td style="text-align: right;">80,4 %</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fort (50 % et plus)</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19,6 %</td>
+<td style="text-align: right;">100,0 %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">100,0 %</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Le mode est la classe « modéré (20 à 50 %) ». La distribution des effectifs ne dit rien de la géographie ; la carte (<a href="#fig-c2-quali" class="quarto-xref">figure&nbsp;<span>2.1</span></a>) montre que les départements fortement enclavés se trouvent à l’est et au centre (Kaffrine (2), Tambacounda (2), Fatick (1), Kédougou (1), nombre de départements par région) et les faiblement enclavés à l’ouest (Dakar (5), Diourbel (3), Thiès (3)).</p>
+<div id="cell-fig-c2-quali" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-c2-quali" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c2-quali-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch2_files/figure-html/fig-c2-quali-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c2-quali-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: Carte de modalités : enclavement des départements (part de la population à plus d’une heure de marche des soins) et diagramme des effectifs. Variable ordinale, donc un dégradé d’une seule teinte.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Deux règles de représentation découlent de la nature de la variable. Pour une variable <strong>nominale</strong> (région, zone agroécologique), une <strong>teinte</strong> différente par modalité, de même intensité, pour ne suggérer aucun ordre. Pour une variable <strong>ordinale</strong>, un dégradé de <strong>valeur</strong> (du clair au foncé) d’une même teinte, qui traduit l’ordre.</p>
+<p>La question proprement spatiale est la suivante : les départements d’une même classe se touchent-ils plus souvent que si les modalités avaient été distribuées au hasard sur la carte ? La statistique des <strong>join counts</strong> (chapitre 5) y répond, une fois défini ce que « se toucher » veut dire (chapitre 4).</p>
+</section>
+<section id="analyser-une-variable-quantitative" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="analyser-une-variable-quantitative"><span class="header-section-number">2.2</span> Analyser une variable quantitative</h2>
+<section id="résumés-usuels" class="level3">
+<h3 class="anchored" data-anchor-id="résumés-usuels">Résumés usuels</h3>
+<p>Notons <span class="math inline">\(y_1, \dots, y_n\)</span> les valeurs, <span class="math inline">\(\bar y\)</span> leur moyenne, <span class="math inline">\(s\)</span> leur écart type (dénominateur <span class="math inline">\(n-1\)</span>) et <span class="math inline">\(z_i = y_i - \bar y\)</span>. Le coefficient d’asymétrie corrigé (celui de la plupart des logiciels) est <span id="eq-c2-asym"><span class="math display">\[
+G_1 = \frac{n}{(n-1)(n-2)} \sum_{i=1}^n \Big(\frac{z_i}{s}\Big)^3 ,
+\tag{2.1}\]</span></span> alors que la « formule des moments » du TP3, <span class="math inline">\(g_1 = \frac1n\sum_i z_i^3 / \big(\frac1n\sum_i z_i^2\big)^{3/2}\)</span>, donne une valeur un peu plus faible sur un petit échantillon (1,58 contre 1,63 ici).</p>
+<div id="tbl-c2-resume" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c2-resume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.2: Résumé du temps d’accès à pied aux soins, 46 départements (moyenne simple des départements).
+</figcaption>
+<div aria-describedby="tbl-c2-resume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Temps d’accès à pied aux soins (min)</th>
+<th style="text-align: right;">Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Moyenne des départements</td>
+<td style="text-align: right;">54,5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Médiane</td>
+<td style="text-align: right;">47,4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Écart type</td>
+<td style="text-align: right;">40,4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coefficient de variation</td>
+<td style="text-align: right;">0,74</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Minimum ; maximum</td>
+<td style="text-align: right;">2,0 ; 203,3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Premier et troisième quartiles</td>
+<td style="text-align: right;">30,4 ; 63,1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coefficient d’asymétrie (corrigé)</td>
+<td style="text-align: right;">1,63</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La distribution est fortement asymétrique à droite (<a href="#tbl-c2-resume" class="quarto-xref">tableau&nbsp;<span>2.2</span></a>, <a href="#fig-c2-distribution" class="quarto-xref">figure&nbsp;<span>2.2</span></a>) : la moyenne (54,5 min) dépasse nettement la médiane (47,4 min), tirée par quelques départements très enclavés de l’est : Ranérou (203 min), Saraya (147 min), Koumpentoum (141 min), Goudiry (124 min).</p>
+<div id="cell-fig-c2-distribution" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div id="fig-c2-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c2-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch2_files/figure-html/fig-c2-distribution-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c2-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: Temps d’accès à pied aux soins par département : histogramme (trait rouge : moyenne ; tirets : médiane), boîte à moustaches et carte en quintiles.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="atypiques-globaux-et-atypiques-spatiaux" class="level3">
+<h3 class="anchored" data-anchor-id="atypiques-globaux-et-atypiques-spatiaux">Atypiques globaux et atypiques spatiaux</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Définitions">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Définitions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Un <strong>atypique global</strong> est une valeur extrême dans la distribution, sans référence à la position. Règle de Tukey : <span class="math inline">\(y_i &gt; Q_3 + 1{,}5\,(Q_3 - Q_1)\)</span> ou <span class="math inline">\(y_i &lt; Q_1 - 1{,}5\,(Q_3 - Q_1)\)</span>.</li>
+<li>Un <strong>atypique spatial</strong> (ou local) est une valeur très différente de celles de ses voisines, même si elle est ordinaire dans la distribution d’ensemble. On le repère en comparant <span class="math inline">\(y_i\)</span> à la moyenne de ses voisines, la variable décalée <span class="math inline">\((Wy)_i\)</span> du chapitre 4.</li>
+</ul>
+</div>
+</div>
+<p>Ici l’écart interquartile vaut 32,7 min et la borne haute de Tukey 112,2 min : 5 départements sont des atypiques globaux, Ranérou (203 min), Saraya (147 min), Koumpentoum (141 min), Goudiry (124 min), Linguère (116 min). Tous se trouvent dans la moitié orientale du pays (Ferlo, Tambacounda, Kédougou) : ce ne sont pas des erreurs de saisie, mais des départements peu denses et éloignés des structures de santé, du moins selon le modèle de Weiss et al.&nbsp;(2020).</p>
+<p>L’atypique spatial ne se voit que sur la carte. Comparons chaque département à la moyenne simple de ses voisins (départements qui partagent au moins un point de frontière, chapitre 4). Les deux plus forts écarts concernent Ranérou et Saraya, déjà atypiques globaux. Le troisième concerne Matam : 42 min, contre 107 min en moyenne chez ses voisins. Cette valeur n’a rien d’extrême dans la distribution nationale (elle est inférieure à la moyenne) : c’est le contraste avec un voisinage très enclavé qui la signale. Une explication possible est la concentration de la population le long du fleuve et de la route nationale, près des structures de santé ; c’est une hypothèse à vérifier, pas un résultat de la carte.</p>
+</section>
+<section id="la-moyenne-des-départements-nest-pas-la-moyenne-nationale" class="level3">
+<h3 class="anchored" data-anchor-id="la-moyenne-des-départements-nest-pas-la-moyenne-nationale">La moyenne des départements n’est pas la moyenne nationale</h3>
+<p>Soit <span class="math inline">\(P_i\)</span> la population du département <span class="math inline">\(i\)</span> et <span class="math inline">\(\omega_i = P_i / \sum_j P_j\)</span> son poids. Deux moyennes répondent à deux questions différentes : <span id="eq-c2-moyennes"><span class="math display">\[
+\bar y = \frac1n \sum_{i=1}^n y_i \quad\text{(le département type)}, \qquad
+\bar y_P = \sum_{i=1}^n \omega_i\, y_i = \frac{\sum_i P_i y_i}{\sum_i P_i} \quad\text{(l'habitant type)}.
+\tag{2.2}\]</span></span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Proposition : écart entre les deux moyennes">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proposition : écart entre les deux moyennes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span id="eq-c2-ecartmoy"><span class="math display">\[
+\bar y_P - \bar y = \sum_{i=1}^n \Big(\omega_i - \frac1n\Big)\,(y_i - \bar y) = n\;\mathrm{cov}_n(\omega, y),
+\tag{2.3}\]</span></span> où <span class="math inline">\(\mathrm{cov}_n\)</span> est la covariance empirique (dénominateur <span class="math inline">\(n\)</span>) entre les poids et les valeurs.</p>
+</div>
+</div>
+<p><em>Démonstration.</em> <span class="math inline">\(\bar y_P - \bar y = \sum_i \omega_i y_i - \frac1n \sum_i y_i = \sum_i (\omega_i - \frac1n) y_i\)</span> ; comme <span class="math inline">\(\sum_i (\omega_i - \frac1n) = 0\)</span>, on peut retrancher <span class="math inline">\(\bar y\)</span> à chaque <span class="math inline">\(y_i\)</span>. Enfin <span class="math inline">\(\bar\omega = 1/n\)</span>, d’où l’expression en covariance. <span class="math inline">\(\square\)</span></p>
+<p>La moyenne pondérée est inférieure à la moyenne simple dès que les unités peuplées ont des valeurs faibles. C’est massivement le cas ici : la région de Dakar, où l’on atteint une structure de santé en quelques minutes, rassemble 23,1 % de la population.</p>
+<div id="tbl-c2-moyennes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c2-moyennes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.3: Moyenne simple et moyenne pondérée par la population.
+</figcaption>
+<div aria-describedby="tbl-c2-moyennes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Indicateur</th>
+<th style="text-align: right;">Moyenne simple des 46 départements</th>
+<th style="text-align: right;">Moyenne pondérée par la population</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Temps d’accès à pied (min)</td>
+<td style="text-align: right;">54,5</td>
+<td style="text-align: right;">37,5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Part de la population à plus d’une heure de marche (%)</td>
+<td style="text-align: right;">31,5</td>
+<td style="text-align: right;">20,2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : publier la mauvaise moyenne">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : publier la mauvaise moyenne
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>« Un Sénégalais vit en moyenne à 54 minutes de marche d’une structure de santé » est faux : ce chiffre est la moyenne des départements. La phrase correcte, sur ces données modélisées, est : 20,2 % des habitants vivent à plus d’une heure de marche de la structure de santé la plus proche. La moyenne simple décrit le département type, la moyenne pondérée l’habitant type ; on dit toujours laquelle on publie. Le temps d’accès de chaque département est lui-même une moyenne pondérée des pixels (TP2) : la pondération intervient deux fois.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="discrétiser-une-variable-quantitative" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="discrétiser-une-variable-quantitative"><span class="header-section-number">2.3</span> Discrétiser une variable quantitative</h2>
+<p>Une carte choroplèthe (de <em>choros</em>, lieu, et <em>plethos</em>, quantité) colore chaque unité selon la classe de sa valeur. <strong>Discrétiser</strong>, c’est choisir <span class="math inline">\(k\)</span> classes <span class="math inline">\([b_0, b_1], (b_1, b_2], \dots, (b_{k-1}, b_k]\)</span> avec <span class="math inline">\(b_0 = \min_i y_i\)</span> et <span class="math inline">\(b_k = \max_i y_i\)</span>. Ce choix change le message de la carte : c’est un choix d’auteur, qui s’annonce en légende.</p>
+<section id="les-méthodes" class="level3">
+<h3 class="anchored" data-anchor-id="les-méthodes">Les méthodes</h3>
+<ul>
+<li><strong>Amplitudes égales</strong> : <span class="math inline">\(b_j = b_0 + j\,(b_k - b_0)/k\)</span>. Lecture simple ; classes presque vides si la distribution est asymétrique.</li>
+<li><strong>Quantiles</strong> : <span class="math inline">\(b_j\)</span> est le quantile d’ordre <span class="math inline">\(j/k\)</span>. Même nombre d’unités par classe, carte équilibrée ; mais des valeurs proches peuvent être séparées et des valeurs éloignées réunies.</li>
+<li><strong>Moyenne et écart type</strong> : seuils <span class="math inline">\(\bar y + m\, s\)</span> pour <span class="math inline">\(m \in \{-2, -1, 1, 2\}\)</span>. Lecture en écarts à la moyenne ; suppose une distribution à peu près symétrique (ici, le premier seuil est négatif).</li>
+<li><strong>Seuils naturels</strong> (Jenks, 1977 ; Fisher, 1958) : on cherche les seuils qui rendent les classes les plus homogènes possible (ci-dessous).</li>
+<li><strong>Seuils choisis</strong> : valeurs de référence externes (normes, objectifs), comme pour l’enclavement. Les plus interprétables, à condition d’être justifiés.</li>
+</ul>
+</section>
+<section id="le-critère-de-fisher-jenks" class="level3">
+<h3 class="anchored" data-anchor-id="le-critère-de-fisher-jenks">Le critère de Fisher-Jenks</h3>
+<p>Trions les valeurs : <span class="math inline">\(y_{(1)} \le \dots \le y_{(n)}\)</span>. Une partition en <span class="math inline">\(k\)</span> classes <span class="math inline">\(C_1, \dots, C_k\)</span> a pour <strong>somme des carrés des écarts intra-classes</strong> (<em>sum of squared deviations from class means</em>, SDCM) <span id="eq-c2-sdcm"><span class="math display">\[
+\mathrm{SDCM}(C_1, \dots, C_k) = \sum_{j=1}^k \sum_{i \in C_j} \big(y_i - \bar y_{C_j}\big)^2 .
+\tag{2.4}\]</span></span> La méthode de Fisher-Jenks retient la partition qui <strong>minimise la SDCM</strong> parmi les partitions en <span class="math inline">\(k\)</span> classes d’intervalles consécutifs. Fisher (1958) a montré que l’optimum global parmi toutes les partitions est atteint par des classes consécutives dans l’ordre des valeurs, ce qui réduit le problème au choix de <span class="math inline">\(k-1\)</span> seuils parmi <span class="math inline">\(n-1\)</span> positions. La programmation dynamique le résout exactement en <span class="math inline">\(O(k\,n^2)\)</span> opérations : si <span class="math inline">\(D(m, j)\)</span> désigne la SDCM optimale des <span class="math inline">\(m\)</span> plus petites valeurs en <span class="math inline">\(j\)</span> classes, <span class="math inline">\(D(m, j) = \min_{j-1 \le l &lt; m} \big\{ D(l, j-1) + \mathrm{SC}(l+1, m) \big\}\)</span>, où <span class="math inline">\(\mathrm{SC}(l+1,m)\)</span> est la somme des carrés des écarts de <span class="math inline">\(y_{(l+1)}, \dots, y_{(m)}\)</span> à leur moyenne. L’algorithme itératif de Jenks (1977), historiquement le plus diffusé, approche ce même optimum.</p>
+<p>La qualité d’une discrétisation se mesure par l’<strong>ajustement de la variance</strong> (<em>goodness of variance fit</em>, GVF) : <span id="eq-c2-gvf"><span class="math display">\[
+\mathrm{GVF} = 1 - \frac{\mathrm{SDCM}}{\mathrm{SDAM}}, \qquad \mathrm{SDAM} = \sum_{i=1}^n (y_i - \bar y)^2 .
+\tag{2.5}\]</span></span> Par la décomposition de la variance (totale = intra + inter), le GVF est la part de la dispersion totale expliquée par les classes : c’est le <span class="math inline">\(R^2\)</span> d’une analyse de la variance de <span class="math inline">\(y\)</span> sur la variable de classe. Il vaut 0 pour une seule classe et 1 lorsque chaque classe ne contient que des valeurs égales. À <span class="math inline">\(k\)</span> fixé, la méthode de Fisher-Jenks maximise le GVF par construction (la SDAM ne dépend pas de la partition).</p>
+<div id="tbl-c2-discr" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="7">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c2-discr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;2.4: Quatre discrétisations du temps d’accès à pied (46 départements) : seuils, effectifs par classe et GVF.
+</figcaption>
+<div aria-describedby="tbl-c2-discr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 29%">
+<col style="width: 25%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Méthode (5 classes)</th>
+<th style="text-align: right;">Seuils intérieurs (min)</th>
+<th style="text-align: right;">Effectifs par classe</th>
+<th style="text-align: right;">GVF</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Amplitudes égales</td>
+<td style="text-align: right;">42 ; 83 ; 123 ; 163</td>
+<td style="text-align: right;">19 – 20 – 3 – 3 – 1</td>
+<td style="text-align: right;">0,929</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Quantiles</td>
+<td style="text-align: right;">27 ; 42 ; 55 ; 70</td>
+<td style="text-align: right;">10 – 9 – 9 – 9 – 9</td>
+<td style="text-align: right;">0,808</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Seuils naturels (Fisher-Jenks)</td>
+<td style="text-align: right;">20 ; 46 ; 78 ; 147</td>
+<td style="text-align: right;">8 – 15 – 16 – 6 – 1</td>
+<td style="text-align: right;">0,940</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Moyenne et écart type</td>
+<td style="text-align: right;">−26 ; 14 ; 95 ; 135</td>
+<td style="text-align: right;">0 – 4 – 36 – 3 – 3</td>
+<td style="text-align: right;">0,800</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Le <a href="#tbl-c2-discr" class="quarto-xref">tableau&nbsp;<span>2.4</span></a> confirme la propriété : Fisher-Jenks atteint le GVF le plus élevé (0,940). Les quantiles, qui imposent des effectifs égaux, ont le plus faible (0,808), presque à égalité avec la méthode des écarts types (0,800) dont la classe centrale réunit 36 départements. Les amplitudes égales font ici presque aussi bien que l’optimum (0,929), mais au prix de trois classes de 1 à 3 départements. Un GVF élevé ne garantit donc pas une carte lisible : il mesure l’homogénéité des classes, pas l’équilibre de la carte.</p>
+<div id="cell-fig-c2-discr" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div id="fig-c2-discr" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c2-discr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch2_files/figure-html/fig-c2-discr-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c2-discr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: La même variable, quatre cartes : temps d’accès à pied aux soins en 5 classes. Entre parenthèses dans la légende : nombre de départements par classe.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="combien-de-classes" class="level3">
+<h3 class="anchored" data-anchor-id="combien-de-classes">Combien de classes ?</h3>
+<p>La <strong>règle de Sturges</strong> (1926) propose <span class="math inline">\(k = 1 + \log_2 n\)</span>. Elle vient d’un cas idéal : si les effectifs des classes suivent les coefficients binomiaux <span class="math inline">\(\binom{k-1}{j}\)</span>, <span class="math inline">\(j = 0, \dots, k-1\)</span>, alors <span class="math inline">\(n = \sum_j \binom{k-1}{j} = 2^{k-1}\)</span>, soit <span class="math inline">\(k = 1 + \log_2 n\)</span>. Pour <span class="math inline">\(n = 46\)</span>, <span class="math inline">\(k = 1 + \log_2 46 \approx\)</span> 6,52, soit 6 à 7 classes. La règle suppose une distribution proche de la loi normale ; elle sous-estime le nombre de classes utile pour les distributions asymétriques et les grands échantillons. Pour une carte, une contrainte perceptive s’ajoute : au-delà de 7 classes, l’œil ne distingue plus les nuances d’une même teinte.</p>
+<p>La <a href="#fig-c2-gvf" class="quarto-xref">figure&nbsp;<span>2.4</span></a> montre l’arbitrage : le GVF de Fisher-Jenks passe de 0,83 à 3 classes à 0,94 à 5 et 0,98 à 7. Le gain marginal devient faible au-delà de 5 ou 6 classes, ce qui rejoint la règle de Sturges.</p>
+<div id="cell-fig-c2-gvf" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div id="fig-c2-gvf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c2-gvf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch2_files/figure-html/fig-c2-gvf-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c2-gvf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.4: GVF selon le nombre de classes, pour Fisher-Jenks (optimal à k fixé) et les quantiles. Bande colorée : 6 à 7 classes, la règle de Sturges pour n = 46.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sémiologie-graphique" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sémiologie-graphique"><span class="header-section-number">2.4</span> Sémiologie graphique</h2>
+<p>Jacques Bertin (1967) décrit une carte comme un système de signes. Outre les deux dimensions du plan, il distingue six <strong>variables visuelles</strong> : la <strong>taille</strong>, la <strong>valeur</strong> (du clair au foncé), le <strong>grain</strong>, la <strong>couleur</strong> (la teinte), l’<strong>orientation</strong> et la <strong>forme</strong>. Elles n’ont pas les mêmes propriétés : la taille traduit une quantité (on perçoit qu’un cercle est « deux fois plus grand ») ; la valeur et le grain traduisent un ordre ; la teinte, l’orientation et la forme traduisent une différence de nature, sans ordre. Bien cartographier, c’est faire correspondre la propriété de la variable visuelle à celle de la donnée.</p>
+<p>Il en découle quatre règles, et quatre erreurs fréquentes.</p>
+<ol type="1">
+<li><strong>Les effectifs en symboles, les taux en aplats.</strong> Une choroplèthe de la population donne un poids visuel aux grands départements, peu peuplés à l’est. On représente un effectif (population, nombre de cas) par des <strong>symboles proportionnels</strong> : un cercle dont l’<strong>aire</strong>, et non le rayon, est proportionnelle à la valeur, soit <span class="math inline">\(r_i \propto \sqrt{y_i}\)</span>. On réserve la choroplèthe aux grandeurs rapportées à une surface ou à une population (densités, taux, parts, moyennes) (<a href="#fig-c2-symboles" class="quarto-xref">figure&nbsp;<span>2.5</span></a>).</li>
+<li><strong>Une palette adaptée à la variable.</strong> Séquentielle (une teinte, du clair au foncé) pour une variable ordonnée ; divergente (deux teintes autour d’un centre) quand un point milieu a un sens (zéro, moyenne nationale, normale) ; qualitative pour une variable nominale. La palette arc-en-ciel n’a pas d’ordre perceptif et se lit mal par les personnes daltoniennes ; les palettes de ColorBrewer (Brewer et al., 2003) sont conçues pour ces usages.</li>
+<li><strong>Peu de classes.</strong> Au-delà de 7, les teintes se confondent : l’information se perd.</li>
+<li><strong>Une carte complète.</strong> Titre, légende (avec la méthode de discrétisation), source et date des données, échelle et orientation : sans ces éléments, la carte n’est pas citable.</li>
+</ol>
+<div id="cell-fig-c2-symboles" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div id="fig-c2-symboles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c2-symboles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch2_files/figure-html/fig-c2-symboles-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c2-symboles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.5: Effectifs en cercles, densités en aplats : population des départements en cercles proportionnels (aire proportionnelle à la population) ; densité en choroplèthe, en quintiles.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="analyser-une-tendance-directionnelle" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="analyser-une-tendance-directionnelle"><span class="header-section-number">2.5</span> Analyser une tendance directionnelle</h2>
+<p>Une <strong>tendance directionnelle</strong> (<em>trend</em>, <em>drift</em>) est une variation systématique de l’espérance <span class="math inline">\(\mu(s)\)</span> selon une direction : la pluie qui décroît du sud au nord, le revenu qui décroît d’un centre vers la périphérie. Elle viole la stationnarité (chapitre 1) et produit une ressemblance entre voisins qui n’a rien d’une interaction. On la cherche donc <strong>avant</strong> de mesurer l’autocorrélation. Les deux outils qui suivent viennent du paquet R GeoXp (Laurent, Ruiz-Gazen et Thomas-Agnan, 2012).</p>
+<section id="la-driftmap" class="level3">
+<h3 class="anchored" data-anchor-id="la-driftmap">La driftmap</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Définition : driftmap">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Définition : driftmap
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Soit <span class="math inline">\(s_i = (u_i, v_i)\)</span> les coordonnées planes (projetées) du centroïde de l’unité <span class="math inline">\(i\)</span> et <span class="math inline">\(\theta\)</span> un angle. On fait tourner le repère : <span class="math inline">\(u_i^\theta = u_i\cos\theta + v_i\sin\theta\)</span>, <span class="math inline">\(v_i^\theta = -u_i\sin\theta +
+v_i\cos\theta\)</span>. On découpe l’étendue de <span class="math inline">\(v^\theta\)</span> en <span class="math inline">\(m\)</span> bandes de même largeur <span class="math inline">\(B_1, \dots, B_m\)</span> et l’on calcule, dans chaque bande, la moyenne et la médiane des valeurs : <span id="eq-c2-drift"><span class="math display">\[
+M_k = \frac{1}{|I_k|}\sum_{i \in I_k} y_i, \qquad \tilde M_k = \mathrm{m\acute ediane}\{y_i : i \in I_k\},
+\qquad I_k = \{i : v_i^\theta \in B_k\}.
+\tag{2.6}\]</span></span> La driftmap trace <span class="math inline">\(M_k\)</span> et <span class="math inline">\(\tilde M_k\)</span> en fonction du centre de la bande, pour les lignes (<span class="math inline">\(v^\theta\)</span>) et pour les colonnes (<span class="math inline">\(u^\theta\)</span>) d’une grille <span class="math inline">\(m \times m\)</span>. Une pente révèle une tendance dans la direction correspondante.</p>
+</div>
+</div>
+<p>La médiane est préférable lorsqu’une ou deux unités atypiques dominent une bande peu peuplée. Avec <span class="math inline">\(\theta = 0\)</span>, les lignes sont des bandes de latitude (ordonnée UTM) et les colonnes des bandes de longitude.</p>
+<p>La <a href="#fig-c2-drift" class="quarto-xref">figure&nbsp;<span>2.6</span></a> applique la définition à la pluie normale des 125 arrondissements, centroïdes en UTM 28 N, grille <span class="math inline">\(6 \times 6\)</span> (bandes de 72 km en latitude et de 105 km en longitude). Par bandes de latitude, la moyenne passe de 1 108 mm dans la bande la plus au sud à 282 mm dans la plus au nord, de façon monotone. Par bandes de longitude, elle passe de 545 mm à l’ouest à 904 mm à l’est : l’est englobe le sud-est pluvieux (Kédougou), et les deux bandes orientales ne comptent que 8 et 9 arrondissements.</p>
+<div id="cell-fig-c2-drift" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div id="fig-c2-drift" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c2-drift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch2_files/figure-html/fig-c2-drift-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c2-drift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.6: Driftmap de la pluie annuelle normale 1991-2020 (CHIRPS) des 125 arrondissements : grille 6 × 6 sur les centroïdes (UTM 28 N), moyennes et médianes par bande de latitude et de longitude.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Une régression linéaire de la pluie sur les coordonnées des centroïdes confirme l’ordre de grandeur : la pluie diminue d’environ 239 mm par 100 km vers le nord, et varie de 12 mm par 100 km vers l’est ; ce plan explique 91 % de la variance entre arrondissements. Ce chiffre décrit une tendance géographique (le gradient climatique sahélien), pas un effet causal de la latitude.</p>
+</section>
+<section id="langleplotmap" class="level3">
+<h3 class="anchored" data-anchor-id="langleplotmap">L’angleplotmap</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Définition : angleplotmap">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Définition : angleplotmap
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour chaque couple d’unités <span class="math inline">\(i &lt; j\)</span>, on calcule l’angle du segment qui joint leurs centroïdes et l’écart absolu de leurs valeurs : <span id="eq-c2-angle"><span class="math display">\[
+\theta_{ij} = \operatorname{atan2}\big(v_j - v_i,\ u_j - u_i\big) \bmod 180°, \qquad \Delta_{ij} = |y_i - y_j| .
+\tag{2.7}\]</span></span> L’angleplot est le nuage des <span class="math inline">\(n(n-1)/2\)</span> points <span class="math inline">\((\theta_{ij}, \Delta_{ij})\)</span>, complété d’une courbe de lissage (ici, la médiane de <span class="math inline">\(\Delta_{ij}\)</span> par classe de 15°). L’angle est ramené entre 0 et 180° parce que la direction d’un segment ne dépend pas de l’ordre des deux unités ; 0° correspond à l’axe est-ouest, 90° à l’axe nord-sud.</p>
+</div>
+</div>
+<p>Une courbe plate indique qu’aucune direction n’est privilégiée. Un maximum vers une direction indique que la variable varie davantage dans cette direction : tendance ou anisotropie, que l’outil ne permet pas de distinguer.</p>
+<div id="cell-fig-c2-angle" class="cell" data-execution_count="12">
+<div class="cell-output cell-output-display">
+<div id="fig-c2-angle" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c2-angle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch2_files/figure-html/fig-c2-angle-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c2-angle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.7: Angleplotmap de la pluie normale : chaque point est un couple d’arrondissements ; courbe rouge, médiane des écarts par classe de 15°. Axe vertical tronqué au quantile 98 %.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Sur les 7 750 couples d’arrondissements (<a href="#fig-c2-angle" class="quarto-xref">figure&nbsp;<span>2.7</span></a>), la médiane des écarts est la plus forte vers 82° (axe nord-sud, 498 mm) et la plus faible vers 8° (axe est-ouest, 47 mm). L’angleplot confirme la driftmap : la pluie varie surtout selon la latitude.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : l'angleplot ne contrôle pas la distance">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : l’angleplot ne contrôle pas la distance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les couples orientés nord-sud et est-ouest n’ont pas la même distribution de distances : le Sénégal est plus étendu d’ouest en est que du nord au sud, et les arrondissements sont très inégalement répartis (nombreux et petits à l’ouest). Un écart plus fort dans une direction peut donc tenir en partie à des couples plus éloignés. Pour isoler l’effet de la direction, on compare des couples à distance comparable, ce que fait le variogramme directionnel de la géostatistique.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Décrire, puis cartographier : l’atypique spatial ne se voit que sur la carte.</li>
+<li>Moyenne simple ou pondérée : le département type ou l’habitant type ; <span class="math inline">\(\bar y_P - \bar y = n\,\mathrm{cov}_n(\omega, y)\)</span>.</li>
+<li>La discrétisation et la palette sont des choix d’auteur, à annoncer ; Fisher-Jenks minimise la SDCM et maximise le GVF à <span class="math inline">\(k\)</span> fixé.</li>
+<li>Driftmap et angleplot : chercher une tendance avant de parler d’autocorrélation.</li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section id="code-minimal" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="code-minimal"><span class="header-section-number">2.6</span> Code minimal</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf); <span class="fu">library</span>(classInt)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dep <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"03_donnees/senegal_indicateurs.gpkg"</span>, <span class="at">layer =</span> <span class="st">"departements"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">32628</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> dep<span class="sc">$</span>acces_pied_min</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(x), <span class="at">pond =</span> <span class="fu">weighted.mean</span>(x, dep<span class="sc">$</span>population))   <span class="co"># deux moyennes</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>ci <span class="ot">&lt;-</span> <span class="fu">classIntervals</span>(x, <span class="at">n =</span> <span class="dv">5</span>, <span class="at">style =</span> <span class="st">"fisher"</span>)             <span class="co"># aussi "equal", "quantile", "sd"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>ci<span class="sc">$</span>brks</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">findCols</span>(ci)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">sum</span>(<span class="fu">tapply</span>(x, cl, <span class="cf">function</span>(v) <span class="fu">sum</span>((v <span class="sc">-</span> <span class="fu">mean</span>(v))<span class="sc">^</span><span class="dv">2</span>))) <span class="sc">/</span> <span class="fu">sum</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">2</span>)  <span class="co"># GVF</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dep[<span class="st">"acces_pied_min"</span>], <span class="at">breaks =</span> ci<span class="sc">$</span>brks, <span class="at">pal =</span> <span class="fu">hcl.colors</span>(<span class="dv">5</span>, <span class="st">"PuBu"</span>, <span class="at">rev =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Driftmap : moyennes par bandes de latitude (6 bandes) sur les arrondissements</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>arr <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"03_donnees/senegal_indicateurs.gpkg"</span>, <span class="at">layer =</span> <span class="st">"arrondissements"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">32628</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(arr)) <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>bande <span class="ot">&lt;-</span> <span class="fu">cut</span>(xy[, <span class="st">"Y"</span>], <span class="at">breaks =</span> <span class="dv">6</span>, <span class="at">labels =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(arr<span class="sc">$</span>pluie_normale_mm, bande, mean)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd, mapclassify <span class="im">as</span> mc, numpy <span class="im">as</span> np, pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>gpkg <span class="op">=</span> <span class="st">"03_donnees/senegal_indicateurs.gpkg"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dep <span class="op">=</span> gpd.read_file(gpkg, layer<span class="op">=</span><span class="st">"departements"</span>).to_crs(<span class="dv">32628</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> dep[<span class="st">"acces_pied_min"</span>]</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(x.mean(), np.average(x, weights<span class="op">=</span>dep[<span class="st">"population"</span>]))        <span class="co"># deux moyennes</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>cl <span class="op">=</span> mc.FisherJenks(x, k<span class="op">=</span><span class="dv">5</span>)                    <span class="co"># aussi EqualInterval, Quantiles, StdMean</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cl.bins, cl.counts)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>sdcm <span class="op">=</span> <span class="bu">sum</span>(((x[cl.yb <span class="op">==</span> k] <span class="op">-</span> x[cl.yb <span class="op">==</span> k].mean()) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>() <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="dv">1</span> <span class="op">-</span> sdcm <span class="op">/</span> ((x <span class="op">-</span> x.mean()) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>())   <span class="co"># GVF</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>dep.plot(column<span class="op">=</span><span class="st">"acces_pied_min"</span>, scheme<span class="op">=</span><span class="st">"FisherJenks"</span>, k<span class="op">=</span><span class="dv">5</span>, cmap<span class="op">=</span><span class="st">"PuBu"</span>, legend<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Driftmap et angleplot sur les arrondissements</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>arr <span class="op">=</span> gpd.read_file(gpkg, layer<span class="op">=</span><span class="st">"arrondissements"</span>).to_crs(<span class="dv">32628</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>u, v, y <span class="op">=</span> arr.centroid.x <span class="op">/</span> <span class="dv">1000</span>, arr.centroid.y <span class="op">/</span> <span class="dv">1000</span>, arr[<span class="st">"pluie_normale_mm"</span>].values</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pd.Series(y).groupby(pd.cut(v, <span class="dv">6</span>, labels<span class="op">=</span><span class="va">False</span>)).agg([<span class="st">"mean"</span>, <span class="st">"median"</span>]))</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>i, j <span class="op">=</span> np.triu_indices(<span class="bu">len</span>(y), <span class="dv">1</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> np.degrees(np.arctan2(v.values[j] <span class="op">-</span> v.values[i], u.values[j] <span class="op">-</span> u.values[i])) <span class="op">%</span> <span class="dv">180</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>delta <span class="op">=</span> np.<span class="bu">abs</span>(y[i] <span class="op">-</span> y[j])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="testez-vous" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="testez-vous"><span class="header-section-number">2.7</span> Testez-vous</h2>
+<ol type="1">
+<li><strong>QCM.</strong> Pour cartographier le nombre d’habitants par département, on utilise : (a) une choroplèthe en quantiles ; (b) des cercles dont le rayon est proportionnel à la population ; (c) des cercles dont l’aire est proportionnelle à la population ; (d) une palette arc-en-ciel.</li>
+<li><strong>Petit calcul.</strong> Trois départements ont des temps d’accès de 10, 40 et 100 minutes et des populations de 800 000, 150 000 et 50 000 habitants. Calculez la moyenne simple et la moyenne pondérée. Vérifiez la relation <a href="#eq-c2-ecartmoy" class="quarto-xref">équation&nbsp;<span>2.3</span></a>.</li>
+<li><strong>Vrai ou faux ?</strong> Une discrétisation en quantiles maximise le GVF.</li>
+<li><strong>Petit calcul.</strong> Valeurs 1, 2, 3, 10, 11, 30. Calculez la SDCM et le GVF de la partition {1, 2, 3}, {10, 11}, {30}. Pourquoi est-ce la partition optimale de Fisher-Jenks en 3 classes ?</li>
+<li><strong>Vrai ou faux ?</strong> Un département dont la valeur est proche de la médiane nationale ne peut pas être un atypique.</li>
+<li><strong>Règle de Sturges.</strong> Combien de classes propose-t-elle pour les 125 arrondissements ? Pour 552 communes ?</li>
+<li><strong>Interprétation.</strong> L’angleplot de la pluie présente un maximum vers 82° et un minimum vers 8°. Un camarade en conclut : « la pluie est autocorrélée dans la direction nord-sud ». Que lui répondez-vous ?</li>
+<li><strong>Sémiologie.</strong> Quelle palette choisir pour cartographier l’écart de la pluie 2023 à la normale 1991-2020 (en %) ? Justifiez.</li>
+</ol>
+</section>
+<section id="réponses" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="réponses"><span class="header-section-number">2.8</span> Réponses</h2>
+<ol type="1">
+<li><strong>(c).</strong> Un effectif se représente par un symbole proportionnel dont l’aire, perçue par l’œil, est proportionnelle à la valeur (<span class="math inline">\(r \propto \sqrt{y}\)</span>). Avec un rayon proportionnel (b), l’aire croît comme le carré de la valeur et les grandes valeurs sont exagérées. La choroplèthe (a) d’un effectif fait dépendre l’impression visuelle de la superficie.</li>
+<li>Moyenne simple : <span class="math inline">\((10 + 40 + 100)/3 = 50\)</span> min. Poids <span class="math inline">\(\omega = (0{,}8 ; 0{,}15 ; 0{,}05)\)</span> ; moyenne pondérée : <span class="math inline">\(8 + 6 + 5 = 19\)</span> min. Vérification : <span class="math inline">\(\omega_i - 1/3 = (0{,}4667 ; -0{,}1833 ; -0{,}2833)\)</span> et <span class="math inline">\(y_i - \bar y = (-40 ; -10 ; 50)\)</span>, d’où <span class="math inline">\(\sum_i (\omega_i - \frac13)(y_i - \bar y) = -18{,}67 + 1{,}83 - 14{,}17
+= -31\)</span>, soit bien <span class="math inline">\(19 - 50\)</span>.</li>
+<li><strong>Faux.</strong> C’est Fisher-Jenks qui maximise le GVF à <span class="math inline">\(k\)</span> fixé, puisqu’elle minimise la SDCM et que la SDAM ne dépend pas de la partition. Ici, les quantiles ont le GVF le plus faible des quatre méthodes (0,808).</li>
+<li>Moyennes de classes : 2 ; 10,5 ; 30. SDCM <span class="math inline">\(= (1 + 0 + 1) + (0{,}25 + 0{,}25) + 0 = 2{,}5\)</span>. Moyenne générale <span class="math inline">\(57/6 = 9{,}5\)</span> ; SDAM <span class="math inline">\(= 72{,}25 + 56{,}25 + 42{,}25 + 0{,}25 + 2{,}25 + 420{,}25 = 593{,}5\)</span> ; GVF <span class="math inline">\(= 1 - 2{,}5/593{,}5 \approx 0{,}996\)</span>. Toute autre partition en trois classes consécutives sépare des valeurs proches ou réunit 30 à une autre valeur : en réunissant {11, 30}, par exemple, la SDCM atteint au moins 180,5. La partition proposée est donc optimale.</li>
+<li><strong>Faux.</strong> Elle peut être un <strong>atypique spatial</strong> si ses voisines ont des valeurs très différentes : c’est le cas de Matam (42 min, contre 107 min en moyenne chez ses voisins).</li>
+<li><span class="math inline">\(1 + \log_2 125 \approx 7{,}97\)</span>, soit 8 classes ; <span class="math inline">\(1 + \log_2 552 \approx 10{,}1\)</span>, soit 10. Pour une carte, on s’en tiendra à 7 classes au plus, quelle que soit la règle.</li>
+<li>L’angleplot montre que les écarts sont les plus forts entre unités alignées nord-sud. C’est le signe d’une <strong>tendance</strong> (le gradient climatique sud-nord) ou d’une anisotropie, pas d’une autocorrélation : une tendance déterministe suffit à produire ce graphique. De plus, l’angleplot ne contrôle pas la distance entre unités. Il faut retirer la tendance avant de mesurer une autocorrélation résiduelle.</li>
+<li>Une palette <strong>divergente</strong> (par exemple brun pour les déficits, vert-bleu pour les excédents) centrée sur 0 %, avec des classes symétriques : le zéro (année normale) a un sens, et les deux côtés doivent se lire comme deux écarts de même nature et de sens opposés.</li>
+</ol>
+</section>
+<section id="bibliographie-commentée" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="bibliographie-commentée"><span class="header-section-number">2.9</span> Bibliographie commentée</h2>
+<ul>
+<li><strong>Bertin, J. (1967).</strong> <em>Sémiologie graphique</em>. Mouton et Gauthier-Villars. Le texte fondateur des variables visuelles ; les premiers chapitres suffisent.</li>
+<li><strong>Fisher, W. D. (1958).</strong> On grouping for maximum homogeneity. <em>Journal of the American Statistical Association</em>, 53, 789-798 ; <strong>Jenks, G. F. (1977).</strong> <em>Optimal Data Classification for Choropleth Maps</em>. University of Kansas. Le critère de la SDCM et son optimisation.</li>
+<li><strong>Laurent, T., Ruiz-Gazen, A., et Thomas-Agnan, C. (2012).</strong> GeoXp: An R package for exploratory spatial data analysis. <em>Journal of Statistical Software</em>, 47(2). La driftmap et l’angleplotmap, avec leur définition et des exemples.</li>
+<li><strong>Brewer, C. A., Hatchard, G. W., et Harrower, M. A. (2003).</strong> ColorBrewer in print. <em>Cartography and Geographic Information Science</em>, 30(1), 5-32. Le choix des palettes.</li>
+<li><strong>Sturges, H. A. (1926).</strong> The choice of a class interval. <em>Journal of the American Statistical Association</em>, 21, 65-66.</li>
+<li><strong>Rey, S., Arribas-Bel, D., et Wolf, L. J. (2023).</strong> <em>Geographic Data Science with Python</em>. CRC Press. Chapitre 5 (choroplèthes, mapclassify) ; l’équivalent R est <strong>Pebesma, E., et Bivand, R. (2023).</strong> <em>Spatial Data Science, with Applications in R</em>. CRC Press.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch1.html" class="pagination-link" aria-label="Conséquences de l'introduction de l'espace dans l'analyse économique">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch3.html" class="pagination-link" aria-label="Cartographie et données géographiques">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Statistique exploratoire spatiale · ENSAE Pierre Ndiaye · ISEP3</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>CC BY-NC-SA 4.0 · Aboubacar HEMA</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Autocorrélation spatiale – Statistique exploratoire spatiale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./td.html" rel="next">
+<link href="./ch4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f995b1373103c555eae3fdcb9dedd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch5.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Statistique exploratoire spatiale</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./avant_propos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Le cours</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux dirigés</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 · L’espace dans l’analyse économique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 · Techniques exploratoires spatiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 · Cartographie et données géographiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 · Matrices de voisinage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 · Autocorrélation spatiale</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pratiquer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aide_memoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aide-mémoire R et Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ressources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ressources à télécharger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#hypothèse-nulle-et-indice-de-moran" id="toc-hypothèse-nulle-et-indice-de-moran" class="nav-link active" data-scroll-target="#hypothèse-nulle-et-indice-de-moran"><span class="header-section-number">5.1</span> Hypothèse nulle et indice de Moran</a>
+  <ul class="collapse">
+  <li><a href="#que-teste-t-on" id="toc-que-teste-t-on" class="nav-link" data-scroll-target="#que-teste-t-on">Que teste-t-on&nbsp;?</a></li>
+  <li><a href="#définition" id="toc-définition" class="nav-link" data-scroll-target="#définition">Définition</a></li>
+  <li><a href="#espérance-sous-lhypothèse-nulle" id="toc-espérance-sous-lhypothèse-nulle" class="nav-link" data-scroll-target="#espérance-sous-lhypothèse-nulle">Espérance sous l’hypothèse nulle</a></li>
+  <li><a href="#variance-et-test-asymptotique" id="toc-variance-et-test-asymptotique" class="nav-link" data-scroll-target="#variance-et-test-asymptotique">Variance et test asymptotique</a></li>
+  <li><a href="#le-test-par-permutations" id="toc-le-test-par-permutations" class="nav-link" data-scroll-target="#le-test-par-permutations">Le test par permutations</a></li>
+  <li><a href="#bornes-de-lindice" id="toc-bornes-de-lindice" class="nav-link" data-scroll-target="#bornes-de-lindice">Bornes de l’indice</a></li>
+  </ul></li>
+  <li><a href="#le-diagramme-de-moran" id="toc-le-diagramme-de-moran" class="nav-link" data-scroll-target="#le-diagramme-de-moran"><span class="header-section-number">5.2</span> Le diagramme de Moran</a></li>
+  <li><a href="#lindice-de-geary" id="toc-lindice-de-geary" class="nav-link" data-scroll-target="#lindice-de-geary"><span class="header-section-number">5.3</span> L’indice de Geary</a></li>
+  <li><a href="#le-corrélogramme-spatial" id="toc-le-corrélogramme-spatial" class="nav-link" data-scroll-target="#le-corrélogramme-spatial"><span class="header-section-number">5.4</span> Le corrélogramme spatial</a></li>
+  <li><a href="#indicateurs-locaux-dassociation-spatiale-lisa" id="toc-indicateurs-locaux-dassociation-spatiale-lisa" class="nav-link" data-scroll-target="#indicateurs-locaux-dassociation-spatiale-lisa"><span class="header-section-number">5.5</span> Indicateurs locaux d’association spatiale (LISA)</a>
+  <ul class="collapse">
+  <li><a href="#définition-1" id="toc-définition-1" class="nav-link" data-scroll-target="#définition-1">Définition</a></li>
+  <li><a href="#test-par-permutations-conditionnelles" id="toc-test-par-permutations-conditionnelles" class="nav-link" data-scroll-target="#test-par-permutations-conditionnelles">Test par permutations conditionnelles</a></li>
+  <li><a href="#tests-multiples" id="toc-tests-multiples" class="nav-link" data-scroll-target="#tests-multiples">Tests multiples</a></li>
+  </ul></li>
+  <li><a href="#les-statistiques-de-getis-ord" id="toc-les-statistiques-de-getis-ord" class="nav-link" data-scroll-target="#les-statistiques-de-getis-ord"><span class="header-section-number">5.6</span> Les statistiques de Getis-Ord</a>
+  <ul class="collapse">
+  <li><a href="#g-global" id="toc-g-global" class="nav-link" data-scroll-target="#g-global">G global</a></li>
+  <li><a href="#gi-et-gi" id="toc-gi-et-gi" class="nav-link" data-scroll-target="#gi-et-gi">Gi et Gi*</a></li>
+  </ul></li>
+  <li><a href="#le-moran-bivarié" id="toc-le-moran-bivarié" class="nav-link" data-scroll-target="#le-moran-bivarié"><span class="header-section-number">5.7</span> Le Moran bivarié</a></li>
+  <li><a href="#taux-et-petits-effectifs" id="toc-taux-et-petits-effectifs" class="nav-link" data-scroll-target="#taux-et-petits-effectifs"><span class="header-section-number">5.8</span> Taux et petits effectifs</a>
+  <ul class="collapse">
+  <li><a href="#le-problème" id="toc-le-problème" class="nav-link" data-scroll-target="#le-problème">Le problème</a></li>
+  <li><a href="#le-lissage-bayésien-empirique-de-marshall" id="toc-le-lissage-bayésien-empirique-de-marshall" class="nav-link" data-scroll-target="#le-lissage-bayésien-empirique-de-marshall">Le lissage bayésien empirique de Marshall</a></li>
+  <li><a href="#le-moran-des-taux-dassunção-et-reis" id="toc-le-moran-des-taux-dassunção-et-reis" class="nav-link" data-scroll-target="#le-moran-des-taux-dassunção-et-reis">Le Moran des taux d’Assunção et Reis</a></li>
+  <li><a href="#un-exemple-sur-une-enquête-simulée" id="toc-un-exemple-sur-une-enquête-simulée" class="nav-link" data-scroll-target="#un-exemple-sur-une-enquête-simulée">Un exemple sur une enquête simulée</a></li>
+  </ul></li>
+  <li><a href="#variables-dichotomiques-les-join-counts" id="toc-variables-dichotomiques-les-join-counts" class="nav-link" data-scroll-target="#variables-dichotomiques-les-join-counts"><span class="header-section-number">5.9</span> Variables dichotomiques&nbsp;: les join counts</a></li>
+  <li><a href="#sec-c5-residus" id="toc-sec-c5-residus" class="nav-link" data-scroll-target="#sec-c5-residus"><span class="header-section-number">5.10</span> Autocorrélation des résidus d’une régression</a></li>
+  <li><a href="#mise-en-œuvre-en-r-et-en-python" id="toc-mise-en-œuvre-en-r-et-en-python" class="nav-link" data-scroll-target="#mise-en-œuvre-en-r-et-en-python"><span class="header-section-number">5.11</span> Mise en œuvre en R et en Python</a></li>
+  <li><a href="#sec-c5-quiz" id="toc-sec-c5-quiz" class="nav-link" data-scroll-target="#sec-c5-quiz"><span class="header-section-number">5.12</span> Testez-vous</a></li>
+  <li><a href="#sec-c5-rep" id="toc-sec-c5-rep" class="nav-link" data-scroll-target="#sec-c5-rep"><span class="header-section-number">5.13</span> Réponses</a></li>
+  <li><a href="#sec-c5-biblio" id="toc-sec-c5-biblio" class="nav-link" data-scroll-target="#sec-c5-biblio"><span class="header-section-number">5.14</span> Bibliographie commentée</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch5.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch5" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Le chapitre 4 a construit la matrice de voisinage <span class="math inline">\(W\)</span>. Ce chapitre l’utilise pour répondre à une question précise&nbsp;: les valeurs d’une variable sont-elles plus semblables entre unités voisines que ne le voudrait le hasard&nbsp;? On mesure d’abord cette ressemblance par des indices <strong>globaux</strong> (Moran, Geary, Getis-Ord), qui résument la carte par un nombre, puis par des indicateurs <strong>locaux</strong> (LISA, <span class="math inline">\(G_i^*\)</span>), qui disent où se trouvent les grappes et les ruptures. On traite enfin trois situations particulières&nbsp;: les taux calculés sur de petits effectifs, les variables dichotomiques et les résidus d’une régression.</p>
+<p><strong>Objectifs du chapitre.</strong> À la fin du chapitre, vous savez&nbsp;:</p>
+<ul>
+<li>définir les indices de Moran et de Geary, établir leur espérance et utiliser leur variance pour un test&nbsp;;</li>
+<li>justifier le test par permutations et choisir entre normalité, randomisation et permutations&nbsp;;</li>
+<li>lire un diagramme de Moran, un corrélogramme spatial, une carte LISA et une carte de <span class="math inline">\(G_i^*\)</span>, en corrigeant les tests multiples&nbsp;;</li>
+<li>traiter les taux instables, les variables binaires (join counts) et les résidus des moindres carrés ordinaires (MCO).</li>
+</ul>
+<p>L’exemple suivi est le temps d’accès à pied à l’établissement de santé le plus proche (Weiss et al.), agrégé par département (<span class="math inline">\(n =\)</span> 46) ou par arrondissement (<span class="math inline">\(n =\)</span> 125), avec la contiguïté reine standardisée en ligne. C’est une <strong>estimation modélisée</strong>, non une mesure directe&nbsp;: les indices décrivent la structure spatiale de cette estimation, incertitude comprise.</p>
+<section id="hypothèse-nulle-et-indice-de-moran" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="hypothèse-nulle-et-indice-de-moran"><span class="header-section-number">5.1</span> Hypothèse nulle et indice de Moran</h2>
+<section id="que-teste-t-on" class="level3">
+<h3 class="anchored" data-anchor-id="que-teste-t-on">Que teste-t-on&nbsp;?</h3>
+<p>On dit qu’une variable présente une <strong>autocorrélation spatiale positive</strong> si les valeurs voisines tendent à se ressembler (grappes), <strong>négative</strong> si elles tendent à s’opposer (damier). L’hypothèse nulle <span class="math inline">\(H_0\)</span> d’absence d’autocorrélation se formalise de trois manières, qui donnent trois tests.</p>
+<ul>
+<li><strong>Normalité</strong>&nbsp;: <span class="math inline">\(y_1, \dots, y_n\)</span> sont indépendants et de même loi normale.</li>
+<li><strong>Randomisation</strong>&nbsp;: les <span class="math inline">\(n\)</span> valeurs observées sont fixées, et leur affectation aux unités est tirée au hasard parmi les <span class="math inline">\(n!\)</span> permutations équiprobables. C’est une hypothèse conditionnelle aux valeurs, sans hypothèse de loi.</li>
+<li><strong>Permutations (Monte-Carlo)</strong>&nbsp;: même hypothèse que la randomisation, mais on approche la loi de la statistique en tirant <span class="math inline">\(R\)</span> permutations au lieu d’utiliser ses deux premiers moments.</li>
+</ul>
+</section>
+<section id="définition" class="level3">
+<h3 class="anchored" data-anchor-id="définition">Définition</h3>
+<p><strong>Définition 5.1 (Moran, 1950).</strong> Avec <span class="math inline">\(z_i = y_i - \bar y\)</span> et les notations du chapitre 4,</p>
+<p><span id="eq-moran"><span class="math display">\[
+I = \frac{n}{S_0} \, \frac{\sum_{i} \sum_{j} w_{ij} \, z_i z_j}{\sum_i z_i^2}
+  = \frac{n}{S_0} \, \frac{z' W z}{z' z} .
+\tag{5.1}\]</span></span></p>
+<p>Le numérateur est une covariance entre chaque valeur et celles de ses voisins, le dénominateur la variance&nbsp;: <span class="math inline">\(I\)</span> ressemble à un coefficient de corrélation entre <span class="math inline">\(z\)</span> et <span class="math inline">\(Wz\)</span>. Avec <span class="math inline">\(W\)</span> standardisée en ligne, <span class="math inline">\(S_0 = n\)</span> et <span class="math inline">\(I = z'Wz / z'z\)</span>.</p>
+<p><strong>Exemple.</strong> Pour le temps d’accès à pied des départements, <span class="math inline">\(I =\)</span> 0,470. Les sommes de <a href="ch4.html#eq-s012" class="quarto-xref">équation&nbsp;<span>4.1</span></a> valent <span class="math inline">\(S_0 =\)</span> 46, <span class="math inline">\(S_1 =\)</span> 22,932 et <span class="math inline">\(S_2 =\)</span> 190,210.</p>
+</section>
+<section id="espérance-sous-lhypothèse-nulle" class="level3">
+<h3 class="anchored" data-anchor-id="espérance-sous-lhypothèse-nulle">Espérance sous l’hypothèse nulle</h3>
+<p><strong>Proposition 5.1.</strong> Sous randomisation comme sous normalité, <span class="math inline">\(E(I) = -\dfrac{1}{n-1}\)</span>.</p>
+<p><em>Démonstration (randomisation).</em> Sous permutation aléatoire, le dénominateur <span class="math inline">\(\sum z_i^2\)</span> est constant&nbsp;; seul le numérateur est aléatoire. Pour <span class="math inline">\(i \ne j\)</span>, le couple <span class="math inline">\((z_{\pi(i)}, z_{\pi(j)})\)</span> est uniformément réparti sur les <span class="math inline">\(n(n-1)\)</span> couples d’indices distincts, donc</p>
+<p><span class="math display">\[
+E(z_{\pi(i)} z_{\pi(j)}) = \frac{1}{n(n-1)} \sum_{k \ne l} z_k z_l
+= \frac{1}{n(n-1)} \Big[ \big(\textstyle\sum_k z_k\big)^2 - \sum_k z_k^2 \Big]
+= -\frac{\sum_k z_k^2}{n(n-1)},
+\]</span></p>
+<p>puisque <span class="math inline">\(\sum_k z_k = 0\)</span>. Comme <span class="math inline">\(w_{ii} = 0\)</span>, <span class="math inline">\(E\big(\sum_{i \ne j} w_{ij} z_{\pi(i)} z_{\pi(j)}\big) = -S_0 \sum_k z_k^2 / (n(n-1))\)</span>, et</p>
+<p><span class="math display">\[
+E(I) = \frac{n}{S_0} \cdot \frac{-S_0 \sum_k z_k^2}{n(n-1) \sum_k z_k^2} = -\frac{1}{n-1}. \quad \square
+\]</span></p>
+<p><em>Démonstration (normalité).</em> Écrivons <span class="math inline">\(z = M y\)</span> avec <span class="math inline">\(M = I_n - \frac1n \mathbf 1 \mathbf 1'\)</span>, projecteur de rang <span class="math inline">\(n-1\)</span>. Le rapport <span class="math inline">\(Q = z'Wz / z'z\)</span> ne dépend que de la direction de <span class="math inline">\(z\)</span>&nbsp;; pour <span class="math inline">\(y\)</span> gaussien centré réduit, cette direction est uniforme sur la sphère de l’image de <span class="math inline">\(M\)</span> et indépendante de la norme <span class="math inline">\(z'z\)</span> (théorème de Pitman-Koopmans). Donc <span class="math inline">\(E(z'Wz) = E(Q)\,E(z'z)\)</span>, d’où <span class="math inline">\(E(Q) = \mathrm{tr}(MWM) / \mathrm{tr}(M) = \mathrm{tr}(MW)/(n-1)\)</span>. Or <span class="math inline">\(\mathrm{tr}(MW) = \mathrm{tr}(W) - \frac1n \mathbf 1' W \mathbf 1 = -S_0/n\)</span>, ce qui donne le même résultat. <span class="math inline">\(\square\)</span></p>
+<p>L’espérance est donc <strong>légèrement négative</strong>, et non nulle&nbsp;: −0,0222 pour 46 départements. C’est l’effet du centrage&nbsp;: une fois la moyenne retirée, une valeur au-dessus de la moyenne est «&nbsp;compensée&nbsp;» par des valeurs en dessous. On interprète le signe de <span class="math inline">\(I - E(I)\)</span>, pas celui de <span class="math inline">\(I\)</span>.</p>
+</section>
+<section id="variance-et-test-asymptotique" class="level3">
+<h3 class="anchored" data-anchor-id="variance-et-test-asymptotique">Variance et test asymptotique</h3>
+<p><strong>Proposition 5.2 (Cliff et Ord, 1981).</strong> Avec <span class="math inline">\(b_2 = n \sum_i z_i^4 / (\sum_i z_i^2)^2\)</span> (coefficient d’aplatissement, ou kurtosis, empirique, égal à 3 pour une loi normale),</p>
+<p><span id="eq-var-norm"><span class="math display">\[
+V_N(I) = \frac{n^2 S_1 - n S_2 + 3 S_0^2}{S_0^2 \, (n^2 - 1)} - E(I)^2 \qquad \text{(normalité)},
+\tag{5.2}\]</span></span></p>
+<p><span id="eq-var-rand"><span class="math display">\[
+V_R(I) = \frac{n A - b_2 B}{(n-1)(n-2)(n-3) \, S_0^2} - E(I)^2 , \qquad
+\begin{aligned} A &amp;= (n^2 - 3n + 3) S_1 - n S_2 + 3 S_0^2 , \\ B &amp;= (n^2 - n) S_1 - 2n S_2 + 6 S_0^2 \end{aligned}
+\qquad \text{(randomisation)}.
+\tag{5.3}\]</span></span></p>
+<p><em>Esquisse de preuve.</em> On calcule <span class="math inline">\(E\big[(\sum_{i \ne j} w_{ij} z_{\pi(i)} z_{\pi(j)})^2\big]\)</span> en développant le carré&nbsp;: on obtient des sommes <span class="math inline">\(\sum w_{ij} w_{kl} z_{\pi(i)} z_{\pi(j)} z_{\pi(k)} z_{\pi(l)}\)</span> que l’on classe selon le nombre d’indices distincts parmi <span class="math inline">\((i, j, k, l)\)</span>. Deux indices distincts (<span class="math inline">\(\{k,l\} = \{i,j\}\)</span>) donnent le terme en <span class="math inline">\(S_1\)</span>&nbsp;; trois indices distincts (un indice commun) le terme en <span class="math inline">\(S_2\)</span>&nbsp;; quatre indices distincts le terme en <span class="math inline">\(S_0^2\)</span>. Les espérances des produits de <span class="math inline">\(z_{\pi(\cdot)}\)</span> s’expriment, comme dans la proposition 5.1, à l’aide de <span class="math inline">\(\sum z^2\)</span> et <span class="math inline">\(\sum z^4\)</span>, d’où l’apparition de <span class="math inline">\(b_2\)</span>. Sous normalité, on remplace ces moments par ceux de la loi normale. Le calcul complet est donné par Cliff et Ord (1981, chapitre 2)&nbsp;; voir aussi Le Gallo (2002) pour une présentation en français.</p>
+<p>La statistique <span class="math inline">\(Z = (I - E(I)) / \sqrt{V(I)}\)</span> suit approximativement une loi <span class="math inline">\(\mathcal N(0, 1)\)</span> sous <span class="math inline">\(H_0\)</span> lorsque <span class="math inline">\(n\)</span> est grand et que <span class="math inline">\(W\)</span> n’est pas dominée par quelques unités (Cliff et Ord, 1981). L’approximation est médiocre pour de petits <span class="math inline">\(n\)</span> et des variables très asymétriques, ce qui motive le test par permutations.</p>
+<div class="cell" data-execution_count="3">
+<div id="tbl-c5-moments" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c5-moments-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.1: Moments de l’indice de Moran du temps d’accès à pied (départements, reine en ligne)&nbsp;: formules <a href="#eq-var-norm" class="quarto-xref">équation&nbsp;<span>5.2</span></a> et <a href="#eq-var-rand" class="quarto-xref">équation&nbsp;<span>5.3</span></a> programmées à la main, comparées à esda. Les mêmes valeurs sont obtenues avec spdep::moran.test.
+</figcaption>
+<div aria-describedby="tbl-c5-moments-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="3">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hypothèse</th>
+<th style="text-align: right;"><span class="math inline">\(E(I)\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(V(I)\)</span> formule</th>
+<th style="text-align: right;"><span class="math inline">\(V(I)\)</span> esda</th>
+<th style="text-align: right;"><span class="math inline">\(Z\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Normalité</td>
+<td style="text-align: right;">−0,0222</td>
+<td style="text-align: right;">0,009812</td>
+<td style="text-align: right;">0,009812</td>
+<td style="text-align: right;">4,97</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Randomisation</td>
+<td style="text-align: right;">−0,0222</td>
+<td style="text-align: right;">0,009080</td>
+<td style="text-align: right;">0,009080</td>
+<td style="text-align: right;">5,17</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Ici, <span class="math inline">\(b_2 =\)</span> 5,96&nbsp;: la distribution du temps d’accès a des queues nettement plus épaisses qu’une loi normale (valeurs extrêmes à droite, avec Ranérou à plus de 200 minutes). L’hypothèse de normalité n’est pas plausible et l’on préfère la randomisation ou les permutations.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: p-valeur unilatérale ou bilatérale
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>spdep::moran.test</code> donne par défaut une p-valeur <strong>unilatérale</strong> (alternative «&nbsp;autocorrélation positive&nbsp;»), esda une p-valeur <strong>bilatérale</strong> (<code>p_norm</code>, <code>p_rand</code>). Pour la même statistique <span class="math inline">\(Z\)</span>, la seconde est le double de la première. On précise toujours l’alternative.</p>
+</div>
+</div>
+</section>
+<section id="le-test-par-permutations" class="level3">
+<h3 class="anchored" data-anchor-id="le-test-par-permutations">Le test par permutations</h3>
+<p>On tire <span class="math inline">\(R\)</span> permutations aléatoires des valeurs entre unités, on calcule <span class="math inline">\(I\)</span> pour chacune, et on situe l’indice observé dans cette distribution. Si <span class="math inline">\(M\)</span> des <span class="math inline">\(R\)</span> valeurs simulées sont supérieures ou égales à l’indice observé,</p>
+<p><span id="eq-pperm"><span class="math display">\[
+p = \frac{M + 1}{R + 1} .
+\tag{5.4}\]</span></span></p>
+<p><strong>Proposition 5.3.</strong> Sous <span class="math inline">\(H_0\)</span> (randomisation), et en l’absence d’ex æquo, <span class="math inline">\(P(p \le \alpha) \le \alpha\)</span> pour tout <span class="math inline">\(\alpha \in [0, 1]\)</span>&nbsp;: le test qui rejette quand <span class="math inline">\(p \le \alpha\)</span> est de niveau <span class="math inline">\(\alpha\)</span>, quel que soit <span class="math inline">\(R\)</span>.</p>
+<p><em>Démonstration.</em> Sous <span class="math inline">\(H_0\)</span>, la permutation observée est elle-même un tirage uniforme parmi les <span class="math inline">\(n!\)</span> permutations&nbsp;: l’indice observé <span class="math inline">\(I_0\)</span> et les simulés <span class="math inline">\(I_1, \dots, I_R\)</span> forment <span class="math inline">\(R+1\)</span> variables échangeables. Le rang de <span class="math inline">\(I_0\)</span> parmi elles est donc uniforme sur <span class="math inline">\(\{1, \dots, R+1\}\)</span>. Or <span class="math inline">\(p \le \alpha\)</span> équivaut à <span class="math inline">\(M + 1 \le \alpha (R+1)\)</span>, c’est-à-dire à ce que <span class="math inline">\(I_0\)</span> soit parmi les <span class="math inline">\(\lfloor \alpha (R+1) \rfloor\)</span> plus grandes valeurs, événement de probabilité <span class="math inline">\(\lfloor \alpha(R+1) \rfloor / (R+1) \le \alpha\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Le «&nbsp;<span class="math inline">\(+1\)</span>&nbsp;» n’est donc pas une convention arbitraire&nbsp;: il compte l’observation parmi les tirages possibles et garantit le niveau du test. Il entraîne aussi que la plus petite p-valeur atteignable est <span class="math inline">\(1/(R+1)\)</span>&nbsp;: avec <span class="math inline">\(R = 999\)</span>, on ne peut pas écrire mieux que <span class="math inline">\(p = 0{,}001\)</span>. esda rapporte la p-valeur du côté où se trouve l’indice observé (<code>p_sim</code>), ce qui revient à un test unilatéral dans la direction observée.</p>
+<p>Pour le temps d’accès, aucune des 999 permutations ne dépasse <span class="math inline">\(I =\)</span> 0,470 (<span class="math inline">\(M = 0\)</span>), d’où <span class="math inline">\(p =\)</span> 0,001 (<a href="#fig-c5-moran" class="quarto-xref">figure&nbsp;<span>5.1</span></a>, à gauche). La moyenne des simulations, −0,0290, est proche de <span class="math inline">\(E(I)\)</span>, et leur variance, 0,00903, proche de <span class="math inline">\(V_R(I)\)</span>, comme attendu.</p>
+</section>
+<section id="bornes-de-lindice" class="level3">
+<h3 class="anchored" data-anchor-id="bornes-de-lindice">Bornes de l’indice</h3>
+<p><strong>Proposition 5.4 (de Jong, Sprenger et van Veen, 1984).</strong> Soit <span class="math inline">\(W_s = (W + W')/2\)</span> et <span class="math inline">\(\lambda_{\min}\)</span>, <span class="math inline">\(\lambda_{\max}\)</span> les valeurs propres extrêmes de <span class="math inline">\(M W_s M\)</span>. Alors <span class="math inline">\(\frac{n}{S_0} \lambda_{\min} \le I \le \frac{n}{S_0} \lambda_{\max}\)</span>, et les bornes sont atteintes.</p>
+<p><em>Démonstration.</em> <span class="math inline">\(z'Wz = z'W_s z\)</span> (un scalaire est égal à sa transposée) et <span class="math inline">\(z = Mz\)</span>, donc <span class="math inline">\(z'Wz / z'z = z' M W_s M z / z'z\)</span> est un quotient de Rayleigh de la matrice symétrique <span class="math inline">\(M W_s M\)</span>&nbsp;; il est compris entre ses valeurs propres extrêmes, atteintes en leurs vecteurs propres (qui sont orthogonaux à <span class="math inline">\(\mathbf 1\)</span>, donc centrés, sauf pour la valeur propre 0 associée à <span class="math inline">\(\mathbf 1\)</span>). <span class="math inline">\(\square\)</span></p>
+<p>Pour la contiguïté reine en ligne des départements, <span class="math inline">\(I\)</span> est compris entre −0,645 et 1,008. <strong>L’indice de Moran n’est pas borné par 1</strong> et ses bornes ne sont pas symétriques&nbsp;: une valeur de 0,47 ne se lit pas comme «&nbsp;une corrélation de 47&nbsp;%&nbsp;». Avec la matrice binaire, les bornes deviennent −0,632 et 1,084&nbsp;: elles dépendent de <span class="math inline">\(W\)</span>, ce qui rend délicate la comparaison d’indices calculés avec des matrices différentes.</p>
+</section>
+</section>
+<section id="le-diagramme-de-moran" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="le-diagramme-de-moran"><span class="header-section-number">5.2</span> Le diagramme de Moran</h2>
+<p>Le diagramme de Moran (Anselin, 1996) place chaque unité dans un plan&nbsp;: en abscisse sa valeur centrée réduite <span class="math inline">\(z_i\)</span>, en ordonnée la moyenne <span class="math inline">\((Wz)_i\)</span> de ses voisins.</p>
+<p><strong>Proposition 5.5.</strong> La pente de la droite des moindres carrés de <span class="math inline">\(Wz\)</span> sur <span class="math inline">\(z\)</span> (avec constante) vaut <span class="math inline">\(\frac{S_0}{n} I\)</span>&nbsp;; avec <span class="math inline">\(W\)</span> standardisée en ligne sans île, elle vaut exactement <span class="math inline">\(I\)</span>.</p>
+<p><em>Démonstration.</em> La pente est <span class="math inline">\(\widehat{\mathrm{Cov}}(z, Wz) / \widehat{V}(z) = \sum_i z_i \big((Wz)_i - \overline{Wz}\big) / \sum_i z_i^2\)</span>. Comme <span class="math inline">\(\sum_i z_i = 0\)</span>, le terme en <span class="math inline">\(\overline{Wz}\)</span> disparaît&nbsp;: la pente vaut <span class="math inline">\(z'Wz / z'z = \frac{S_0}{n} I\)</span> d’après <a href="#eq-moran" class="quarto-xref">équation&nbsp;<span>5.1</span></a>. Elle ne dépend pas de la réduction de <span class="math inline">\(z\)</span>, qui multiplie <span class="math inline">\(z\)</span> et <span class="math inline">\(Wz\)</span> par la même constante. <span class="math inline">\(\square\)</span></p>
+<p>Les quatre quadrants se lisent ainsi&nbsp;: haut-droite (HH), une valeur forte entourée de valeurs fortes&nbsp;; bas-gauche (LL), une valeur faible entourée de faibles&nbsp;; bas-droite (HL) et haut-gauche (LH), une unité qui s’oppose à son voisinage. Sur les départements, on compte 14 HH, 19 LL, 6 HL et 7 LH. Les départements HL sont Gossas, Birkelane, Médina-Yorofoula, Kébémer, Goudomp, Sédhiou. La position dans un quadrant n’est pas un test&nbsp;: elle décrit, elle ne dit pas si l’écart est significatif (c’est l’objet des LISA).</p>
+<div id="cell-fig-c5-moran" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-c5-moran" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c5-moran-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch5_files/figure-html/fig-c5-moran-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-moran-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Gauche&nbsp;: distribution de l’indice de Moran sous 999 permutations (temps d’accès à pied, départements, reine en ligne), avec l’indice observé et son espérance. Droite&nbsp;: diagramme de Moran&nbsp;; la pente de la droite est I.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Les points éloignés de la droite ont une influence forte sur <span class="math inline">\(I\)</span>&nbsp;: ce sont soit des valeurs extrêmes de <span class="math inline">\(z\)</span>, soit des unités dont le voisinage est atypique. On peut repérer les points influents par les outils habituels de la régression (levier, distance de Cook), comme le fait <code>spdep::moran.plot</code>.</p>
+</section>
+<section id="lindice-de-geary" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="lindice-de-geary"><span class="header-section-number">5.3</span> L’indice de Geary</h2>
+<p><strong>Définition 5.2 (Geary, 1954).</strong></p>
+<p><span id="eq-geary"><span class="math display">\[
+C = \frac{(n - 1) \sum_i \sum_j w_{ij} (y_i - y_j)^2}{2 S_0 \sum_i z_i^2} .
+\tag{5.5}\]</span></span></p>
+<p>Geary compare les voisins <strong>entre eux</strong>, par leurs écarts au carré, et non chaque valeur à la moyenne. <span class="math inline">\(C\)</span> est positif&nbsp;; <span class="math inline">\(C &lt; 1\)</span> signale une autocorrélation positive (voisins proches), <span class="math inline">\(C &gt; 1\)</span> une autocorrélation négative.</p>
+<p><strong>Proposition 5.6.</strong> Sous randomisation, <span class="math inline">\(E(C) = 1\)</span>.</p>
+<p><em>Démonstration.</em> Pour <span class="math inline">\(i \ne j\)</span>, <span class="math inline">\(E\big[(y_{\pi(i)} - y_{\pi(j)})^2\big] = \frac{1}{n(n-1)} \sum_{k \ne l} (y_k - y_l)^2\)</span>. Or <span class="math inline">\(\sum_{k, l} (y_k - y_l)^2 = 2n \sum_k z_k^2\)</span> (développer autour de <span class="math inline">\(\bar y\)</span>), et les termes <span class="math inline">\(k = l\)</span> sont nuls. Donc <span class="math inline">\(E\big[(y_{\pi(i)} - y_{\pi(j)})^2\big] = 2 \sum_k z_k^2 / (n-1)\)</span>, et <span class="math inline">\(E(C) = \frac{(n-1) \, S_0 \cdot 2 \sum z^2 / (n-1)}{2 S_0 \sum z^2} = 1\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Sous normalité, <span class="math inline">\(V_N(C) = \frac{(2 S_1 + S_2)(n-1) - 4 S_0^2}{2(n+1) S_0^2}\)</span>&nbsp;; la variance sous randomisation fait intervenir <span class="math inline">\(b_2\)</span> (Cliff et Ord, 1981&nbsp;; formule reprise dans l’aide-mémoire). Nos formules programmées donnent <span class="math inline">\(V_N(C) =\)</span> 0,01086 et <span class="math inline">\(V_R(C) =\)</span> 0,01258, identiques à esda (0,01086, 0,01258) et à <code>spdep::geary.test</code>.</p>
+<p><strong>Lien avec le variogramme.</strong> Le semi-variogramme d’un processus stationnaire est <span class="math inline">\(\gamma(h) = \frac12 E\big[(Y(s) - Y(s+h))^2\big]\)</span>. Le numérateur de Geary, divisé par <span class="math inline">\(2 S_0\)</span>, est un semi-variogramme empirique <strong>pondéré par <span class="math inline">\(W\)</span></strong>, et <span class="math inline">\(\sum z^2/(n-1)\)</span> est la variance empirique <span class="math inline">\(s^2\)</span>&nbsp;:</p>
+<p><span class="math display">\[
+C = \frac{\hat\gamma_W}{s^2}, \qquad \hat\gamma_W = \frac{1}{2 S_0} \sum_i \sum_j w_{ij} (y_i - y_j)^2 .
+\]</span></p>
+<p>Sans autocorrélation, la demi-différence quadratique entre voisins égale la variance (<span class="math inline">\(C = 1\)</span>)&nbsp;; avec une autocorrélation positive, les voisins diffèrent moins que deux unités prises au hasard (<span class="math inline">\(C &lt; 1\)</span>). Moran est lui l’analogue d’un <strong>corrélogramme</strong>. Pour un processus stationnaire, <span class="math inline">\(\gamma(h) = \sigma^2 (1 - \rho(h))\)</span>, ce qui explique que <span class="math inline">\(I\)</span> et <span class="math inline">\(1 - C\)</span> varient en général dans le même sens.</p>
+<div class="cell" data-execution_count="5">
+<div id="tbl-c5-moran-geary" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c5-moran-geary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.2: Temps d’accès à pied, départements, contiguïté reine standardisée en ligne&nbsp;; p-valeurs par 999 permutations (graine 20270101).
+</figcaption>
+<div aria-describedby="tbl-c5-moran-geary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Indice</th>
+<th style="text-align: right;">Valeur</th>
+<th style="text-align: right;">Espérance sous <span class="math inline">\(H_0\)</span></th>
+<th style="text-align: right;">p-valeur (permutations)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(I\)</span> de Moran</td>
+<td style="text-align: right;">0,470</td>
+<td style="text-align: right;">−0,022</td>
+<td style="text-align: right;">0,001</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(C\)</span> de Geary</td>
+<td style="text-align: right;">0,591</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0,001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Les deux indices concluent dans le même sens. Geary, fondé sur des différences au carré entre voisins, est plus sensible aux contrastes locaux et aux valeurs atypiques&nbsp;; Moran est plus sensible à la structure d’ensemble. Un désaccord entre les deux signale souvent une hétérogénéité locale qui mérite une analyse par LISA.</p>
+</section>
+<section id="le-corrélogramme-spatial" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="le-corrélogramme-spatial"><span class="header-section-number">5.4</span> Le corrélogramme spatial</h2>
+<p>En remplaçant <span class="math inline">\(W\)</span> par la matrice des voisins d’ordre <span class="math inline">\(k\)</span> (définition 4.2), standardisée en ligne, on obtient un indice <span class="math inline">\(I^{(k)}\)</span> par ordre de contiguïté&nbsp;: c’est le <strong>corrélogramme spatial</strong>. Le test de chaque ordre utilise les moments de la proposition 5.2, calculés avec <span class="math inline">\(W^{(k)}\)</span>.</p>
+<div id="cell-fig-c5-correlo" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div id="fig-c5-correlo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c5-correlo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch5_files/figure-html/fig-c5-correlo-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-correlo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Corrélogramme spatial du temps d’accès à pied (départements, ordres 1 à 5 de la contiguïté reine, chaque matrice standardisée en ligne). Barres&nbsp;: ± 2 écarts types sous randomisation.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>L’indice décroît régulièrement&nbsp;: 0,470, 0,298, 0,125, −0,073, −0,268 pour les ordres 1 à 5. L’autocorrélation est forte et significative aux ordres 1 et 2, s’estompe à l’ordre 3 et devient <strong>significativement négative à l’ordre 5</strong> (<span class="math inline">\(p =\)</span> 0,002 sous randomisation, test bilatéral). Ce profil est celui d’une <strong>tendance d’ensemble</strong> plutôt que d’une simple dépendance de proche en proche&nbsp;: les départements éloignés de cinq frontières opposent souvent l’ouest urbanisé, aux temps d’accès courts, à l’est enclavé. Le corrélogramme ne dit pas pourquoi&nbsp;; il invite à modéliser la tendance (par la densité, par exemple) avant d’interpréter l’autocorrélation résiduelle (<a href="#sec-c5-residus" class="quarto-xref"><span>Section 5.10</span></a>). Avec 46 unités, les ordres élevés reposent sur des paires de départements situés aux bords du pays&nbsp;: on n’interprète pas plus de 4 ou 5 ordres.</p>
+</section>
+<section id="indicateurs-locaux-dassociation-spatiale-lisa" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="indicateurs-locaux-dassociation-spatiale-lisa"><span class="header-section-number">5.5</span> Indicateurs locaux d’association spatiale (LISA)</h2>
+<section id="définition-1" class="level3">
+<h3 class="anchored" data-anchor-id="définition-1">Définition</h3>
+<p><strong>Définition 5.3 (Anselin, 1995).</strong> Un indicateur local d’association spatiale est une statistique <span class="math inline">\(L_i\)</span> calculée pour chaque unité, telle que (a) <span class="math inline">\(L_i\)</span> mesure le regroupement de valeurs semblables autour de <span class="math inline">\(i\)</span>, et (b) la somme des <span class="math inline">\(L_i\)</span> est proportionnelle à un indicateur global.</p>
+<p>Le <strong>Moran local</strong> est</p>
+<p><span id="eq-lisa"><span class="math display">\[
+I_i = \frac{z_i}{m_2} \sum_j w_{ij} z_j, \qquad m_2 = \frac{1}{n} \sum_k z_k^2 .
+\tag{5.6}\]</span></span></p>
+<p><span class="math inline">\(I_i &gt; 0\)</span> si <span class="math inline">\(z_i\)</span> et la moyenne de ses voisins ont le même signe (HH ou LL), <span class="math inline">\(I_i &lt; 0\)</span> sinon (HL ou LH).</p>
+<p><strong>Proposition 5.7.</strong> <span class="math inline">\(\sum_i I_i = S_0 \, I\)</span>. Avec <span class="math inline">\(W\)</span> standardisée en ligne sans île, <span class="math inline">\(\frac{1}{n} \sum_i I_i = I\)</span>.</p>
+<p><em>Démonstration.</em> <span class="math inline">\(\sum_i I_i = \frac{1}{m_2} \sum_i \sum_j w_{ij} z_i z_j = \frac{n \, z'Wz}{z'z} = S_0 \, I\)</span> d’après <a href="#eq-moran" class="quarto-xref">équation&nbsp;<span>5.1</span></a>. <span class="math inline">\(\square\)</span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: deux normalisations du Moran local
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>spdep (<code>localmoran</code>) utilise <span class="math inline">\(m_2 = \sum z^2 / n\)</span> comme ci-dessus. esda (<code>Moran_Local</code>) divise par <span class="math inline">\(\sum z^2 / (n-1)\)</span>&nbsp;: ses <span class="math inline">\(I_i\)</span> valent <span class="math inline">\(\frac{n-1}{n}\)</span> fois ceux de spdep, et leur somme vaut <span class="math inline">\(\frac{n-1}{n} S_0 I\)</span>. Sur les 125 arrondissements, la somme des <span class="math inline">\(I_i\)</span> de esda vaut 72,006, exactement <span class="math inline">\(\frac{n-1}{n} S_0 I =\)</span> 72,006. Les tests, qui ne dépendent pas d’une constante multiplicative, sont identiques.</p>
+</div>
+</div>
+</section>
+<section id="test-par-permutations-conditionnelles" class="level3">
+<h3 class="anchored" data-anchor-id="test-par-permutations-conditionnelles">Test par permutations conditionnelles</h3>
+<p>Pour tester <span class="math inline">\(I_i\)</span>, on <strong>fixe</strong> <span class="math inline">\(y_i\)</span> à sa place et l’on permute les <span class="math inline">\(n - 1\)</span> autres valeurs entre les autres unités (permutation conditionnelle). On obtient une distribution de référence de <span class="math inline">\(I_i\)</span> propre à l’unité <span class="math inline">\(i\)</span>, qui tient compte de son nombre de voisins. La p-valeur est donnée par <a href="#eq-pperm" class="quarto-xref">équation&nbsp;<span>5.4</span></a>. Les moments analytiques de <span class="math inline">\(I_i\)</span> existent (Anselin, 1995), mais l’approximation normale est mauvaise pour un indice qui repose sur 2 à 8 voisins.</p>
+</section>
+<section id="tests-multiples" class="level3">
+<h3 class="anchored" data-anchor-id="tests-multiples">Tests multiples</h3>
+<p>Sur les 125 arrondissements, on effectue 125 tests. Même si <span class="math inline">\(H_0\)</span> était vraie partout, environ <span class="math inline">\(5\,\%\)</span> d’entre eux, soit 6, seraient significatifs au seuil de <span class="math inline">\(5\,\%\)</span>. Il faut contrôler une erreur globale.</p>
+<ul>
+<li><strong>Bonferroni</strong> contrôle le taux d’erreur de la famille (FWER), <span class="math inline">\(P(\text{au moins un faux positif}) \le \alpha\)</span>&nbsp;: on rejette <span class="math inline">\(H_{0,i}\)</span> si <span class="math inline">\(p_i \le \alpha / n\)</span>. C’est valable sous toute dépendance, mais très conservateur.</li>
+<li><strong>Benjamini et Hochberg (1995)</strong> contrôlent le <strong>taux de fausses découvertes</strong> (FDR), l’espérance de la proportion de faux positifs parmi les rejets. On trie <span class="math inline">\(p_{(1)} \le \dots \le p_{(n)}\)</span>, on cherche le plus grand <span class="math inline">\(k\)</span> tel que <span class="math inline">\(p_{(k)} \le k \alpha / n\)</span> et l’on rejette les <span class="math inline">\(k\)</span> hypothèses correspondantes. Le contrôle est garanti sous indépendance et sous une forme de dépendance positive (Benjamini et Yekutieli, 2001).</li>
+</ul>
+<p>Les LISA voisins partagent des données&nbsp;: leurs tests sont dépendants, et aucune des deux corrections n’est exacte. Bonferroni reste valide mais très sévère&nbsp;; Benjamini-Hochberg est un compromis raisonnable et usuel. Notons enfin qu’avec <span class="math inline">\(R = 9\,999\)</span> permutations, la plus petite p-valeur est <span class="math inline">\(10^{-4}\)</span>&nbsp;: le seuil de Bonferroni, <span class="math inline">\(0{,}05/125 = 4 \times 10^{-4}\)</span>, n’est atteignable qu’avec au moins quelques milliers de permutations.</p>
+<div id="cell-fig-c5-lisa" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div id="fig-c5-lisa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c5-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch5_files/figure-html/fig-c5-lisa-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: Carte des grappes LISA du temps d’accès à pied (125 arrondissements, reine en ligne, 9 999 permutations conditionnelles, graine 20270101). Gauche&nbsp;: p &lt; 0,05 sans correction. Droite&nbsp;: après correction de Benjamini-Hochberg.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Sans correction, 48 arrondissements sont significatifs&nbsp;: 19 HH, 22 LL, 0 HL et 7 LH. Après correction, il en reste 34 (Benjamini-Hochberg) et 9 (Bonferroni). Les grappes HH, aux temps d’accès longs, se situent à l’est et au centre&nbsp;; les grappes LL, à l’ouest. Ce que montrent les données, c’est une organisation spatiale nette de l’estimation du temps d’accès&nbsp;; elles ne montrent pas les causes de cette organisation (densité, réseau routier, implantation des structures de santé), que l’analyse exploratoire ne permet pas de départager.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>À retenir&nbsp;: lire une carte LISA
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une carte LISA dépend de quatre choix à rapporter&nbsp;: <span class="math inline">\(W\)</span>, le nombre de permutations (et la graine), le seuil, et la correction des tests multiples. Une unité HH significative est une unité à valeur forte <strong>dont le voisinage est aussi fort</strong>&nbsp;; le cœur d’une grappe et ses voisins se recouvrent, car les mêmes valeurs entrent dans plusieurs <span class="math inline">\(I_i\)</span>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="les-statistiques-de-getis-ord" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="les-statistiques-de-getis-ord"><span class="header-section-number">5.6</span> Les statistiques de Getis-Ord</h2>
+<section id="g-global" class="level3">
+<h3 class="anchored" data-anchor-id="g-global">G global</h3>
+<p><strong>Définition 5.4 (Getis et Ord, 1992).</strong> Pour une variable strictement positive et une matrice <span class="math inline">\(W\)</span> binaire symétrique (en pratique un seuil de distance ou une contiguïté),</p>
+<p><span id="eq-G"><span class="math display">\[
+G = \frac{\sum_i \sum_{j \ne i} w_{ij} \, y_i y_j}{\sum_i \sum_{j \ne i} y_i y_j}, \qquad
+E(G) = \frac{S_0}{n(n-1)} .
+\tag{5.7}\]</span></span></p>
+<p><span class="math inline">\(G\)</span> est la part du «&nbsp;produit total&nbsp;» <span class="math inline">\(\sum_{i \ne j} y_i y_j\)</span> qui se trouve entre voisins. L’espérance s’obtient comme à la proposition 5.1&nbsp;: sous randomisation, chaque paire ordonnée <span class="math inline">\((i,j)\)</span> a la même espérance <span class="math inline">\(\frac{1}{n(n-1)} \sum_{k \ne l} y_k y_l\)</span>. Si <span class="math inline">\(G &gt; E(G)\)</span>, les <strong>fortes valeurs</strong> se regroupent&nbsp;; si <span class="math inline">\(G &lt; E(G)\)</span>, ce sont les faibles. Contrairement à Moran, <span class="math inline">\(G\)</span> distingue la concentration des valeurs fortes de celle des valeurs faibles. Pour le temps d’accès des arrondissements (reine binaire), <span class="math inline">\(G =\)</span> 0,0563 contre <span class="math inline">\(E(G) =\)</span> 0,0397 (<span class="math inline">\(Z =\)</span> 8,58)&nbsp;: les longs temps d’accès sont concentrés entre arrondissements voisins.</p>
+</section>
+<section id="gi-et-gi" class="level3">
+<h3 class="anchored" data-anchor-id="gi-et-gi">Gi et Gi*</h3>
+<p><strong>Définition 5.5.</strong> La statistique locale <span class="math inline">\(G_i\)</span> est la part de la somme des valeurs qui se trouve chez les voisins de <span class="math inline">\(i\)</span>, et <span class="math inline">\(G_i^*\)</span> la même en incluant <span class="math inline">\(i\)</span> lui-même (<span class="math inline">\(w_{ii} = 1\)</span>)&nbsp;:</p>
+<p><span id="eq-Gi"><span class="math display">\[
+G_i = \frac{\sum_{j \ne i} w_{ij} y_j}{\sum_{j \ne i} y_j}, \qquad
+G_i^* = \frac{\sum_{j} w_{ij} y_j}{\sum_{j} y_j} .
+\tag{5.8}\]</span></span></p>
+<p>En pratique on rapporte la version centrée réduite. Pour <span class="math inline">\(G_i^*\)</span>, avec <span class="math inline">\(W_i = \sum_j w_{ij}\)</span> (diagonale incluse), <span class="math inline">\(\bar y\)</span> et <span class="math inline">\(s\)</span> la moyenne et l’écart type (diviseur <span class="math inline">\(n\)</span>) de toutes les valeurs&nbsp;:</p>
+<p><span id="eq-Gistar"><span class="math display">\[
+Z(G_i^*) = \frac{\sum_j w_{ij} y_j - \bar y \, W_i}{s \sqrt{\big(n \sum_j w_{ij}^2 - W_i^2\big) / (n - 1)}} .
+\tag{5.9}\]</span></span></p>
+<p>Un <span class="math inline">\(Z\)</span> fortement positif désigne un <strong>point chaud</strong> (des valeurs fortes concentrées autour de <span class="math inline">\(i\)</span>), un <span class="math inline">\(Z\)</span> fortement négatif un <strong>point froid</strong>. Notre programmation de <a href="#eq-Gistar" class="quarto-xref">équation&nbsp;<span>5.9</span></a> reproduit les scores de <code>esda.G_Local</code> et de <code>spdep::localG</code> à <span class="math inline">\(10^{-14}\)</span> près.</p>
+<div id="cell-fig-c5-gi" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div id="fig-c5-gi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c5-gi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch5_files/figure-html/fig-c5-gi-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-gi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: Statistique Gi* du temps d’accès à pied (125 arrondissements, reine binaire avec w_ii = 1). Gauche&nbsp;: score z. Droite&nbsp;: points chauds et froids, 9 999 permutations conditionnelles, p &lt; 0,05 sans correction.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Avec 9 999 permutations conditionnelles, on trouve 26 points chauds et 22 points froids sans correction, 17 et 16 après correction de Benjamini-Hochberg. Les 19 arrondissements HH significatifs de la carte LISA sont tous des points chauds, et les 22 LL des points froids.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>À retenir&nbsp;: <span class="math inline">\(G_i^*\)</span> ou LISA&nbsp;?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le Moran local mesure la <strong>ressemblance</strong> entre <span class="math inline">\(i\)</span> et ses voisins&nbsp;; il distingue les grappes (HH, LL) des valeurs atypiques (HL, LH). <span class="math inline">\(G_i^*\)</span> mesure la <strong>concentration</strong> de valeurs fortes ou faibles autour de <span class="math inline">\(i\)</span>, valeur de <span class="math inline">\(i\)</span> comprise&nbsp;; il ne détecte pas les valeurs atypiques&nbsp;: une valeur forte entourée de faibles donne un <span class="math inline">\(G_i^*\)</span> proche de zéro. <span class="math inline">\(G_i^*\)</span> suppose une variable positive et se calcule en général avec une matrice binaire.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="le-moran-bivarié" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="le-moran-bivarié"><span class="header-section-number">5.7</span> Le Moran bivarié</h2>
+<p>Pour deux variables <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span>, centrées réduites en <span class="math inline">\(z^x\)</span> et <span class="math inline">\(z^y\)</span>, l’indice de <strong>Moran bivarié</strong> (Wartenberg, 1985&nbsp;; Anselin, Syabri et Smirnov, 2002) est</p>
+<p><span id="eq-moran-bv"><span class="math display">\[
+I_{xy} = \frac{n}{S_0} \, \frac{\sum_i \sum_j w_{ij} \, z^x_i z^y_j}{\sqrt{\sum_i (z^x_i)^2 \sum_i (z^y_i)^2}} ,
+\tag{5.10}\]</span></span></p>
+<p>soit, avec <span class="math inline">\(W\)</span> en ligne, la covariance normalisée entre <span class="math inline">\(x\)</span> en <span class="math inline">\(i\)</span> et la moyenne de <span class="math inline">\(y\)</span> chez les voisins de <span class="math inline">\(i\)</span>. On le teste en permutant les valeurs de <span class="math inline">\(y\)</span>. Pour <span class="math inline">\(x\)</span> le temps d’accès à pied et <span class="math inline">\(y\)</span> la prévalence du paludisme 2022 (départements, reine en ligne, 999 permutations), <span class="math inline">\(I_{xy} =\)</span> 0,157 (<span class="math inline">\(p =\)</span> 0,080).</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: ce que le Moran bivarié ne mesure pas
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Il mélange deux corrélations.</strong> <span class="math inline">\(I_{xy}\)</span> combine la corrélation entre <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> <strong>au même lieu</strong> et l’autocorrélation de <span class="math inline">\(y\)</span>. Si <span class="math inline">\(y\)</span> est fortement autocorrélée, <span class="math inline">\(Wz^y \approx z^y\)</span> et <span class="math inline">\(I_{xy}\)</span> est proche de la simple corrélation <span class="math inline">\(r_{xy}\)</span>. Ici, <span class="math inline">\(r_{xy} =\)</span> 0,272 et le Moran de la prévalence vaut 0,579&nbsp;: on ne peut pas lire <span class="math inline">\(I_{xy}\)</span> comme une association «&nbsp;spatiale&nbsp;» distincte de la corrélation au même lieu. Lee (2001) propose une statistique <span class="math inline">\(L\)</span> qui sépare les deux composantes.</li>
+<li><strong>Il n’est pas symétrique.</strong> <span class="math inline">\(I_{yx}\)</span> (prévalence en <span class="math inline">\(i\)</span>, accès chez les voisins) vaut 0,177, différent de <span class="math inline">\(I_{xy}\)</span>.</li>
+<li><strong>Il ne dit rien de la causalité ni d’une diffusion.</strong> Un <span class="math inline">\(I_{xy}\)</span> positif ne signifie pas que l’enclavement des voisins «&nbsp;augmente&nbsp;» le paludisme en <span class="math inline">\(i\)</span>. De plus, la prévalence du Malaria Atlas Project est elle-même une estimation modélisée, construite avec des covariables environnementales&nbsp;: une association entre deux produits de modèles peut provenir de covariables communes.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="taux-et-petits-effectifs" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="taux-et-petits-effectifs"><span class="header-section-number">5.8</span> Taux et petits effectifs</h2>
+<section id="le-problème" class="level3">
+<h3 class="anchored" data-anchor-id="le-problème">Le problème</h3>
+<p>Beaucoup d’indicateurs sont des <strong>taux</strong> <span class="math inline">\(r_i = k_i / n_i\)</span>&nbsp;: <span class="math inline">\(k_i\)</span> cas parmi <span class="math inline">\(n_i\)</span> personnes à risque. Si les <span class="math inline">\(k_i\)</span> suivent une loi binomiale <span class="math inline">\(\mathcal B(n_i, \pi_i)\)</span>, alors <span class="math inline">\(E(r_i) = \pi_i\)</span> et <span class="math inline">\(V(r_i) = \pi_i (1 - \pi_i) / n_i\)</span>. La variance du taux est <strong>inversement proportionnelle à l’effectif</strong>. Deux conséquences&nbsp;:</p>
+<ul>
+<li>les taux extrêmes (0&nbsp;%, ou très élevés) se trouvent presque toujours dans les unités à petit effectif, et la carte attire l’œil sur les unités les moins fiables&nbsp;;</li>
+<li>l’indice de Moran suppose implicitement une variance commune&nbsp;; des taux d’hétéroscédasticité marquée peuvent créer ou masquer de l’autocorrélation.</li>
+</ul>
+</section>
+<section id="le-lissage-bayésien-empirique-de-marshall" class="level3">
+<h3 class="anchored" data-anchor-id="le-lissage-bayésien-empirique-de-marshall">Le lissage bayésien empirique de Marshall</h3>
+<p>On suppose que les vrais taux <span class="math inline">\(\pi_i\)</span> sont tirés d’une loi a priori de moyenne <span class="math inline">\(\beta\)</span> et de variance <span class="math inline">\(\alpha\)</span>, et que, conditionnellement à <span class="math inline">\(\pi_i\)</span>, <span class="math inline">\(E(r_i \mid \pi_i) = \pi_i\)</span> et <span class="math inline">\(V(r_i \mid \pi_i) = \pi_i / n_i\)</span> (approximation de Poisson). Le meilleur estimateur linéaire de <span class="math inline">\(\pi_i\)</span> (au sens de l’erreur quadratique) est</p>
+<p><span id="eq-eb"><span class="math display">\[
+\hat\theta_i = b + C_i \, (r_i - b), \qquad C_i = \frac{a}{a + b / n_i} \in [0, 1] .
+\tag{5.11}\]</span></span></p>
+<p>Marshall (1991) estime <span class="math inline">\(\beta\)</span> et <span class="math inline">\(\alpha\)</span> par la méthode des moments&nbsp;:</p>
+<p><span id="eq-marshall"><span class="math display">\[
+b = \frac{\sum_i k_i}{\sum_i n_i}, \qquad
+s^2 = \frac{\sum_i n_i (r_i - b)^2}{\sum_i n_i}, \qquad
+a = \max\left(s^2 - \frac{b}{\bar n}, \, 0\right),
+\tag{5.12}\]</span></span></p>
+<p>où <span class="math inline">\(\bar n\)</span> est l’effectif moyen. <em>Justification.</em> <span class="math inline">\(s^2\)</span> est une variance pondérée des taux observés&nbsp;; son espérance vaut approximativement la variance entre unités <span class="math inline">\(\alpha\)</span> plus la variance d’échantillonnage moyenne <span class="math inline">\(\beta / \bar n\)</span>. On retranche donc <span class="math inline">\(b/\bar n\)</span> pour estimer <span class="math inline">\(\alpha\)</span>, en tronquant à zéro si la différence est négative (aucune variance entre unités détectable, et tous les taux sont ramenés à <span class="math inline">\(b\)</span>).</p>
+<p>Le coefficient <span class="math inline">\(C_i\)</span> est le <strong>facteur de rétrécissement</strong> (<em>shrinkage</em>)&nbsp;: proche de 1 pour un grand effectif (on garde le taux observé), proche de 0 pour un petit effectif (on se rapproche de la moyenne <span class="math inline">\(b\)</span>). La version <strong>locale</strong> applique les mêmes formules à l’unité <span class="math inline">\(i\)</span> et à ses voisins <span class="math inline">\(V(i) \cup \{i\}\)</span>&nbsp;: chaque taux est ramené vers la moyenne de son voisinage, et non vers la moyenne nationale.</p>
+</section>
+<section id="le-moran-des-taux-dassunção-et-reis" class="level3">
+<h3 class="anchored" data-anchor-id="le-moran-des-taux-dassunção-et-reis">Le Moran des taux d’Assunção et Reis</h3>
+<p>Assunção et Reis (1999) proposent de standardiser chaque taux par son écart type sous le modèle précédent&nbsp;:</p>
+<p><span id="eq-ar"><span class="math display">\[
+z_i = \frac{r_i - b}{\sqrt{v_i}}, \qquad v_i = a + \frac{b}{n_i} ,
+\tag{5.13}\]</span></span></p>
+<p>puis de calculer l’indice de Moran des <span class="math inline">\(z_i\)</span>, testé par permutations (indice «&nbsp;EB Moran&nbsp;»). Les unités à petit effectif, dont les écarts <span class="math inline">\(r_i - b\)</span> sont surtout du bruit, pèsent ainsi moins. esda (<code>Moran_Rate</code>) et spdep (<code>EBImoran.mc</code>) donnent la même valeur.</p>
+</section>
+<section id="un-exemple-sur-une-enquête-simulée" class="level3">
+<h3 class="anchored" data-anchor-id="un-exemple-sur-une-enquête-simulée">Un exemple sur une enquête simulée</h3>
+<p>La prévalence du paludisme fournie avec le cours (Malaria Atlas Project) n’est <strong>pas</strong> un taux brut observé&nbsp;: c’est une estimation modélisée, déjà lissée dans l’espace par le modèle géostatistique qui la produit. Elle n’a pas de dénominateur au sens d’un effectif enquêté, et lui appliquer un lissage bayésien empirique n’aurait pas de sens. Pour illustrer la méthode, on <strong>simule</strong> donc une enquête de dépistage <strong>fictive</strong>&nbsp;: dans chaque arrondissement, <span class="math inline">\(n_i\)</span> enfants testés (la population divisée par 3 000, bornée entre 8 et 150), et un nombre de positifs tiré selon <span class="math inline">\(\mathcal B(n_i, \pi_i)\)</span>, où <span class="math inline">\(\pi_i\)</span> est la prévalence modélisée de 2000, prise comme «&nbsp;vraie&nbsp;» valeur du jeu simulé (graine 20270101). Ces chiffres ne décrivent pas la situation réelle&nbsp;; ils servent seulement à montrer le comportement des estimateurs quand la vérité est connue.</p>
+<p>Les effectifs vont de 8 à 150 (médiane 32), pour 910 positifs sur 5 259 enfants testés&nbsp;: <span class="math inline">\(b =\)</span> 17,3 %. On obtient <span class="math inline">\(s^2 =\)</span> 0,01952 et <span class="math inline">\(a =\)</span> 0,01541&nbsp;: la variance entre arrondissements domine, mais environ 21 % de la dispersion pondérée des taux bruts (<span class="math inline">\(1 - a/s^2\)</span>) est du bruit d’échantillonnage. 5 arrondissements ont un taux brut nul.</p>
+<div id="cell-fig-c5-eb" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div id="fig-c5-eb" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c5-eb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch5_files/figure-html/fig-c5-eb-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-eb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.5: Enquête de dépistage SIMULÉE (125 arrondissements). En haut&nbsp;: taux brut, lissage bayésien empirique global et local (même échelle). En bas&nbsp;: taux brut et taux lissé (global) selon l’effectif testé.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="10">
+<div id="tbl-c5-eb" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c5-eb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.3: Enquête simulée&nbsp;: erreur des estimateurs par rapport à la vraie prévalence du jeu simulé, et indice de Moran (reine en ligne).
+</figcaption>
+<div aria-describedby="tbl-c5-eb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="10">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Estimateur</th>
+<th style="text-align: right;">Racine de l’erreur quadratique moyenne (points de %)</th>
+<th style="text-align: right;"><span class="math inline">\(I\)</span> de Moran</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Taux brut <span class="math inline">\(k_i/n_i\)</span></td>
+<td style="text-align: right;">7,72</td>
+<td style="text-align: right;">0,619</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bayésien empirique global</td>
+<td style="text-align: right;">6,98</td>
+<td style="text-align: right;">0,641</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bayésien empirique local</td>
+<td style="text-align: right;">3,76</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Taux standardisés d’Assunção-Reis</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0,634</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vraie prévalence du jeu simulé</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0,875</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Trois constats, propres à cette simulation. (1) Les deux lissages réduisent l’erreur du taux brut (7,7 points), le lissage <strong>global</strong> modestement (7,0), le lissage <strong>local</strong> nettement (3,8)&nbsp;: la vraie prévalence étant très structurée dans l’espace (<span class="math inline">\(I =\)</span> 0,87), emprunter de l’information aux voisins est plus efficace que de tout ramener vers la moyenne nationale. (2) Le gain n’est pas automatique&nbsp;: il dépend de l’adéquation de la loi a priori. Quand les vrais taux varient fortement d’une région à l’autre, le lissage global tire à tort vers <span class="math inline">\(b\)</span> les petits effectifs des zones à forte ou faible prévalence. (3) Le bruit d’échantillonnage <strong>atténue</strong> l’autocorrélation&nbsp;: le Moran des taux bruts (0,619) est inférieur à celui de la vraie prévalence. L’indice d’Assunção-Reis (0,634, <span class="math inline">\(p =\)</span> 0,001) n’a pas pour but de corriger cette atténuation&nbsp;: il protège surtout le test contre les écarts extrêmes des petits effectifs.</p>
+</section>
+</section>
+<section id="variables-dichotomiques-les-join-counts" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="variables-dichotomiques-les-join-counts"><span class="header-section-number">5.9</span> Variables dichotomiques&nbsp;: les join counts</h2>
+<p>Pour une variable binaire <span class="math inline">\(x_i \in \{0, 1\}\)</span> (noir si 1, blanc si 0) et une matrice <span class="math inline">\(W\)</span> <strong>binaire symétrique</strong>, on compte les paires de voisins selon leurs couleurs&nbsp;:</p>
+<p><span id="eq-jc"><span class="math display">\[
+\begin{aligned}
+BB &amp;= \frac12 \sum_i \sum_j w_{ij} x_i x_j, \qquad WW = \frac12 \sum_i \sum_j w_{ij} (1 - x_i)(1 - x_j), \\
+BW &amp;= \frac12 \sum_i \sum_j w_{ij} (x_i - x_j)^2 ,
+\end{aligned}
+\tag{5.14}\]</span></span></p>
+<p>avec <span class="math inline">\(BB + WW + BW = S_0/2\)</span>, le nombre de paires de voisins. Trop de <span class="math inline">\(BB\)</span> ou de <span class="math inline">\(WW\)</span>, trop peu de <span class="math inline">\(BW\)</span>&nbsp;: autocorrélation positive.</p>
+<p><strong>Moments.</strong> Soit <span class="math inline">\(n_1\)</span> le nombre d’unités noires, <span class="math inline">\(n_0 = n - n_1\)</span>, <span class="math inline">\(p = n_1/n\)</span>, <span class="math inline">\(q = 1 - p\)</span> et <span class="math inline">\(n^{(k)} = n(n-1)\cdots(n-k+1)\)</span>. Deux hypothèses nulles sont d’usage (Cliff et Ord, 1981).</p>
+<ul>
+<li><strong>Tirage libre</strong> (<em>free sampling</em>)&nbsp;: chaque unité est noire indépendamment avec probabilité <span class="math inline">\(p\)</span>.</li>
+<li><strong>Tirage sans remise</strong> (<em>non-free sampling</em>)&nbsp;: <span class="math inline">\(n_1\)</span> est fixé et les couleurs sont permutées. Pour <span class="math inline">\(i \ne j\)</span>, <span class="math inline">\(P(x_i = x_j = 1) = n_1^{(2)}/n^{(2)}\)</span>.</li>
+</ul>
+<p>Sous tirage libre&nbsp;:</p>
+<p><span id="eq-jc-libre"><span class="math display">\[
+\begin{aligned}
+E(BB) &amp;= \tfrac12 S_0 p^2, &amp; V(BB) &amp;= \tfrac14\big[S_1 p^2 + (S_2 - 2S_1) p^3 + (S_1 - S_2) p^4\big], \\
+E(BW) &amp;= S_0 pq, &amp; V(BW) &amp;= \tfrac14 \big[S_2 pq + 4(S_1 - S_2) p^2 q^2\big].
+\end{aligned}
+\tag{5.15}\]</span></span></p>
+<p>Sous tirage sans remise&nbsp;:</p>
+<p><span id="eq-jc-sr"><span class="math display">\[
+\begin{aligned}
+E(BB) &amp;= \frac{S_0}{2} \, \frac{n_1^{(2)}}{n^{(2)}}, \qquad E(BW) = S_0 \, \frac{n_1 n_0}{n^{(2)}}, \\
+V(BB) &amp;= \frac14\left[S_1 \frac{n_1^{(2)}}{n^{(2)}} + (S_2 - 2 S_1) \frac{n_1^{(3)}}{n^{(3)}} + (S_0^2 + S_1 - S_2) \frac{n_1^{(4)}}{n^{(4)}}\right] - E(BB)^2, \\
+V(BW) &amp;= \frac14\left[2 S_1 \frac{n_1 n_0}{n^{(2)}} + (S_2 - 2S_1) \frac{n_1 n_0 (n - 2)}{n^{(3)}} + 4(S_0^2 + S_1 - S_2) \frac{n_1^{(2)} n_0^{(2)}}{n^{(4)}}\right] - E(BW)^2.
+\end{aligned}
+\tag{5.16}\]</span></span></p>
+<p>Les formules de <span class="math inline">\(WW\)</span> s’obtiennent en échangeant <span class="math inline">\(n_1\)</span> et <span class="math inline">\(n_0\)</span> (<span class="math inline">\(p\)</span> et <span class="math inline">\(q\)</span>). La structure des variances est celle de la proposition 5.2&nbsp;: on développe <span class="math inline">\(BB^2\)</span> et l’on classe les paires de paires selon qu’elles partagent 2 unités (<span class="math inline">\(S_1\)</span>), 1 unité (<span class="math inline">\(S_2\)</span>) ou aucune (<span class="math inline">\(S_0^2\)</span>). Le tirage sans remise est l’analogue de la randomisation et c’est l’hypothèse naturelle quand <span class="math inline">\(n_1\)</span> est observé.</p>
+<p><strong>Exemple.</strong> On code 1 les départements dont le temps d’accès dépasse la médiane (<span class="math inline">\(n_1 =\)</span> 23 sur 46), avec la contiguïté reine binaire (99 paires de voisins).</p>
+<div class="cell" data-execution_count="11">
+<div id="tbl-c5-jc" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="11">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c5-jc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;5.4: Join counts du temps d’accès au-dessus de la médiane (départements, reine binaire). Moments analytiques sous tirage libre et sans remise (s.r.), identiques à spdep::joincount.test&nbsp;; p-valeurs unilatérales par 9 999 permutations (graine 20270101).
+</figcaption>
+<div aria-describedby="tbl-c5-jc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="11">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Paires</th>
+<th style="text-align: right;">Observé</th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span> libre</th>
+<th style="text-align: right;"><span class="math inline">\(\sigma\)</span> libre</th>
+<th style="text-align: right;"><span class="math inline">\(E\)</span> s.r.</th>
+<th style="text-align: right;"><span class="math inline">\(\sigma\)</span> s.r.</th>
+<th style="text-align: right;"><span class="math inline">\(Z\)</span> s.r.</th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span> perm.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Noir-noir (BB)</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">24,75</td>
+<td style="text-align: right;">8,12</td>
+<td style="text-align: right;">24,20</td>
+<td style="text-align: right;">3,51</td>
+<td style="text-align: right;">3,93</td>
+<td style="text-align: right;">0,0007</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Blanc-blanc (WW)</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">24,75</td>
+<td style="text-align: right;">8,12</td>
+<td style="text-align: right;">24,20</td>
+<td style="text-align: right;">3,51</td>
+<td style="text-align: right;">1,94</td>
+<td style="text-align: right;">0,0425</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Noir-blanc (BW)</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">49,50</td>
+<td style="text-align: right;">4,97</td>
+<td style="text-align: right;">50,60</td>
+<td style="text-align: right;">4,77</td>
+<td style="text-align: right;">−4,31</td>
+<td style="text-align: right;">0,0003</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Les trois comptes vont dans le sens d’une autocorrélation positive&nbsp;: 38 paires noir-noir contre 24,2 attendues, 30 paires mixtes contre 50,6. Sous tirage libre, la variance est beaucoup plus grande, car <span class="math inline">\(n_1\)</span> varie d’un tirage à l’autre&nbsp;: le même écart y paraît moins significatif. Les moyennes et variances des 9 999 permutations (24,17 et 12,38 pour <span class="math inline">\(BB\)</span>) retrouvent les moments sans remise. Rappelons que la dichotomisation à la médiane perd de l’information&nbsp;: sur une variable continue, l’indice de Moran est plus puissant.</p>
+</section>
+<section id="sec-c5-residus" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-c5-residus"><span class="header-section-number">5.10</span> Autocorrélation des résidus d’une régression</h2>
+<p>Considérons le modèle linéaire <span class="math inline">\(y = X\beta + \varepsilon\)</span>, avec <span class="math inline">\(X\)</span> de taille <span class="math inline">\(n \times k\)</span> (constante comprise), et les résidus des MCO <span class="math inline">\(e = M_X y = M_X \varepsilon\)</span>, où <span class="math inline">\(M_X = I_n - X(X'X)^{-1}X'\)</span>. Si les erreurs sont spatialement autocorrélées, les écarts types des MCO sont faux et les tests usuels trompeurs. L’indice de Moran des résidus est</p>
+<p><span id="eq-moran-res"><span class="math display">\[
+I = \frac{n}{S_0} \, \frac{e' W e}{e' e} .
+\tag{5.17}\]</span></span></p>
+<p><strong>Proposition 5.8 (Cliff et Ord, 1981).</strong> Si <span class="math inline">\(\varepsilon \sim \mathcal N(0, \sigma^2 I_n)\)</span>,</p>
+<p><span id="eq-ei-res"><span class="math display">\[
+E(I) = \frac{n}{S_0} \, \frac{\mathrm{tr}(M_X W)}{n - k} .
+\tag{5.18}\]</span></span></p>
+<p><em>Démonstration.</em> <span class="math inline">\(e'We / e'e = \varepsilon' M_X W M_X \varepsilon / \varepsilon' M_X \varepsilon\)</span>. Comme <span class="math inline">\(M_X\)</span> est un projecteur orthogonal de rang <span class="math inline">\(n - k\)</span>, on peut écrire <span class="math inline">\(M_X = P P'\)</span> avec <span class="math inline">\(P\)</span> de taille <span class="math inline">\(n \times (n-k)\)</span> et <span class="math inline">\(P'P = I_{n-k}\)</span>. Posons <span class="math inline">\(u = P'\varepsilon / \sigma \sim \mathcal N(0, I_{n-k})\)</span>. Le rapport vaut <span class="math inline">\(u' A u / u'u\)</span> avec <span class="math inline">\(A = P' W P\)</span>. Écrivons <span class="math inline">\(u = \|u\| \, \theta\)</span>&nbsp;: la direction <span class="math inline">\(\theta\)</span> est uniforme sur la sphère unité et indépendante de <span class="math inline">\(\|u\|\)</span>. Donc <span class="math inline">\(E(u'Au) = E(\theta' A \theta) \, E(u'u)\)</span>, soit <span class="math inline">\(\mathrm{tr}(A) = E(\theta' A \theta)(n - k)\)</span>. D’où <span class="math inline">\(E(u'Au/u'u) = \mathrm{tr}(A)/(n-k)\)</span>, et <span class="math inline">\(\mathrm{tr}(A) = \mathrm{tr}(P'WP) = \mathrm{tr}(W P P') = \mathrm{tr}(W M_X) = \mathrm{tr}(M_X W)\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Avec la seule constante (<span class="math inline">\(X = \mathbf 1\)</span>, <span class="math inline">\(k = 1\)</span>), <span class="math inline">\(\mathrm{tr}(M_X W) = -S_0/n\)</span> et l’on retrouve <span class="math inline">\(E(I) = -1/(n-1)\)</span>. La variance, obtenue par le même argument appliqué aux moments d’ordre 2, vaut</p>
+<p><span id="eq-vi-res"><span class="math display">\[
+V(I) = \left(\frac{n}{S_0}\right)^2 \frac{\mathrm{tr}(M_X W M_X W') + \mathrm{tr}\big((M_X W)^2\big) + \big(\mathrm{tr}(M_X W)\big)^2}{(n - k)(n - k + 2)} - E(I)^2 .
+\tag{5.19}\]</span></span></p>
+<p><strong>Exemple.</strong> On régresse le logarithme du temps d’accès à pied sur le logarithme de la densité et la pluie normale (en centaines de mm), sur les 125 arrondissements (<span class="math inline">\(R^2 =\)</span> 0,858). Les résidus ont un indice de Moran de 0,356&nbsp;; d’après <a href="#eq-ei-res" class="quarto-xref">équation&nbsp;<span>5.18</span></a>, <span class="math inline">\(E(I) =\)</span> −0,0233, à comparer à <span class="math inline">\(-1/(n-1) =\)</span> −0,0081 qui ignorerait les régresseurs. Avec <a href="#eq-vi-res" class="quarto-xref">équation&nbsp;<span>5.19</span></a>, <span class="math inline">\(Z =\)</span> 6,74 (<span class="math inline">\(p\)</span> unilatérale <span class="math inline">\(=\)</span> &lt; 0,001). Ces valeurs sont identiques à celles de <code>spdep::lm.morantest</code>. Les résidus restent nettement autocorrélés&nbsp;: la densité et la pluie n’épuisent pas la structure spatiale du temps d’accès.</p>
+<p><strong>Ouverture&nbsp;: les tests du multiplicateur de Lagrange.</strong> Le test de Moran dit qu’il y a de l’autocorrélation, pas sous quelle forme. Anselin (1988) propose deux tests du multiplicateur de Lagrange, calculés à partir des seuls résidus des MCO. Avec <span class="math inline">\(\hat\sigma^2 = e'e/n\)</span> et <span class="math inline">\(T = \mathrm{tr}(W'W + W^2)\)</span>&nbsp;:</p>
+<p><span id="eq-lm"><span class="math display">\[
+LM_{err} = \frac{\big(e'We / \hat\sigma^2\big)^2}{T}, \qquad
+LM_{lag} = \frac{\big(e'Wy / \hat\sigma^2\big)^2}{\big[(WX\hat\beta)' M_X (WX\hat\beta) + T \hat\sigma^2\big] / \hat\sigma^2} ,
+\tag{5.20}\]</span></span></p>
+<p>chacun de loi <span class="math inline">\(\chi^2(1)\)</span> sous <span class="math inline">\(H_0\)</span>. <span class="math inline">\(LM_{err}\)</span> teste <span class="math inline">\(\lambda = 0\)</span> dans le modèle à erreurs autocorrélées (SEM, <span class="math inline">\(y = X\beta + u\)</span>, <span class="math inline">\(u = \lambda W u + \varepsilon\)</span>)&nbsp;; <span class="math inline">\(LM_{lag}\)</span> teste <span class="math inline">\(\rho = 0\)</span> dans le modèle autorégressif (SAR, <span class="math inline">\(y = \rho W y + X\beta + \varepsilon\)</span>). Ici, <span class="math inline">\(LM_{err} =\)</span> 36,57 (<span class="math inline">\(p =\)</span> &lt; 0,001) et <span class="math inline">\(LM_{lag} =\)</span> 10,74 (<span class="math inline">\(p =\)</span> 0,001), comme <code>spdep::lm.RStests</code>. Les deux rejettent&nbsp;; chacun étant sensible à l’autre forme de dépendance, on utilise leurs versions robustes avant de choisir un modèle. C’est l’objet de l’économétrie spatiale, au-delà de ce cours exploratoire. Même alors, un paramètre <span class="math inline">\(\rho\)</span> significatif décrit une dépendance compatible avec les données&nbsp;; il ne prouve pas une diffusion de proche en proche.</p>
+</section>
+<section id="mise-en-œuvre-en-r-et-en-python" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="mise-en-œuvre-en-r-et-en-python"><span class="header-section-number">5.11</span> Mise en œuvre en R et en Python</h2>
+<p>Le code ci-dessous n’est pas exécuté dans ce document&nbsp;; il reprend les TP6 et TP7.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf); <span class="fu">library</span>(spdep)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>lw  <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(<span class="fu">poly2nb</span>(dep, <span class="at">queen =</span> <span class="cn">TRUE</span>), <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>x   <span class="ot">&lt;-</span> dep<span class="sc">$</span>acces_pied_min</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">moran.test</span>(x, lw, <span class="at">randomisation =</span> <span class="cn">FALSE</span>); <span class="fu">moran.test</span>(x, lw)     <span class="co"># normalité, randomisation</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">20270101</span>); <span class="fu">moran.mc</span>(x, lw, <span class="at">nsim =</span> <span class="dv">999</span>)                <span class="co"># permutations</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">geary.test</span>(x, lw); <span class="fu">moran.plot</span>(x, lw, <span class="at">labels =</span> dep<span class="sc">$</span>departement)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sp.correlogram</span>(<span class="fu">poly2nb</span>(dep), x, <span class="at">order =</span> <span class="dv">5</span>, <span class="at">method =</span> <span class="st">"I"</span>, <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>lwa <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(<span class="fu">poly2nb</span>(arr, <span class="at">queen =</span> <span class="cn">TRUE</span>), <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>lisa <span class="ot">&lt;-</span> <span class="fu">localmoran_perm</span>(arr<span class="sc">$</span>acces_pied_min, lwa, <span class="at">nsim =</span> <span class="dv">9999</span>, <span class="at">iseed =</span> <span class="dv">20270101</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>p_bh <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(lisa[, <span class="st">"Pr(z != E(Ii)) Sim"</span>], <span class="st">"BH"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>nb_star <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(<span class="fu">include.self</span>(<span class="fu">poly2nb</span>(arr)), <span class="at">style =</span> <span class="st">"B"</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>gi  <span class="ot">&lt;-</span> <span class="fu">localG_perm</span>(arr<span class="sc">$</span>acces_pied_min, nb_star, <span class="at">nsim =</span> <span class="dv">9999</span>)  <span class="co"># Gi* (diagonale incluse)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="fu">globalG.test</span>(arr<span class="sc">$</span>acces_pied_min, <span class="fu">nb2listw</span>(<span class="fu">poly2nb</span>(arr), <span class="at">style =</span> <span class="st">"B"</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">moran_bv</span>(x, dep<span class="sc">$</span>pfpr_2022, lw, <span class="at">nsim =</span> <span class="dv">999</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>eb  <span class="ot">&lt;-</span> <span class="fu">EBest</span>(k, n); ebl <span class="ot">&lt;-</span> <span class="fu">EBlocal</span>(k, n, <span class="fu">poly2nb</span>(arr), <span class="at">geoda =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">EBImoran.mc</span>(k, n, lwa, <span class="at">nsim =</span> <span class="dv">999</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">joincount.test</span>(<span class="fu">factor</span>(x <span class="sc">&gt;</span> <span class="fu">median</span>(x)), <span class="fu">nb2listw</span>(<span class="fu">poly2nb</span>(dep), <span class="at">style =</span> <span class="st">"B"</span>))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(<span class="fu">log</span>(acces_pied_min) <span class="sc">~</span> <span class="fu">log</span>(densite_hab_km2) <span class="sc">+</span> <span class="fu">I</span>(pluie_normale_mm <span class="sc">/</span> <span class="dv">100</span>), <span class="at">data =</span> arr)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">lm.morantest</span>(fit, lwa); <span class="fu">lm.RStests</span>(fit, lwa, <span class="at">test =</span> <span class="st">"all"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> libpysal <span class="im">import</span> weights</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> esda <span class="im">import</span> Moran, Geary, Moran_Local, G, G_Local, Moran_BV, Moran_Rate, Join_Counts</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> esda.smoothing <span class="im">import</span> Empirical_Bayes, Spatial_Empirical_Bayes</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.stats <span class="im">import</span> false_discovery_control</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> spreg</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> weights.Queen.from_dataframe(dep, use_index<span class="op">=</span><span class="va">False</span>)<span class="op">;</span> w.transform <span class="op">=</span> <span class="st">"r"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">20270101</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>mi <span class="op">=</span> Moran(x, w, permutations<span class="op">=</span><span class="dv">999</span>)        <span class="co"># mi.I, mi.EI, mi.VI_rand, mi.p_rand, mi.p_sim</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>gc <span class="op">=</span> Geary(x, w, permutations<span class="op">=</span><span class="dv">999</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>lisa <span class="op">=</span> Moran_Local(y_arr, w_arr, permutations<span class="op">=</span><span class="dv">9999</span>, seed<span class="op">=</span><span class="dv">20270101</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>p_bh <span class="op">=</span> false_discovery_control(lisa.p_sim, method<span class="op">=</span><span class="st">"bh"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>gi <span class="op">=</span> G_Local(y_arr, w_arr_bin, transform<span class="op">=</span><span class="st">"B"</span>, star<span class="op">=</span><span class="va">True</span>, permutations<span class="op">=</span><span class="dv">9999</span>, seed<span class="op">=</span><span class="dv">20270101</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>gg <span class="op">=</span> G(y_arr, w_arr_bin, permutations<span class="op">=</span><span class="dv">999</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>bv <span class="op">=</span> Moran_BV(x, dep[<span class="st">"pfpr_2022"</span>], w, permutations<span class="op">=</span><span class="dv">999</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>eb <span class="op">=</span> Empirical_Bayes(k, n).r <span class="op">;</span> ebl <span class="op">=</span> Spatial_Empirical_Bayes(k, n, w_arr).r</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>mr <span class="op">=</span> Moran_Rate(k, n, w_arr, permutations<span class="op">=</span><span class="dv">999</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>jc <span class="op">=</span> Join_Counts((x <span class="op">&gt;</span> np.median(x)).astype(<span class="bu">int</span>), w_bin, permutations<span class="op">=</span><span class="dv">9999</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>ols <span class="op">=</span> spreg.OLS(y_reg, X_reg, w<span class="op">=</span>w_arr, spat_diag<span class="op">=</span><span class="va">True</span>, moran<span class="op">=</span><span class="va">True</span>)   <span class="co"># Moran et LM des résidus</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: quatre erreurs d’interprétation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>«&nbsp;<span class="math inline">\(I = 0{,}47\)</span>, donc une corrélation de 47&nbsp;%&nbsp;»&nbsp;: <span class="math inline">\(I\)</span> n’est pas borné par 1 et ses bornes dépendent de <span class="math inline">\(W\)</span>. On le compare à <span class="math inline">\(E(I)\)</span> et on lit la p-valeur.</li>
+<li>Une seule matrice <span class="math inline">\(W\)</span>&nbsp;: on vérifie la robustesse avec deux ou trois matrices raisonnables (chapitre 4).</li>
+<li>Toutes les grappes LISA sont réelles&nbsp;: sans correction des tests multiples, des grappes apparaissent par hasard.</li>
+<li>Autocorrélation égale causalité&nbsp;: des voisins peuvent se ressembler parce qu’ils partagent un même milieu, sans interagir&nbsp;; et l’échelle d’agrégation (MAUP) modifie les indices.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="sec-c5-quiz" class="level2" data-number="5.12">
+<h2 data-number="5.12" class="anchored" data-anchor-id="sec-c5-quiz"><span class="header-section-number">5.12</span> Testez-vous</h2>
+<ol type="1">
+<li><strong>Petit calcul.</strong> Avec <span class="math inline">\(n = 101\)</span> unités, que vaut <span class="math inline">\(E(I)\)</span> sous l’hypothèse nulle&nbsp;?</li>
+<li><strong>Vrai ou faux&nbsp;?</strong> Avec <span class="math inline">\(W\)</span> standardisée en ligne, l’indice de Moran est toujours compris entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>.</li>
+<li>On effectue 999 permutations&nbsp;; 4 indices simulés sont supérieurs ou égaux à l’indice observé. Quelle est la p-valeur&nbsp;? Pourquoi ne divise-t-on pas simplement 4 par 999&nbsp;?</li>
+<li><strong>QCM.</strong> Un indice de Geary <span class="math inline">\(C = 0{,}59\)</span> signale&nbsp;: (a) une autocorrélation négative&nbsp;; (b) une autocorrélation positive&nbsp;; (c) l’absence d’autocorrélation&nbsp;; (d) on ne peut rien dire sans la p-valeur.</li>
+<li>Montrer que, pour <span class="math inline">\(W\)</span> en ligne sans île, la moyenne des <span class="math inline">\(I_i\)</span> (normalisation de spdep) égale <span class="math inline">\(I\)</span>.</li>
+<li>Un arrondissement a un <span class="math inline">\(G_i^*\)</span> proche de 0 mais un Moran local fortement négatif. Que peut-on en dire&nbsp;?</li>
+<li>Dans une enquête, un district a 0 cas sur 8 personnes testées, un autre 0 sur 400. Que fait le lissage de Marshall de chacun de ces deux taux nuls&nbsp;?</li>
+<li>Pourquoi l’espérance de l’indice de Moran des résidus n’est-elle pas <span class="math inline">\(-1/(n-1)\)</span>&nbsp;? Que vaut-elle quand <span class="math inline">\(X\)</span> ne contient que la constante&nbsp;?</li>
+</ol>
+</section>
+<section id="sec-c5-rep" class="level2" data-number="5.13">
+<h2 data-number="5.13" class="anchored" data-anchor-id="sec-c5-rep"><span class="header-section-number">5.13</span> Réponses</h2>
+<ol type="1">
+<li><span class="math inline">\(E(I) = -1/(n-1) = -1/100 = -0{,}01\)</span>.</li>
+<li><strong>Faux.</strong> Les bornes sont <span class="math inline">\(\frac{n}{S_0}\lambda_{\min}\)</span> et <span class="math inline">\(\frac{n}{S_0}\lambda_{\max}\)</span> (proposition 5.4)&nbsp;; sur les départements, la borne supérieure vaut 1,008, au-delà de 1.</li>
+<li><span class="math inline">\(p = (4 + 1)/(999 + 1) = 0{,}005\)</span>. L’indice observé est lui-même un tirage possible sous <span class="math inline">\(H_0\)</span>&nbsp;: on l’ajoute au numérateur et au dénominateur, ce qui garantit que le test a bien le niveau annoncé (proposition 5.3).</li>
+<li><strong>(b)</strong>, pour la valeur ponctuelle&nbsp;: <span class="math inline">\(C &lt; 1 = E(C)\)</span>. La p-valeur dit si l’écart est significatif&nbsp;; pour le temps d’accès, 0,001 par permutations.</li>
+<li><span class="math inline">\(\frac1n \sum_i I_i = \frac{1}{n m_2} z'Wz = \frac{z'Wz}{z'z}\)</span>, et <span class="math inline">\(S_0 = n\)</span> en codage en ligne sans île, donc c’est <a href="#eq-moran" class="quarto-xref">équation&nbsp;<span>5.1</span></a>.</li>
+<li>C’est une unité atypique (HL ou LH)&nbsp;: sa valeur s’oppose à celle de ses voisins. <span class="math inline">\(G_i^*\)</span>, qui somme la valeur de <span class="math inline">\(i\)</span> et celles de ses voisins, mélange une valeur forte et des valeurs faibles et reste proche de sa moyenne.</li>
+<li><span class="math inline">\(C_i = a/(a + b/n_i)\)</span> est petit pour <span class="math inline">\(n_i = 8\)</span>&nbsp;: le taux lissé est proche de <span class="math inline">\(b\)</span>, le 0 est jugé peu informatif. Pour <span class="math inline">\(n_i = 400\)</span>, <span class="math inline">\(C_i\)</span> est proche de 1&nbsp;: le taux reste proche de 0. Le lissage traite différemment deux observations identiques selon leur précision.</li>
+<li>Parce que les résidus ne sont pas indépendants même sous <span class="math inline">\(H_0\)</span>&nbsp;: <span class="math inline">\(e = M_X \varepsilon\)</span> a pour variance <span class="math inline">\(\sigma^2 M_X\)</span>. D’où <span class="math inline">\(E(I) = \frac{n}{S_0}\mathrm{tr}(M_X W)/(n-k)\)</span> (proposition 5.8). Avec la seule constante, <span class="math inline">\(\mathrm{tr}(M_X W) = -S_0/n\)</span> et <span class="math inline">\(E(I) = -1/(n-1)\)</span>.</li>
+</ol>
+</section>
+<section id="sec-c5-biblio" class="level2" data-number="5.14">
+<h2 data-number="5.14" class="anchored" data-anchor-id="sec-c5-biblio"><span class="header-section-number">5.14</span> Bibliographie commentée</h2>
+<ul>
+<li><strong>Anselin, L. (1988).</strong> <em>Spatial Econometrics: Methods and Models</em>. Kluwer. Tests LM-erreur et LM-lag.</li>
+<li><strong>Anselin, L. (1995).</strong> Local indicators of spatial association: LISA. <em>Geographical Analysis</em>, 27(2), 93-115. La définition des LISA et le test par permutations conditionnelles.</li>
+<li><strong>Anselin, L. (1996).</strong> The Moran scatterplot as an ESDA tool to assess local instability in spatial association. Dans Fischer et al.&nbsp;(dir.), <em>Spatial Analytical Perspectives on GIS</em>. Taylor &amp; Francis.</li>
+<li><strong>Anselin, L., Syabri, I. et Smirnov, O. (2002).</strong> Visualizing multivariate spatial correlation with dynamically linked windows. <em>Proceedings, CSISS Workshop on New Tools for Spatial Data Analysis</em>. Le Moran bivarié dans GeoDa.</li>
+<li><strong>Assunção, R. M. et Reis, E. A. (1999).</strong> A new proposal to adjust Moran’s I for population density. <em>Statistics in Medicine</em>, 18(16), 2147-2162. L’indice EB Moran.</li>
+<li><strong>Benjamini, Y. et Hochberg, Y. (1995).</strong> Controlling the false discovery rate. <em>Journal of the Royal Statistical Society B</em>, 57(1), 289-300.</li>
+<li><strong>Cliff, A. D. et Ord, J. K. (1981).</strong> <em>Spatial Processes: Models and Applications</em>. Pion. La référence pour les moments de <span class="math inline">\(I\)</span>, de <span class="math inline">\(C\)</span> et des join counts.</li>
+<li><strong>de Jong, P., Sprenger, C. et van Veen, F. (1984).</strong> On extreme values of Moran’s I and Geary’s c. <em>Geographical Analysis</em>, 16(1), 17-24.</li>
+<li><strong>Getis, A. et Ord, J. K. (1992).</strong> The analysis of spatial association by use of distance statistics. <em>Geographical Analysis</em>, 24(3), 189-206. Les statistiques <span class="math inline">\(G\)</span>, <span class="math inline">\(G_i\)</span> et <span class="math inline">\(G_i^*\)</span>.</li>
+<li><strong>Le Gallo, J. (2002).</strong> Économétrie spatiale&nbsp;: l’autocorrélation spatiale dans les modèles de régression linéaire. <em>Économie et prévision</em>, 155, 139-157. Une synthèse en français.</li>
+<li><strong>Lee, S.-I. (2001).</strong> Developing a bivariate spatial association measure. <em>Journal of Geographical Systems</em>, 3(4), 369-385. Les limites du Moran bivarié et la statistique <span class="math inline">\(L\)</span>.</li>
+<li><strong>Marshall, R. J. (1991).</strong> Mapping disease and mortality rates using empirical Bayes estimators. <em>Applied Statistics</em>, 40(2), 283-294.</li>
+<li><strong>Wartenberg, D. (1985).</strong> Multivariate spatial correlation: a method for exploratory geographical analysis. <em>Geographical Analysis</em>, 17(4), 263-283.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch4.html" class="pagination-link" aria-label="Matrice de voisinage W">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./td.html" class="pagination-link" aria-label="Travaux dirigés">
+        <span class="nav-page-text">Travaux dirigés</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Statistique exploratoire spatiale · ENSAE Pierre Ndiaye · ISEP3</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>CC BY-NC-SA 4.0 · Aboubacar HEMA</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

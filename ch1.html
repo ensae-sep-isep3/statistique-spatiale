@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Conséquences de l’introduction de l’espace dans l’analyse économique – Statistique exploratoire spatiale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch2.html" rel="next">
+<link href="./avant_propos.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f995b1373103c555eae3fdcb9dedd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch1.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Statistique exploratoire spatiale</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./avant_propos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Le cours</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux dirigés</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 · L’espace dans l’analyse économique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 · Techniques exploratoires spatiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 · Cartographie et données géographiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 · Matrices de voisinage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 · Autocorrélation spatiale</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pratiquer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aide_memoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aide-mémoire R et Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ressources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ressources à télécharger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#lespace-en-économie" id="toc-lespace-en-économie" class="nav-link active" data-scroll-target="#lespace-en-économie"><span class="header-section-number">1.1</span> L’espace en économie</a>
+  <ul class="collapse">
+  <li><a href="#la-première-loi-de-la-géographie" id="toc-la-première-loi-de-la-géographie" class="nav-link" data-scroll-target="#la-première-loi-de-la-géographie">La première loi de la géographie</a></li>
+  <li><a href="#économie-géographique-agglomération-et-dispersion" id="toc-économie-géographique-agglomération-et-dispersion" class="nav-link" data-scroll-target="#économie-géographique-agglomération-et-dispersion">Économie géographique : agglomération et dispersion</a></li>
+  <li><a href="#léquilibre-général-à-lépreuve-de-lespace" id="toc-léquilibre-général-à-lépreuve-de-lespace" class="nav-link" data-scroll-target="#léquilibre-général-à-lépreuve-de-lespace">L’équilibre général à l’épreuve de l’espace</a></li>
+  <li><a href="#au-sénégal-une-population-très-inégalement-répartie" id="toc-au-sénégal-une-population-très-inégalement-répartie" class="nav-link" data-scroll-target="#au-sénégal-une-population-très-inégalement-répartie">Au Sénégal : une population très inégalement répartie</a></li>
+  </ul></li>
+  <li><a href="#trois-disciplines-trois-questions" id="toc-trois-disciplines-trois-questions" class="nav-link" data-scroll-target="#trois-disciplines-trois-questions"><span class="header-section-number">1.2</span> Trois disciplines, trois questions</a></li>
+  <li><a href="#formalisation-processus-spatial-et-types-de-données" id="toc-formalisation-processus-spatial-et-types-de-données" class="nav-link" data-scroll-target="#formalisation-processus-spatial-et-types-de-données"><span class="header-section-number">1.3</span> Formalisation : processus spatial et types de données</a></li>
+  <li><a href="#conséquences-sur-linférence" id="toc-conséquences-sur-linférence" class="nav-link" data-scroll-target="#conséquences-sur-linférence"><span class="header-section-number">1.4</span> Conséquences sur l’inférence</a>
+  <ul class="collapse">
+  <li><a href="#dépendance-et-taille-déchantillon-effective" id="toc-dépendance-et-taille-déchantillon-effective" class="nav-link" data-scroll-target="#dépendance-et-taille-déchantillon-effective">Dépendance et taille d’échantillon effective</a></li>
+  <li><a href="#le-découpage-compte-maup-et-erreur-écologique" id="toc-le-découpage-compte-maup-et-erreur-écologique" class="nav-link" data-scroll-target="#le-découpage-compte-maup-et-erreur-écologique">Le découpage compte : MAUP et erreur écologique</a></li>
+  </ul></li>
+  <li><a href="#code-minimal" id="toc-code-minimal" class="nav-link" data-scroll-target="#code-minimal"><span class="header-section-number">1.5</span> Code minimal</a></li>
+  <li><a href="#testez-vous" id="toc-testez-vous" class="nav-link" data-scroll-target="#testez-vous"><span class="header-section-number">1.6</span> Testez-vous</a></li>
+  <li><a href="#réponses" id="toc-réponses" class="nav-link" data-scroll-target="#réponses"><span class="header-section-number">1.7</span> Réponses</a></li>
+  <li><a href="#bibliographie-commentée" id="toc-bibliographie-commentée" class="nav-link" data-scroll-target="#bibliographie-commentée"><span class="header-section-number">1.8</span> Bibliographie commentée</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch1.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch1" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Objectifs du chapitre.</strong> Comprendre pourquoi la localisation des observations change à la fois les questions de l’économiste et les outils du statisticien ; distinguer statistique spatiale, économétrie spatiale et géostatistique ; formaliser les données spatiales comme la réalisation d’un processus aléatoire indexé par l’espace ; mesurer ce que coûte, pour l’inférence, l’oubli de la dépendance spatiale et du découpage.</p>
+<p><strong>Lien avec la suite.</strong> Le chapitre 2 décrit et cartographie une variable spatiale ; le chapitre 3 donne les outils géographiques (projections, rasters) ; les chapitres 4 et 5 formalisent le voisinage et mesurent la dépendance que le présent chapitre se contente de mettre en évidence.</p>
+<section id="lespace-en-économie" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="lespace-en-économie"><span class="header-section-number">1.1</span> L’espace en économie</h2>
+<section id="la-première-loi-de-la-géographie" class="level3">
+<h3 class="anchored" data-anchor-id="la-première-loi-de-la-géographie">La première loi de la géographie</h3>
+<p>En 1970, le géographe Waldo Tobler énonce ce qu’il appelle, avec une pointe d’ironie, la première loi de la géographie : tout interagit avec tout, mais deux choses proches interagissent davantage que deux choses éloignées (Tobler, 1970). Pour le statisticien, cette phrase a deux traductions précises.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Définitions : dépendance et hétérogénéité spatiales">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Définitions : dépendance et hétérogénéité spatiales
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Soit <span class="math inline">\(Y_1, \dots, Y_n\)</span> des variables observées en des lieux <span class="math inline">\(s_1, \dots, s_n\)</span>.</p>
+<ul>
+<li>Il y a <strong>dépendance spatiale</strong> (<em>spatial dependence</em>) lorsque <span class="math inline">\(\mathrm{Cov}(Y_i, Y_j) \neq 0\)</span> pour des unités <span class="math inline">\(i \neq j\)</span> et que cette covariance dépend de la position relative de <span class="math inline">\(s_i\)</span> et <span class="math inline">\(s_j\)</span> (en général, elle décroît avec la distance). Quand la covariance est positive, on parle d’<strong>autocorrélation spatiale positive</strong> : les valeurs voisines se ressemblent.</li>
+<li>Il y a <strong>hétérogénéité spatiale</strong> (<em>spatial heterogeneity</em>) lorsque la loi de <span class="math inline">\(Y_i\)</span>, ou la relation entre <span class="math inline">\(Y_i\)</span> et des variables explicatives, change avec le lieu : <span class="math inline">\(\mathbb{E}(Y_i) = \mu(s_i)\)</span> non constante, ou <span class="math inline">\(Y_i = x_i^\top \beta(s_i) + \varepsilon_i\)</span> avec des coefficients qui varient dans l’espace.</li>
+</ul>
+</div>
+</div>
+<p>Les deux notions sont distinctes mais difficiles à séparer sur une seule réalisation : une tendance <span class="math inline">\(\mu(s)\)</span> qui croît du nord au sud (hétérogénéité) produit des valeurs voisines semblables, exactement comme une dépendance entre résidus. C’est pourquoi le chapitre 2 recherche d’abord les tendances directionnelles avant que le chapitre 5 ne mesure l’autocorrélation.</p>
+<p>Trois mécanismes économiques produisent ces deux phénomènes.</p>
+<ol type="1">
+<li><strong>Les interactions</strong> : diffusion d’une épidémie ou d’une technique agricole, externalités de connaissance, concurrence entre marchés voisins. La valeur observée en un lieu dépend de celle des lieux proches.</li>
+<li><strong>La distance</strong> : les coûts de transport et de déplacement façonnent l’accès aux marchés et aux services. Le temps d’accès aux soins, variable principale de ce cours, en est l’exemple direct.</li>
+<li><strong>L’hétérogénéité du milieu</strong> : climat, sols, infrastructures, institutions varient d’un lieu à l’autre. La pluie, au Sénégal, décroît fortement du sud au nord (chapitre 2).</li>
+</ol>
+</section>
+<section id="économie-géographique-agglomération-et-dispersion" class="level3">
+<h3 class="anchored" data-anchor-id="économie-géographique-agglomération-et-dispersion">Économie géographique : agglomération et dispersion</h3>
+<p>La nouvelle économie géographique (Krugman, 1991 ; Fujita, Krugman et Venables, 1999) explique pourquoi l’activité économique se concentre en quelques lieux alors que les ressources naturelles sont plus également réparties. Elle oppose deux familles de forces.</p>
+<ul>
+<li><strong>Forces d’agglomération</strong> (forces centripètes) : rendements croissants à l’échelle des entreprises, qui incitent à produire en peu de sites ; taille du marché local, qui pousse les entreprises à s’installer près des consommateurs, lesquels suivent les emplois ; externalités de main-d’œuvre, de savoirs et de fournisseurs.</li>
+<li><strong>Forces de dispersion</strong> (forces centrifuges) : coûts de transport vers les marchés éloignés ; congestion et prix du foncier ; facteurs immobiles comme les terres agricoles et la population rurale.</li>
+</ul>
+<p>Le <strong>modèle centre-périphérie</strong> de Krugman (1991) met ces forces en équation dans une économie à deux régions identiques, avec un secteur agricole immobile à rendements constants et un secteur manufacturier mobile, en concurrence monopolistique, à rendements croissants. Son enseignement se résume qualitativement ainsi : lorsque les coûts de transport sont élevés, chaque région doit produire pour son propre marché et la répartition symétrique est stable ; lorsqu’ils baissent sous un seuil (le <em>point de rupture</em>), un léger avantage initial d’une région attire entreprises et travailleurs, ce qui agrandit son marché et renforce l’attraction : l’économie bascule vers une configuration où toute l’industrie se concentre dans une région, le <em>centre</em>, l’autre devenant la <em>périphérie</em>. Deux conséquences intéressent directement le statisticien : des régions identiques au départ peuvent aboutir à des situations très différentes (la répartition observée n’est pas une simple traduction des dotations naturelles), et l’histoire compte, puisque plusieurs équilibres coexistent pour une même valeur des coûts de transport.</p>
+</section>
+<section id="léquilibre-général-à-lépreuve-de-lespace" class="level3">
+<h3 class="anchored" data-anchor-id="léquilibre-général-à-lépreuve-de-lespace">L’équilibre général à l’épreuve de l’espace</h3>
+<p>Dans le modèle d’Arrow-Debreu, le lieu n’est qu’une caractéristique du bien : un même bien disponible en deux lieux devient deux biens différents, et la théorie de l’équilibre général s’applique sans changement. Starrett (1978) a montré que cette astuce ne suffit pas dès que les agents choisissent leur localisation.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Théorème d'impossibilité spatiale (Starrett, 1978)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Théorème d’impossibilité spatiale (Starrett, 1978)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Considérons une économie comportant un nombre fini de lieux, de consommateurs et d’entreprises. Si l’espace est <strong>homogène</strong> (les préférences et les technologies ne dépendent pas du lieu), si le transport des biens est <strong>coûteux</strong> et si les préférences sont localement non saturées, alors il n’existe <strong>aucun équilibre concurrentiel dans lequel des biens sont transportés</strong> entre lieux.</p>
+</div>
+</div>
+<p><em>Idée de la démonstration</em> (la preuve complète est dans Fujita et Thisse, 2002, chapitre 2). Supposons qu’un équilibre concurrentiel avec transport existe. Si un bien est transporté de <span class="math inline">\(A\)</span> vers <span class="math inline">\(B\)</span>, son prix en <span class="math inline">\(B\)</span> excède son prix en <span class="math inline">\(A\)</span> du coût de transport. Comme l’espace est homogène, un agent localisé en <span class="math inline">\(B\)</span> peut reproduire en <span class="math inline">\(A\)</span> son plan de production et de consommation (mêmes technologies, mêmes préférences) ; il y paierait moins cher le bien importé en <span class="math inline">\(B\)</span>. Avec la même dépense, il atteindrait donc un panier au moins aussi bon, puis, par non-saturation locale, strictement meilleur : son choix en <span class="math inline">\(B\)</span> n’était pas optimal, ce qui contredit la définition de l’équilibre. Il ne reste que des équilibres où chaque lieu vit en autarcie (une « économie de jardin », <em>backyard capitalism</em>), sans échanges ni villes.</p>
+<p>Puisque l’on observe des échanges et des concentrations, il faut relâcher une hypothèse : admettre l’<strong>hétérogénéité des lieux</strong> (ports, sols, climat : la « première nature »), des <strong>externalités</strong> entre agents proches, ou la <strong>concurrence imparfaite</strong> avec rendements croissants (la voie de Krugman).</p>
+<div class="callout callout-style-default callout-note callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les observations localisées ne sont pas des tirages indépendants d’une même loi. La position de chaque unité et celle de ses voisines font partie de l’information. Les explications économiques de la concentration (hétérogénéité des lieux, externalités, rendements croissants) produisent précisément de la dépendance et de l’hétérogénéité spatiales.</p>
+</div>
+</div>
+</section>
+<section id="au-sénégal-une-population-très-inégalement-répartie" class="level3">
+<h3 class="anchored" data-anchor-id="au-sénégal-une-population-très-inégalement-répartie">Au Sénégal : une population très inégalement répartie</h3>
+<p>La <a href="#fig-c1-densite" class="quarto-xref">figure&nbsp;<span>1.1</span></a> cartographie la densité de population des 46 départements (population WorldPop 2020 agrégée par département, superficie en UTM 28 N). La densité nationale est de 85 hab./km², mais elle va de 4,4 hab./km² à Ranérou à 22 516 hab./km² à Guédiawaye, soit un rapport de 5 071. La seule région de Dakar rassemble 23,1 % de la population sur 0,28 % du territoire.</p>
+<div id="cell-fig-c1-densite" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-c1-densite" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c1-densite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch1_files/figure-html/fig-c1-densite-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c1-densite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Densité de population par département (hab./km²), en quintiles. Population WorldPop 2020 ; limites OCHA/ANAT 2024 ; superficies en UTM 28 N. Traits gris : limites des régions.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La carte suggère deux constats, que la suite du cours apprendra à tester : les fortes densités se touchent (Dakar, Thiès, Diourbel), les faibles aussi (l’est et le nord-est). Cette structure est-elle compatible avec une répartition au hasard des valeurs entre départements ? Le chapitre 5 répondra par l’indice de Moran. La carte ne dit rien, en revanche, des causes de cette concentration : elle est compatible avec les trois mécanismes de la section précédente, que des données aréolaires ne permettent pas de départager.</p>
+</section>
+</section>
+<section id="trois-disciplines-trois-questions" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="trois-disciplines-trois-questions"><span class="header-section-number">1.2</span> Trois disciplines, trois questions</h2>
+<p>L’analyse des données spatiales s’est développée dans trois traditions, qui partagent des outils mais ne posent pas la même question.</p>
+<div id="tbl-c1-disciplines" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c1-disciplines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.1: Trois disciplines de l’analyse spatiale.
+</figcaption>
+<div aria-describedby="tbl-c1-disciplines-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 30%">
+<col style="width: 13%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Discipline</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Données typiques</th>
+<th style="text-align: left;">Outils</th>
+<th style="text-align: left;">Références</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Statistique spatiale exploratoire</td>
+<td style="text-align: left;">Décrire une répartition, détecter une structure</td>
+<td style="text-align: left;">Unités aréolaires, points</td>
+<td style="text-align: left;">Cartes, Moran, Geary, LISA</td>
+<td style="text-align: left;">Anselin (1995)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Économétrie spatiale</td>
+<td style="text-align: left;">Estimer une relation en présence de dépendance</td>
+<td style="text-align: left;">Régions, communes, pays</td>
+<td style="text-align: left;">Modèles SAR, SEM, SDM</td>
+<td style="text-align: left;">Anselin (1988) ; LeSage et Pace (2009)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Géostatistique</td>
+<td style="text-align: left;">Prédire un phénomène continu là où il n’est pas mesuré</td>
+<td style="text-align: left;">Mesures ponctuelles (stations)</td>
+<td style="text-align: left;">Variogramme, krigeage</td>
+<td style="text-align: left;">Matheron (1963) ; Cressie (1993)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>L’économétrie spatiale</strong> estime des relations entre variables lorsque les unités interagissent. Ses deux modèles de référence utilisent la matrice de voisinage <span class="math inline">\(W\)</span> du chapitre 4 :</p>
+<p><span id="eq-c1-sar"><span class="math display">\[
+y = \rho W y + X\beta + \varepsilon \qquad \text{(modèle autorégressif, SAR)},
+\tag{1.1}\]</span></span></p>
+<p><span id="eq-c1-sem"><span class="math display">\[
+y = X\beta + u, \qquad u = \lambda W u + \varepsilon \qquad \text{(modèle à erreurs spatiales, SEM)}.
+\tag{1.2}\]</span></span></p>
+<p>Dans le modèle SAR (<a href="#eq-c1-sar" class="quarto-xref">équation&nbsp;<span>1.1</span></a>), la valeur d’une unité dépend de la moyenne de ses voisines : <span class="math inline">\(\rho\)</span> mesure l’intensité de cette interaction. Dans le modèle SEM (<a href="#eq-c1-sem" class="quarto-xref">équation&nbsp;<span>1.2</span></a>), ce sont des facteurs omis, spatialement structurés, qui créent la dépendance : <span class="math inline">\(\lambda\)</span> mesure l’autocorrélation des erreurs. Si l’on estime par les MCO un modèle SAR, l’estimateur est biaisé (variable omise <span class="math inline">\(Wy\)</span>, de plus endogène) ; si l’on estime par les MCO un modèle SEM, l’estimateur de <span class="math inline">\(\beta\)</span> reste sans biais mais ses écarts types sont faux. Dans les deux cas, on teste d’abord l’autocorrélation des résidus (chapitre 5).</p>
+<p><strong>La géostatistique</strong>, née de la prospection minière (Matheron, 1963), modélise un champ continu <span class="math inline">\(Z(s)\)</span> et cherche à le prédire en des points non observés (krigeage), à partir du variogramme défini plus bas.</p>
+<p><strong>La statistique spatiale exploratoire</strong>, objet de ce cours, décrit et teste la structure spatiale d’une variable sans modèle explicatif. Elle précède les deux autres : on ne choisit ni un modèle SAR ni un krigeage sans avoir d’abord décrit la répartition et mesuré la dépendance.</p>
+</section>
+<section id="formalisation-processus-spatial-et-types-de-données" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="formalisation-processus-spatial-et-types-de-données"><span class="header-section-number">1.3</span> Formalisation : processus spatial et types de données</h2>
+<div class="callout callout-style-default callout-note callout-titled" title="Définition : processus spatial">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Définition : processus spatial
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un <strong>processus spatial</strong> (ou champ aléatoire) est une famille de variables aléatoires <span class="math inline">\(\{Z(s),\ s \in D\}\)</span> indexée par les lieux <span class="math inline">\(s\)</span> d’un domaine <span class="math inline">\(D \subset \mathbb{R}^2\)</span>, définies sur un même espace probabilisé. Les données observées sont <strong>une</strong> réalisation de ce processus, en un nombre fini de lieux.</p>
+</div>
+</div>
+<p>Cette dernière phrase est la difficulté centrale de la statistique spatiale : on n’observe qu’une réalisation, sans répétition. Pour estimer quoi que ce soit, il faut remplacer la répétition dans le temps ou entre échantillons par une hypothèse d’invariance dans l’espace.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Définitions : stationnarité et isotropie">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Définitions : stationnarité et isotropie
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="math inline">\(Z\)</span> est <strong>stationnaire au second ordre</strong> si <span class="math inline">\(\mathbb{E}\,Z(s) = \mu\)</span> pour tout <span class="math inline">\(s\)</span> et si <span class="math inline">\(\mathrm{Cov}\big(Z(s), Z(s+h)\big) = C(h)\)</span> ne dépend que du vecteur <span class="math inline">\(h\)</span> qui sépare les deux lieux. <span class="math inline">\(C\)</span> est la <strong>fonction de covariance</strong> ; <span class="math inline">\(C(0) = \sigma^2\)</span> est la variance.</li>
+<li><span class="math inline">\(Z\)</span> est <strong>intrinsèquement stationnaire</strong> si <span class="math inline">\(\mathbb{E}\big(Z(s+h) - Z(s)\big) = 0\)</span> et si <span class="math inline">\(\mathrm{Var}\big(Z(s+h) - Z(s)\big) = 2\gamma(h)\)</span> ne dépend que de <span class="math inline">\(h\)</span> ; <span class="math inline">\(\gamma\)</span> est le <strong>semi-variogramme</strong>. Sous stationnarité au second ordre, <span class="math inline">\(\gamma(h) = C(0) - C(h)\)</span>.</li>
+<li><span class="math inline">\(Z\)</span> est <strong>isotrope</strong> si <span class="math inline">\(C(h)\)</span> (ou <span class="math inline">\(\gamma(h)\)</span>) ne dépend que de la distance <span class="math inline">\(\lVert h \rVert\)</span>, pas de la direction. Sinon, il est <strong>anisotrope</strong>.</li>
+</ul>
+</div>
+</div>
+<p>Un exemple de covariance stationnaire et isotrope, utilisé plus loin, est le <strong>modèle exponentiel</strong> <span class="math inline">\(C(h) = \sigma^2 \exp(-\lVert h \rVert / a)\)</span>, où la <em>portée</em> <span class="math inline">\(a &gt; 0\)</span> règle la décroissance de la corrélation : à la distance <span class="math inline">\(3a\)</span>, la corrélation n’est plus que <span class="math inline">\(e^{-3} \approx 0{,}05\)</span>. Une tendance <span class="math inline">\(\mu(s)\)</span> non constante viole la stationnarité ; une corrélation plus forte dans une direction viole l’isotropie. La driftmap et l’angleplot du chapitre 2 sont des outils exploratoires pour ces deux questions.</p>
+<p>Selon la nature du domaine <span class="math inline">\(D\)</span>, Cressie (1993) distingue trois types de données.</p>
+<ol type="1">
+<li><strong>Données géostatistiques</strong> : <span class="math inline">\(D\)</span> est une partie continue et fixe du plan ; on mesure <span class="math inline">\(Z\)</span> en quelques points (pluie aux stations, teneur d’un sol en des forages). Objectif typique : prédire <span class="math inline">\(Z\)</span> ailleurs.</li>
+<li><strong>Données latticielles</strong> (ou aréolaires, <em>lattice data</em>) : <span class="math inline">\(D\)</span> est un ensemble fini ou dénombrable d’unités fixes (départements, arrondissements, pixels), auxquelles on attribue une valeur. C’est le cas de ce cours. Les unités étant irrégulières, la notion de « vecteur <span class="math inline">\(h\)</span> » n’a plus de sens simple : on la remplace par une relation de voisinage, la matrice <span class="math inline">\(W\)</span>.</li>
+<li><strong>Processus ponctuels</strong> : <span class="math inline">\(D\)</span> est lui-même aléatoire ; ce sont les positions qui constituent l’information (localisation des cas d’une maladie, des structures de santé). On y attache parfois une valeur, la <em>marque</em> (processus ponctuel marqué).</li>
+</ol>
+<p>La même réalité peut relever des trois types. La pluie est un champ continu (géostatistique) mesuré à des stations ; une fois moyennée par arrondissement, elle devient une donnée latticielle ; la position des stations pluviométriques forme un semis de points.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : une valeur par unité n'est pas une mesure ponctuelle">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : une valeur par unité n’est pas une mesure ponctuelle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La pluie normale d’un arrondissement est une moyenne sur une surface, pas la pluie en son centroïde. Placer cette valeur au centroïde pour calculer des distances (driftmap, voisinage par distance) est une approximation commode, d’autant plus grossière que l’unité est grande.</p>
+</div>
+</div>
+</section>
+<section id="conséquences-sur-linférence" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="conséquences-sur-linférence"><span class="header-section-number">1.4</span> Conséquences sur l’inférence</h2>
+<p>Quatre hypothèses familières cessent de tenir : l’indépendance des observations ; la suffisance des MCO (erreurs autocorrélées, voisinage omis) ; la représentativité d’une moyenne nationale (l’hétérogénéité masque des poches de fortes valeurs) ; la neutralité du découpage. Les deux sections qui suivent traitent la première et la dernière.</p>
+<section id="dépendance-et-taille-déchantillon-effective" class="level3">
+<h3 class="anchored" data-anchor-id="dépendance-et-taille-déchantillon-effective">Dépendance et taille d’échantillon effective</h3>
+<div class="callout callout-style-default callout-note callout-titled" title="Proposition : variance de la moyenne d'observations dépendantes">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Proposition : variance de la moyenne d’observations dépendantes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Soit <span class="math inline">\(Y_1, \dots, Y_n\)</span> de même espérance <span class="math inline">\(\mu\)</span>, de même variance <span class="math inline">\(\sigma^2\)</span> et de corrélations <span class="math inline">\(\rho_{ij} = \mathrm{Corr}(Y_i, Y_j)\)</span>. Notons <span class="math inline">\(R = (\rho_{ij})\)</span> (avec <span class="math inline">\(\rho_{ii} = 1\)</span>) et <span class="math inline">\(\mathbf 1\)</span> le vecteur de uns. Alors <span id="eq-c1-varmoy"><span class="math display">\[
+\mathrm{Var}(\bar Y) = \frac{\sigma^2}{n^2}\,\mathbf 1^\top R\, \mathbf 1
+= \frac{\sigma^2}{n}\Big(1 + \frac{1}{n}\sum_{i \neq j} \rho_{ij}\Big),
+\tag{1.3}\]</span></span> <span id="eq-c1-es2"><span class="math display">\[
+\mathbb{E}\Big(\frac{S^2}{n}\Big) = \frac{\sigma^2}{n}\cdot\frac{n - \mathbf 1^\top R\,\mathbf 1/n}{n-1},
+\qquad S^2 = \frac{1}{n-1}\sum_{i=1}^n (Y_i - \bar Y)^2.
+\tag{1.4}\]</span></span></p>
+</div>
+</div>
+<p><em>Démonstration.</em> <span class="math inline">\(\mathrm{Var}(\bar Y) = n^{-2}\,\mathrm{Var}\big(\sum_i Y_i\big) = n^{-2}\sum_i\sum_j
+\mathrm{Cov}(Y_i,Y_j) = n^{-2}\sigma^2 \sum_i \sum_j \rho_{ij}\)</span>, d’où <a href="#eq-c1-varmoy" class="quarto-xref">équation&nbsp;<span>1.3</span></a> en séparant les <span class="math inline">\(n\)</span> termes diagonaux. Pour <a href="#eq-c1-es2" class="quarto-xref">équation&nbsp;<span>1.4</span></a>, on part de l’identité <span class="math inline">\(\sum_i (Y_i - \bar Y)^2 = \sum_i (Y_i - \mu)^2 - n(\bar Y -
+\mu)^2\)</span> ; en prenant l’espérance, <span class="math inline">\(\mathbb{E}\sum_i (Y_i-\bar Y)^2 = n\sigma^2 - n\,\mathrm{Var}(\bar Y) =
+\sigma^2\,(n - \mathbf 1^\top R\,\mathbf 1 / n)\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Avec des corrélations positives, <span class="math inline">\(\mathbf 1^\top R \mathbf 1 &gt; n\)</span> : la vraie variance de la moyenne dépasse <span class="math inline">\(\sigma^2/n\)</span>, et l’estimateur usuel <span class="math inline">\(S^2/n\)</span>, dont l’espérance est même inférieure à <span class="math inline">\(\sigma^2/n\)</span>, la sous-estime doublement. On définit la <strong>taille d’échantillon effective</strong> comme le nombre <span class="math inline">\(n^*\)</span> d’observations indépendantes qui donnerait la même variance de la moyenne : <span id="eq-c1-neff"><span class="math display">\[
+n^* = \frac{\sigma^2}{\mathrm{Var}(\bar Y)} = \frac{n^2}{\mathbf 1^\top R\,\mathbf 1}.
+\tag{1.5}\]</span></span></p>
+<p><strong>Petit calcul : corrélation constante.</strong> Si <span class="math inline">\(\rho_{ij} = \rho\)</span> pour tout <span class="math inline">\(i \neq j\)</span>, <a href="#eq-c1-varmoy" class="quarto-xref">équation&nbsp;<span>1.3</span></a> donne <span class="math inline">\(\mathrm{Var}(\bar Y) = \frac{\sigma^2}{n}\big(1 + (n-1)\rho\big)\)</span> et <span class="math inline">\(n^* = n / (1 + (n-1)\rho)\)</span>. Avec <span class="math inline">\(n\)</span> = 46 départements et une corrélation modeste <span class="math inline">\(\rho\)</span> = 0,1, on obtient <span class="math inline">\(n^* = 46 / 5{,}5 \approx\)</span> 8,4 : les 46 départements n’apportent pas plus d’information sur la moyenne que 8 observations indépendantes. Lorsque <span class="math inline">\(n \to \infty\)</span>, <span class="math inline">\(n^*\)</span> tend vers <span class="math inline">\(1/\rho\)</span> : l’information sur <span class="math inline">\(\mu\)</span> est bornée, quel que soit le nombre d’unités.</p>
+<p><strong>Simulation sur les arrondissements.</strong> La corrélation constante est peu réaliste ; en pratique, elle décroît avec la distance. Supposons, pour l’illustration, que la variable observée sur les 125 arrondissements suive un processus gaussien de covariance exponentielle <span class="math inline">\(\rho_{ij} = \exp(-d_{ij}/a)\)</span>, où <span class="math inline">\(d_{ij}\)</span> est la distance entre centroïdes en UTM 28 N (la distance médiane entre deux arrondissements est de 224 km). La <a href="#fig-c1-neff" class="quarto-xref">figure&nbsp;<span>1.2</span></a> (gauche) donne <span class="math inline">\(n^*\)</span> selon la portée <span class="math inline">\(a\)</span> : 74,5 pour <span class="math inline">\(a = 10\)</span> km, 12,7 pour <span class="math inline">\(a = 50\)</span> km, 5,3 pour <span class="math inline">\(a = 100\)</span> km. Pour la portée de 100 km, nous avons simulé 5000 réalisations (graine 20270101, <span class="math inline">\(\sigma^2 = 1\)</span>, <span class="math inline">\(\mu = 0\)</span>) :</p>
+<ul>
+<li>la variance théorique de la moyenne vaut 0,189 (<a href="#eq-c1-varmoy" class="quarto-xref">équation&nbsp;<span>1.3</span></a>) et la variance observée sur les simulations 0,188 ;</li>
+<li>la formule des observations indépendantes, <span class="math inline">\(S^2/n\)</span>, donne en moyenne 0,0065 : elle sous-estime la variance d’un facteur 29 ;</li>
+<li>l’intervalle « à 95 % » <span class="math inline">\(\bar y \pm 1{,}96\, s/\sqrt n\)</span> ne contient la vraie moyenne que dans 27,7 % des simulations.</li>
+</ul>
+<div id="cell-fig-c1-neff" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-c1-neff" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c1-neff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch1_files/figure-html/fig-c1-neff-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c1-neff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: Gauche : taille d’échantillon effective n* des 125 arrondissements sous une corrélation exponentielle de portée a. Droite : pour a = 100 km, espérance de la formule iid S²/n, variance théorique et variance simulée de la moyenne. Processus simulé, pas les données observées.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : l'hypothèse n'est pas un résultat">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : l’hypothèse n’est pas un résultat
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La portée de 100 km est une hypothèse de travail, pas une estimation tirée des données du Sénégal. La simulation montre un mécanisme (l’ampleur de la sous-estimation croît avec la portée), pas la valeur de <span class="math inline">\(n^*\)</span> pour le temps d’accès aux soins. Pour une variable réelle, on mesure d’abord la dépendance (chapitre 5), et l’on tient compte d’une éventuelle tendance, que ce modèle stationnaire ignore.</p>
+</div>
+</div>
+</section>
+<section id="le-découpage-compte-maup-et-erreur-écologique" class="level3">
+<h3 class="anchored" data-anchor-id="le-découpage-compte-maup-et-erreur-écologique">Le découpage compte : MAUP et erreur écologique</h3>
+<p>Les données latticielles sont presque toujours des <strong>agrégats</strong> : des moyennes ou des totaux calculés sur des unités dont le tracé est administratif, donc arbitraire du point de vue du phénomène étudié.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Définitions">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Définitions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Le <strong>problème des unités spatiales modifiables</strong> (<em>modifiable areal unit problem</em>, MAUP ; Openshaw, 1984) désigne la dépendance des résultats statistiques au découpage. Il a deux composantes : l’<strong>effet d’échelle</strong> (les résultats changent quand on agrège en unités plus grandes) et l’<strong>effet de zonage</strong> (ils changent, à nombre d’unités égal, quand on trace les limites autrement).</li>
+<li>L’<strong>erreur écologique</strong> (<em>ecological fallacy</em> ; Robinson, 1950) consiste à attribuer aux individus une relation observée entre agrégats. Une corrélation entre départements n’est pas une corrélation entre ménages.</li>
+</ul>
+</div>
+</div>
+<p><strong>Exemple calculé.</strong> Le <a href="#tbl-c1-maup" class="quarto-xref">tableau&nbsp;<span>1.2</span></a> calcule trois coefficients de corrélation aux trois échelons administratifs, en agrégeant les arrondissements (temps d’accès pondéré par la population, pluie et prévalence pondérées par la superficie, densité égale à la population totale sur la superficie totale).</p>
+<div id="tbl-c1-maup" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c1-maup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;1.2: Coefficient de corrélation de Pearson entre deux variables selon l’échelon d’agrégation. Données du cours ; prévalence du paludisme modélisée (MAP).
+</figcaption>
+<div aria-describedby="tbl-c1-maup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 25%">
+<col style="width: 20%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Couple de variables</th>
+<th style="text-align: right;">Arrondissements (125)</th>
+<th style="text-align: right;">Départements (46)</th>
+<th style="text-align: right;">Régions (14)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">log densité et log temps d’accès</td>
+<td style="text-align: right;">−0,92</td>
+<td style="text-align: right;">−0,94</td>
+<td style="text-align: right;">−0,94</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">temps d’accès et prévalence 2000</td>
+<td style="text-align: right;">0,32</td>
+<td style="text-align: right;">0,31</td>
+<td style="text-align: right;">0,47</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pluie normale et temps d’accès</td>
+<td style="text-align: right;">0,09</td>
+<td style="text-align: right;">0,07</td>
+<td style="text-align: right;">0,23</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="cell-fig-c1-maup" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div id="fig-c1-maup" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c1-maup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch1_files/figure-html/fig-c1-maup-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c1-maup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Effet d’échelle : temps d’accès à pied aux soins et prévalence modélisée du paludisme en 2000, aux trois échelons. Droite des moindres carrés en rouge.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La corrélation entre densité et temps d’accès (en logarithmes, comme au TP3) est forte et stable : −0,92 sur les arrondissements, −0,94 sur les départements. D’autres relations sont plus sensibles au découpage : entre temps d’accès et prévalence de 2000, le coefficient passe de 0,32 (arrondissements) à 0,47 (régions) ; entre pluie et temps d’accès, de 0,09 à 0,23 (<a href="#fig-c1-maup" class="quarto-xref">figure&nbsp;<span>1.3</span></a>). L’agrégation lisse les variations locales, qui sont en partie du bruit sans rapport avec l’autre variable, et tend ainsi à renforcer les corrélations. Mais avec 14 régions, l’incertitude est considérable : l’intervalle de Fisher à 95 % calculé comme si les régions étaient indépendantes va de −0,08 à 0,80, et il serait plus large encore en tenant compte de la dépendance spatiale.</p>
+<p>Les moyennes illustrent un autre aspect. La moyenne simple de la part de la population à plus d’une heure de marche des soins vaut 33,5 % sur les arrondissements et 31,5 % sur les départements : elle dépend du découpage, parce qu’elle donne le même poids à chaque unité. La moyenne pondérée par la population vaut 20,2 % et 20,2 % : elle ne dépend pas du découpage (à l’arrondi des agrégats près), car elle estime une même quantité, la part des habitants concernés. Enfin, un département peut masquer de forts contrastes : à Koumpentoum, le temps d’accès moyen des arrondissements va de 87 à 191 minutes.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : ce que montre, et ne montre pas, une corrélation entre unités">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : ce que montre, et ne montre pas, une corrélation entre unités
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Que les arrondissements les plus éloignés des soins aient eu, selon le modèle du MAP, une prévalence plus forte en 2000 ne dit ni que l’éloignement cause le paludisme, ni que les habitants éloignés d’un même arrondissement étaient plus souvent infectés. Les deux variables partagent des déterminants spatialement structurés (ruralité, climat du sud-est), et la relation peut différer à l’échelle individuelle. Il faut toujours écrire l’échelon de calcul, et le découpage utilisé, à côté d’un coefficient.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="À retenir">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>À retenir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Proche, donc semblable : la dépendance spatiale est la règle, pas l’exception.</li>
+<li>Avec une autocorrélation positive, <span class="math inline">\(\sigma^2/n\)</span> et <span class="math inline">\(S^2/n\)</span> sous-estiment la variance de la moyenne : la taille effective <span class="math inline">\(n^* = n^2/\mathbf 1^\top R\mathbf 1\)</span> peut être très inférieure à <span class="math inline">\(n\)</span>.</li>
+<li>Statistique spatiale, économétrie spatiale, géostatistique : trois questions différentes.</li>
+<li>Données latticielles : l’information tient à la valeur et au voisinage de chaque unité, et dépend du découpage (MAUP).</li>
+</ol>
+</div>
+</div>
+</section>
+</section>
+<section id="code-minimal" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="code-minimal"><span class="header-section-number">1.5</span> Code minimal</h2>
+<p>Le code ci-dessous, non exécuté ici, reprend les calculs du chapitre : carte de densité, taille effective sous corrélation exponentielle, corrélation aux deux échelons. Les chemins sont relatifs à la racine du dossier du cours.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dep <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"03_donnees/senegal_indicateurs.gpkg"</span>, <span class="at">layer =</span> <span class="st">"departements"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">32628</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>arr <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">"03_donnees/senegal_indicateurs.gpkg"</span>, <span class="at">layer =</span> <span class="st">"arrondissements"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">32628</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dep[<span class="st">"densite_hab_km2"</span>], <span class="at">breaks =</span> <span class="st">"quantile"</span>, <span class="at">nbreaks =</span> <span class="dv">5</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Taille d'échantillon effective sous corrélation exponentielle (portée a, en km)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>D <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(<span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(arr)))) <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>neff <span class="ot">&lt;-</span> <span class="cf">function</span>(a) <span class="fu">nrow</span>(D)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">sum</span>(<span class="fu">exp</span>(<span class="sc">-</span>D <span class="sc">/</span> a))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>), neff)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># MAUP : la même corrélation à deux échelons</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(<span class="fu">log</span>(dep<span class="sc">$</span>densite_hab_km2), <span class="fu">log</span>(dep<span class="sc">$</span>acces_pied_min))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(<span class="fu">log</span>(arr<span class="sc">$</span>densite_hab_km2), <span class="fu">log</span>(arr<span class="sc">$</span>acces_pied_min))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd, numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>gpkg <span class="op">=</span> <span class="st">"03_donnees/senegal_indicateurs.gpkg"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dep <span class="op">=</span> gpd.read_file(gpkg, layer<span class="op">=</span><span class="st">"departements"</span>).to_crs(<span class="dv">32628</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>arr <span class="op">=</span> gpd.read_file(gpkg, layer<span class="op">=</span><span class="st">"arrondissements"</span>).to_crs(<span class="dv">32628</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>dep.plot(column<span class="op">=</span><span class="st">"densite_hab_km2"</span>, scheme<span class="op">=</span><span class="st">"Quantiles"</span>, k<span class="op">=</span><span class="dv">5</span>, legend<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Taille d'échantillon effective sous corrélation exponentielle (portée a, en km)</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>xy <span class="op">=</span> np.column_stack([arr.centroid.x, arr.centroid.y]) <span class="op">/</span> <span class="dv">1000</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> np.sqrt(((xy[:, <span class="va">None</span>] <span class="op">-</span> xy[<span class="va">None</span>]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>(<span class="op">-</span><span class="dv">1</span>))</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>neff <span class="op">=</span> <span class="kw">lambda</span> a: <span class="bu">len</span>(xy) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> np.exp(<span class="op">-</span>D <span class="op">/</span> a).<span class="bu">sum</span>()</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>([<span class="bu">round</span>(neff(a), <span class="dv">1</span>) <span class="cf">for</span> a <span class="kw">in</span> (<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">100</span>)])</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># MAUP : la même corrélation à deux échelons</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g <span class="kw">in</span> (dep, arr):</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(np.corrcoef(np.log(g[<span class="st">"densite_hab_km2"</span>]), np.log(g[<span class="st">"acces_pied_min"</span>]))[<span class="dv">0</span>, <span class="dv">1</span>])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="testez-vous" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="testez-vous"><span class="header-section-number">1.6</span> Testez-vous</h2>
+<ol type="1">
+<li><strong>Vrai ou faux ?</strong> Sous dépendance spatiale positive, la moyenne empirique <span class="math inline">\(\bar Y\)</span> est un estimateur biaisé de <span class="math inline">\(\mu\)</span>. Justifiez.</li>
+<li><strong>QCM.</strong> Le théorème d’impossibilité spatiale de Starrett suppose : (a) des rendements croissants ;
+<ol start="2" type="a">
+<li>un espace homogène et des coûts de transport positifs ; (c) une concurrence monopolistique ;</li>
+<li>des externalités entre agents proches.</li>
+</ol></li>
+<li><strong>Petit calcul.</strong> <span class="math inline">\(n = 100\)</span> unités équicorrélées avec <span class="math inline">\(\rho = 0{,}05\)</span>. Calculez <span class="math inline">\(n^*\)</span>. Que vaut la limite de <span class="math inline">\(n^*\)</span> quand <span class="math inline">\(n \to \infty\)</span> ?</li>
+<li><strong>Vrai ou faux ?</strong> Un processus stationnaire au second ordre est nécessairement isotrope.</li>
+<li><strong>Classement.</strong> Pour chacune des données suivantes, dites s’il s’agit de données géostatistiques, latticielles ou ponctuelles : (a) la pluie relevée aux stations de l’ANACIM ; (b) le taux de pauvreté par département ; (c) la position des cas de dengue notifiés à Dakar ; (d) un raster de température de surface.</li>
+<li><strong>Interprétation.</strong> Dans le <a href="#tbl-c1-maup" class="quarto-xref">tableau&nbsp;<span>1.2</span></a>, la corrélation entre temps d’accès et prévalence de 2000 passe de 0,32 à 0,47 quand on passe des arrondissements aux régions. Peut-on conclure que la relation est « plus forte » à l’échelle régionale ? Donnez deux raisons de prudence.</li>
+<li><strong>Vrai ou faux ?</strong> La moyenne pondérée par la population de la part d’habitants à plus d’une heure de marche est la même, aux arrondis près, que l’on parte des départements ou des arrondissements.</li>
+<li><strong>Modèles.</strong> Quelle différence d’interprétation entre <span class="math inline">\(\rho\)</span> dans le modèle SAR et <span class="math inline">\(\lambda\)</span> dans le modèle SEM ? Dans lequel des deux les MCO donnent-ils un estimateur biaisé de <span class="math inline">\(\beta\)</span> ?</li>
+</ol>
+</section>
+<section id="réponses" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="réponses"><span class="header-section-number">1.7</span> Réponses</h2>
+<ol type="1">
+<li><strong>Faux.</strong> <span class="math inline">\(\mathbb{E}(\bar Y) = \mu\)</span> par linéarité de l’espérance, quelle que soit la dépendance. C’est la <strong>variance</strong> de <span class="math inline">\(\bar Y\)</span> qui change (<a href="#eq-c1-varmoy" class="quarto-xref">équation&nbsp;<span>1.3</span></a>) et, avec elle, la validité des intervalles de confiance et des tests construits avec <span class="math inline">\(S^2/n\)</span>.</li>
+<li><strong>(b).</strong> Le théorème suppose un espace homogène, des coûts de transport et des préférences localement non saturées. Les réponses (a), (c) et (d) sont, au contraire, des manières d’échapper au théorème.</li>
+<li><span class="math inline">\(n^* = 100/(1 + 99 \times 0{,}05) = 100/5{,}95 \approx 16{,}8\)</span>. Quand <span class="math inline">\(n \to \infty\)</span>, <span class="math inline">\(n^* \to 1/\rho = 20\)</span> : ajouter des unités équicorrélées n’apporte presque plus d’information sur <span class="math inline">\(\mu\)</span>.</li>
+<li><strong>Faux.</strong> La stationnarité impose que <span class="math inline">\(C(h)\)</span> dépende du vecteur <span class="math inline">\(h\)</span> seulement ; l’isotropie impose en plus qu’il ne dépende que de sa norme. Une covariance qui décroît plus vite d’est en ouest que du nord au sud est stationnaire mais anisotrope.</li>
+<li><ol type="a">
+<li>géostatistiques (champ continu mesuré en des points fixes) ; (b) latticielles ; (c) processus ponctuel ;</li>
+<li>latticielles sur une grille régulière (les pixels sont des unités fixes), même si le phénomène sous-jacent est continu.</li>
+</ol></li>
+<li>Non, pas sans précaution. D’abord, l’agrégation lisse les variations locales et renforce mécaniquement les corrélations (effet d’échelle) : le coefficient régional décrit des agrégats, pas une relation « plus forte ». Ensuite, avec 14 régions, l’incertitude est grande (intervalle de Fisher de −0,08 à 0,80 même sous indépendance). On peut ajouter que la prévalence est une estimation de modèle, et qu’aucun échelon ne dit rien des individus (erreur écologique).</li>
+<li><strong>Vrai</strong> (20,2 % et 20,2 %). Si <span class="math inline">\(p_k\)</span> est la part et <span class="math inline">\(P_k\)</span> la population de l’unité <span class="math inline">\(k\)</span>, <span class="math inline">\(\sum_k P_k p_k / \sum_k P_k\)</span> est le nombre total d’habitants concernés divisé par la population totale, quel que soit le regroupement des unités. La moyenne simple n’a pas cette propriété.</li>
+<li><span class="math inline">\(\rho\)</span> mesure une interaction substantielle : la valeur de <span class="math inline">\(y\)</span> dans une unité dépend de celle de ses voisines (diffusion, concurrence). <span class="math inline">\(\lambda\)</span> mesure la dépendance de facteurs omis : c’est une nuisance. Les MCO sont biaisés (et non convergents) pour le modèle SAR, où <span class="math inline">\(Wy\)</span> est omis et endogène ; pour le modèle SEM, ils restent sans biais mais leurs écarts types sont faux.</li>
+</ol>
+</section>
+<section id="bibliographie-commentée" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="bibliographie-commentée"><span class="header-section-number">1.8</span> Bibliographie commentée</h2>
+<ul>
+<li><strong>Cressie, N. (1993).</strong> <em>Statistics for Spatial Data</em>, édition révisée. Wiley. La référence de la typologie géostatistique, latticielle, ponctuelle ; chapitres 1 et 6 pour ce chapitre.</li>
+<li><strong>Fujita, M., et Thisse, J.-F. (2002).</strong> <em>Economics of Agglomeration</em>. Cambridge University Press. Chapitre 2 : énoncé et démonstration du théorème de Starrett ; une présentation claire des forces d’agglomération.</li>
+<li><strong>Krugman, P. (1991).</strong> Increasing returns and economic geography. <em>Journal of Political Economy</em>, 99(3), 483-499. L’article fondateur du modèle centre-périphérie.</li>
+<li><strong>Starrett, D. (1978).</strong> Market allocations of location choice in a model with free mobility. <em>Journal of Economic Theory</em>, 17(1), 21-37. Le théorème d’impossibilité spatiale.</li>
+<li><strong>Anselin, L. (1988).</strong> <em>Spatial Econometrics: Methods and Models</em>. Kluwer. Les modèles SAR et SEM et leurs tests ; à lire après le chapitre 5.</li>
+<li><strong>Openshaw, S. (1984).</strong> <em>The Modifiable Areal Unit Problem</em>. Geo Books ; <strong>Robinson, W. S. (1950).</strong> Ecological correlations and the behavior of individuals. <em>American Sociological Review</em>, 15(3), 351-357. Les deux textes de référence sur le découpage et l’erreur écologique.</li>
+<li><strong>Tobler, W. (1970).</strong> A computer movie simulating urban growth in the Detroit region. <em>Economic Geography</em>, 46, 234-240. L’origine de la « première loi ».</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./avant_propos.html" class="pagination-link" aria-label="Avant-propos">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Avant-propos</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch2.html" class="pagination-link" aria-label="Techniques exploratoires spatiales de données">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Statistique exploratoire spatiale · ENSAE Pierre Ndiaye · ISEP3</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>CC BY-NC-SA 4.0 · Aboubacar HEMA</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

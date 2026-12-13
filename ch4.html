@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Matrice de voisinage W – Statistique exploratoire spatiale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch5.html" rel="next">
+<link href="./ch3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8f995b1373103c555eae3fdcb9dedd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Statistique exploratoire spatiale</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./avant_propos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Le cours</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux dirigés</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 · L’espace dans l’analyse économique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 · Techniques exploratoires spatiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 · Cartographie et données géographiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 · Matrices de voisinage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 · Autocorrélation spatiale</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pratiquer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aide_memoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aide-mémoire R et Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ressources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ressources à télécharger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#définition-et-statut-de-la-matrice-w" id="toc-définition-et-statut-de-la-matrice-w" class="nav-link active" data-scroll-target="#définition-et-statut-de-la-matrice-w"><span class="header-section-number">4.1</span> Définition et statut de la matrice W</a></li>
+  <li><a href="#la-contiguïté" id="toc-la-contiguïté" class="nav-link" data-scroll-target="#la-contiguïté"><span class="header-section-number">4.2</span> La contiguïté</a>
+  <ul class="collapse">
+  <li><a href="#tour-et-reine" id="toc-tour-et-reine" class="nav-link" data-scroll-target="#tour-et-reine">Tour et reine</a></li>
+  <li><a href="#contiguïté-dordre-supérieur" id="toc-contiguïté-dordre-supérieur" class="nav-link" data-scroll-target="#contiguïté-dordre-supérieur">Contiguïté d’ordre supérieur</a></li>
+  </ul></li>
+  <li><a href="#standardiser-w" id="toc-standardiser-w" class="nav-link" data-scroll-target="#standardiser-w"><span class="header-section-number">4.3</span> Standardiser W</a>
+  <ul class="collapse">
+  <li><a href="#cinq-codages" id="toc-cinq-codages" class="nav-link" data-scroll-target="#cinq-codages">Cinq codages</a></li>
+  <li><a href="#propriétés-algébriques" id="toc-propriétés-algébriques" class="nav-link" data-scroll-target="#propriétés-algébriques">Propriétés algébriques</a></li>
+  </ul></li>
+  <li><a href="#voisinages-par-la-distance-et-graphes-géométriques" id="toc-voisinages-par-la-distance-et-graphes-géométriques" class="nav-link" data-scroll-target="#voisinages-par-la-distance-et-graphes-géométriques"><span class="header-section-number">4.4</span> Voisinages par la distance et graphes géométriques</a>
+  <ul class="collapse">
+  <li><a href="#seuil-de-distance" id="toc-seuil-de-distance" class="nav-link" data-scroll-target="#seuil-de-distance">Seuil de distance</a></li>
+  <li><a href="#inverse-de-la-distance" id="toc-inverse-de-la-distance" class="nav-link" data-scroll-target="#inverse-de-la-distance">Inverse de la distance</a></li>
+  <li><a href="#les-k-plus-proches-voisins" id="toc-les-k-plus-proches-voisins" class="nav-link" data-scroll-target="#les-k-plus-proches-voisins">Les k plus proches voisins</a></li>
+  <li><a href="#delaunay-voronoï-gabriel-sphère-dinfluence" id="toc-delaunay-voronoï-gabriel-sphère-dinfluence" class="nav-link" data-scroll-target="#delaunay-voronoï-gabriel-sphère-dinfluence">Delaunay, Voronoï, Gabriel, sphère d’influence</a></li>
+  </ul></li>
+  <li><a href="#sec-c4-diag" id="toc-sec-c4-diag" class="nav-link" data-scroll-target="#sec-c4-diag"><span class="header-section-number">4.5</span> Diagnostiquer et comparer les matrices</a></li>
+  <li><a href="#sec-c4-lag" id="toc-sec-c4-lag" class="nav-link" data-scroll-target="#sec-c4-lag"><span class="header-section-number">4.6</span> La variable spatialement décalée Wy</a></li>
+  <li><a href="#mise-en-œuvre-en-r-et-en-python" id="toc-mise-en-œuvre-en-r-et-en-python" class="nav-link" data-scroll-target="#mise-en-œuvre-en-r-et-en-python"><span class="header-section-number">4.7</span> Mise en œuvre en R et en Python</a></li>
+  <li><a href="#sec-c4-quiz" id="toc-sec-c4-quiz" class="nav-link" data-scroll-target="#sec-c4-quiz"><span class="header-section-number">4.8</span> Testez-vous</a></li>
+  <li><a href="#sec-c4-rep" id="toc-sec-c4-rep" class="nav-link" data-scroll-target="#sec-c4-rep"><span class="header-section-number">4.9</span> Réponses</a></li>
+  <li><a href="#sec-c4-biblio" id="toc-sec-c4-biblio" class="nav-link" data-scroll-target="#sec-c4-biblio"><span class="header-section-number">4.10</span> Bibliographie commentée</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch4" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Les chapitres précédents ont décrit et cartographié des variables rattachées à des unités spatiales. Ce chapitre construit l’objet qui manque pour passer de la carte à la statistique&nbsp;: une description formelle de «&nbsp;qui est voisin de qui&nbsp;». Cette description prend la forme d’une matrice carrée, notée <span class="math inline">\(W\)</span>, qui sert ensuite à tous les indices d’autocorrélation du chapitre 5 et à tous les modèles d’économétrie spatiale.</p>
+<p><strong>Objectifs du chapitre.</strong> À la fin du chapitre, vous savez&nbsp;:</p>
+<ul>
+<li>définir une matrice de voisinage et justifier qu’elle relève d’une hypothèse, et non d’une observation&nbsp;;</li>
+<li>construire les contiguïtés tour et reine, les voisinages d’ordre supérieur, les voisinages par la distance, par les <span class="math inline">\(k\)</span> plus proches voisins et par les graphes géométriques (Delaunay, Gabriel, sphère d’influence)&nbsp;;</li>
+<li>choisir et justifier une standardisation, en connaître les propriétés algébriques&nbsp;;</li>
+<li>diagnostiquer une matrice (nombre de voisins, îles, composantes connexes) et calculer la variable spatialement décalée <span class="math inline">\(Wy\)</span>.</li>
+</ul>
+<p>Tous les exemples portent sur les 46 départements du Sénégal, en projection UTM 28 N (EPSG:32628), et sur les 125 arrondissements pour les comparaisons.</p>
+<section id="définition-et-statut-de-la-matrice-w" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="définition-et-statut-de-la-matrice-w"><span class="header-section-number">4.1</span> Définition et statut de la matrice W</h2>
+<p>On observe une variable <span class="math inline">\(y\)</span> sur <span class="math inline">\(n\)</span> unités spatiales (départements, arrondissements, pixels). On note <span class="math inline">\(y_i\)</span> la valeur de l’unité <span class="math inline">\(i\)</span>.</p>
+<p><strong>Définition 4.1 (matrice de voisinage).</strong> Une matrice de voisinage, ou matrice de poids spatiaux (<em>spatial weights matrix</em>), est une matrice <span class="math inline">\(W = (w_{ij})_{1 \le i,j \le n}\)</span> à coefficients positifs ou nuls, telle que <span class="math inline">\(w_{ii} = 0\)</span> pour tout <span class="math inline">\(i\)</span>. On dit que <span class="math inline">\(j\)</span> est voisin de <span class="math inline">\(i\)</span> si <span class="math inline">\(w_{ij} &gt; 0\)</span>. L’ensemble des voisins de <span class="math inline">\(i\)</span> est noté <span class="math inline">\(V(i) = \{ j : w_{ij} &gt; 0 \}\)</span> et son cardinal <span class="math inline">\(c_i = |V(i)|\)</span> est le nombre de voisins de <span class="math inline">\(i\)</span>.</p>
+<p>Dans le cas le plus simple, <span class="math inline">\(W\)</span> est <strong>binaire</strong>&nbsp;: <span class="math inline">\(w_{ij} = 1\)</span> si <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> sont voisins, <span class="math inline">\(0\)</span> sinon. On la note alors <span class="math inline">\(B\)</span>. Une matrice binaire symétrique est la matrice d’adjacence d’un graphe non orienté dont les sommets sont les unités et les arêtes les paires de voisins&nbsp;: c’est le <strong>graphe de voisinage</strong>.</p>
+<p>On utilisera tout au long du cours les trois sommes suivantes, qui interviennent dans les moments des statistiques du chapitre 5&nbsp;:</p>
+<p><span id="eq-s012"><span class="math display">\[
+S_0 = \sum_{i=1}^n \sum_{j=1}^n w_{ij}, \qquad
+S_1 = \frac{1}{2} \sum_{i=1}^n \sum_{j=1}^n (w_{ij} + w_{ji})^2, \qquad
+S_2 = \sum_{i=1}^n (w_{i\cdot} + w_{\cdot i})^2,
+\tag{4.1}\]</span></span></p>
+<p>où <span class="math inline">\(w_{i\cdot} = \sum_j w_{ij}\)</span> est la somme de la ligne <span class="math inline">\(i\)</span> et <span class="math inline">\(w_{\cdot i} = \sum_j w_{ji}\)</span> celle de la colonne <span class="math inline">\(i\)</span>. Pour une matrice binaire symétrique, <span class="math inline">\(S_0\)</span> est le nombre de coefficients non nuls (chaque paire de voisins est comptée deux fois), <span class="math inline">\(S_1 = 2 S_0\)</span> et <span class="math inline">\(S_2 = 4 \sum_i c_i^2\)</span>.</p>
+<p><strong>Une matrice creuse.</strong> Pour la contiguïté reine des départements, <span class="math inline">\(W\)</span> compte 198 coefficients non nuls sur <span class="math inline">\(n(n-1) =\)</span> 2 070 possibles, soit une densité de 9,6 %. Dans ce polycopié comme dans les logiciels, on appelle <strong>liens</strong> les coefficients non nuls&nbsp;: 198 liens correspondent donc à 99 paires de départements contigus. Les logiciels stockent <span class="math inline">\(W\)</span> sous forme de listes de voisins (<code>nb</code> dans spdep, <code>W.neighbors</code> dans libpysal) ou de matrices creuses, jamais sous forme pleine dès que <span class="math inline">\(n\)</span> dépasse quelques milliers.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>À retenir&nbsp;: W est une hypothèse
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(W\)</span> n’est pas observée. Elle traduit une hypothèse du statisticien sur la manière dont les unités interagissent&nbsp;: partage d’une frontière, proximité géographique, échanges, appartenance à un même marché. Deux statisticiens qui étudient les mêmes données avec deux matrices différentes peuvent obtenir des indices d’autocorrélation différents. Tout résultat du chapitre 5 est donc conditionnel au choix de <span class="math inline">\(W\)</span>, et ce choix doit être décrit et, si possible, mis à l’épreuve (<a href="#sec-c4-diag" class="quarto-xref"><span>Section 4.5</span></a>).</p>
+</div>
+</div>
+<p>Le choix de <span class="math inline">\(W\)</span> s’appuie idéalement sur une connaissance du phénomène. Pour un temps d’accès aux soins, la contiguïté est plausible&nbsp;: un département enclavé l’est souvent parce que ses voisins le sont aussi (mêmes routes, mêmes densités). Pour des prix sur des marchés, une matrice fondée sur la distance routière ou sur les flux commerciaux serait plus défendable. En l’absence de théorie, on compare plusieurs matrices.</p>
+</section>
+<section id="la-contiguïté" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="la-contiguïté"><span class="header-section-number">4.2</span> La contiguïté</h2>
+<section id="tour-et-reine" class="level3">
+<h3 class="anchored" data-anchor-id="tour-et-reine">Tour et reine</h3>
+<p>Pour des unités polygonales, la définition la plus courante est la <strong>contiguïté</strong>&nbsp;: deux unités sont voisines si leurs frontières se touchent. Le vocabulaire vient des échecs.</p>
+<ul>
+<li><strong>Contiguïté tour</strong> (<em>rook</em>)&nbsp;: <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> sont voisins s’ils partagent au moins un segment de frontière de longueur non nulle.</li>
+<li><strong>Contiguïté reine</strong> (<em>queen</em>)&nbsp;: <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> sont voisins s’ils partagent au moins un point de frontière (un segment ou un simple sommet).</li>
+</ul>
+<p>Tout voisin tour est voisin reine&nbsp;: la matrice reine domine la matrice tour coefficient par coefficient. Sur une grille régulière, la cellule centrale a 4 voisins tour et 8 voisins reine. Sur des découpages administratifs réels, la différence est faible, car il est rare que quatre unités se rencontrent en un seul point. Pour les départements, la reine donne 198 liens et la tour 194&nbsp;: les deux paires qui ne se touchent qu’en un point sont Fatick et Guinguinéo ; Gossas et Kaolack. Pour les arrondissements, on obtient 616 liens reine et 592 liens tour.</p>
+<p>En moyenne, un département a 4,3 voisins reine&nbsp;; le minimum est 2 (Dakar, Salémata, Saint Louis, Oussouye) et le maximum 8 (Linguère, Tambacounda). Les départements côtiers ou frontaliers ont mécaniquement moins de voisins&nbsp;: c’est l’<strong>effet de bord</strong>, dont il faut se souvenir au chapitre 5, car les indices locaux y reposent sur peu d’observations.</p>
+<div id="cell-fig-c4-reine" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-c4-reine" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c4-reine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch4_files/figure-html/fig-c4-reine-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-reine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Gauche&nbsp;: graphe de contiguïté reine des départements (un segment relie les centroïdes de deux départements contigus). Droite&nbsp;: la matrice W standardisée en ligne, départements triés par région&nbsp;; une case colorée est un poids non nul, de valeur 1/c_i.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: des géométries imparfaites
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La contiguïté se calcule sur les géométries. Si deux polygones voisins ne se touchent pas exactement (couches numérisées séparément, simplification des contours), le logiciel ne les déclare pas voisins. Inversement, des chevauchements créent de faux voisins. On vérifie le résultat sur une carte du graphe (<a href="#fig-c4-reine" class="quarto-xref">figure&nbsp;<span>4.1</span></a>) et, si besoin, on utilise une tolérance&nbsp;: argument <code>snap</code> de <code>spdep::poly2nb</code>, ou réparation préalable des géométries (<code>sf::st_make_valid</code>, <code>shapely.make_valid</code>).</p>
+</div>
+</div>
+</section>
+<section id="contiguïté-dordre-supérieur" class="level3">
+<h3 class="anchored" data-anchor-id="contiguïté-dordre-supérieur">Contiguïté d’ordre supérieur</h3>
+<p>Les voisins des voisins forment un second cercle d’interactions. On les définit à partir des puissances de la matrice binaire <span class="math inline">\(B\)</span> (supposée symétrique). Le coefficient <span class="math inline">\((B^k)_{ij}\)</span> compte les chemins de longueur <span class="math inline">\(k\)</span> qui vont de <span class="math inline">\(i\)</span> à <span class="math inline">\(j\)</span> dans le graphe de voisinage, en autorisant les allers-retours.</p>
+<p><strong>Définition 4.2 (voisins d’ordre <span class="math inline">\(k\)</span>).</strong> On pose <span class="math inline">\(B^{(1)} = B\)</span> et, pour <span class="math inline">\(k \ge 2\)</span>,</p>
+<p><span id="eq-ordre-k"><span class="math display">\[
+B^{(k)}_{ij} = \begin{cases}
+1 &amp; \text{si } (B^k)_{ij} &gt; 0, \; i \ne j \text{ et } B^{(l)}_{ij} = 0 \text{ pour tout } l &lt; k, \\
+0 &amp; \text{sinon.}
+\end{cases}
+\tag{4.2}\]</span></span></p>
+<p>Autrement dit, on prend la puissance booléenne <span class="math inline">\(\mathbf{1}[B^k &gt; 0]\)</span> et on retire la diagonale et tous les liens d’ordre inférieur.</p>
+<p><strong>Proposition 4.1.</strong> <span class="math inline">\(B^{(k)}_{ij} = 1\)</span> si et seulement si la distance de graphe entre <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> (nombre minimal d’arêtes d’un chemin de <span class="math inline">\(i\)</span> à <span class="math inline">\(j\)</span>) vaut exactement <span class="math inline">\(k\)</span>.</p>
+<p><em>Démonstration.</em> Par récurrence sur <span class="math inline">\(k\)</span>. Pour <span class="math inline">\(k = 1\)</span>, c’est la définition de <span class="math inline">\(B\)</span>. Supposons la propriété vraie jusqu’à <span class="math inline">\(k-1\)</span>. Si la distance <span class="math inline">\(d(i,j)\)</span> vaut <span class="math inline">\(k\)</span>, un plus court chemin fournit un chemin de longueur <span class="math inline">\(k\)</span>, donc <span class="math inline">\((B^k)_{ij} &gt; 0\)</span>&nbsp;; et <span class="math inline">\(d(i,j) \ne l\)</span> pour <span class="math inline">\(l &lt; k\)</span>, donc <span class="math inline">\(B^{(l)}_{ij} = 0\)</span> par hypothèse de récurrence&nbsp;: <span class="math inline">\(B^{(k)}_{ij} = 1\)</span>. Réciproquement, si <span class="math inline">\(B^{(k)}_{ij} = 1\)</span>, il existe un chemin de longueur <span class="math inline">\(k\)</span>, donc <span class="math inline">\(d(i,j) \le k\)</span>&nbsp;; et <span class="math inline">\(d(i,j) = l &lt; k\)</span> est exclu puisqu’alors <span class="math inline">\(B^{(l)}_{ij} = 1\)</span>. Donc <span class="math inline">\(d(i,j) = k\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Il ne faut donc pas confondre <span class="math inline">\(B^{(2)}\)</span> avec <span class="math inline">\(B^2\)</span>&nbsp;: <span class="math inline">\(B^2\)</span> a une diagonale non nulle (les allers-retours <span class="math inline">\(i \to j \to i\)</span>) et contient les voisins d’ordre 1 qui ont un voisin commun. Les fonctions <code>spdep::nblag</code> et <code>libpysal.weights.higher_order</code> calculent bien <span class="math inline">\(B^{(k)}\)</span>&nbsp;; nous avons vérifié que la définition <a href="#eq-ordre-k" class="quarto-xref">équation&nbsp;<span>4.2</span></a> donne exactement les mêmes nombres de liens que libpysal pour <span class="math inline">\(k = 2\)</span> à <span class="math inline">\(5\)</span>.</p>
+<div class="cell" data-execution_count="4">
+<div id="tbl-c4-ordres" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c4-ordres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.1: Contiguïté reine des départements&nbsp;: nombre de liens et de voisins moyens par ordre.
+</figcaption>
+<div aria-describedby="tbl-c4-ordres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="4">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Ordre <span class="math inline">\(k\)</span></th>
+<th style="text-align: right;">Liens</th>
+<th style="text-align: right;">Voisins par département (moyenne)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: right;">4,30</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">296</td>
+<td style="text-align: right;">6,43</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">310</td>
+<td style="text-align: right;">6,74</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">328</td>
+<td style="text-align: right;">7,13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">6,26</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Le nombre de voisins croît jusqu’à l’ordre 4 puis décroît&nbsp;: à mesure que l’ordre augmente, les cercles de voisinage atteignent les frontières du pays. L’usage principal des ordres supérieurs est le <strong>corrélogramme spatial</strong> du chapitre 5&nbsp;: on calcule l’indice de Moran avec <span class="math inline">\(B^{(1)}, B^{(2)}, \dots\)</span> pour voir à quelle «&nbsp;distance topologique&nbsp;» la ressemblance s’estompe.</p>
+<div id="cell-fig-c4-ordres" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div id="fig-c4-ordres" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c4-ordres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch4_files/figure-html/fig-c4-ordres-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-ordres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Gauche&nbsp;: voisins d’ordre 1, 2 et 3 du département de Kaffrine. Droite&nbsp;: nombre moyen de voisins par ordre de contiguïté reine&nbsp;; l’étiquette donne le nombre de liens.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>On peut aussi cumuler les ordres&nbsp;: <span class="math inline">\(B^{(\le k)} = B^{(1)} + \dots + B^{(k)}\)</span> (fonction <code>spdep::nblag_cumul</code>, argument <code>lower_order = True</code> de <code>higher_order</code>). Cette matrice définit un voisinage plus large, utile quand les unités sont petites par rapport à la portée du phénomène.</p>
+</section>
+</section>
+<section id="standardiser-w" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="standardiser-w"><span class="header-section-number">4.3</span> Standardiser W</h2>
+<section id="cinq-codages" class="level3">
+<h3 class="anchored" data-anchor-id="cinq-codages">Cinq codages</h3>
+<p>Une fois le graphe de voisinage choisi, il reste à fixer la valeur des poids. Partons de la matrice binaire <span class="math inline">\(B\)</span>, de nombre de voisins <span class="math inline">\(c_i = \sum_j b_{ij}\)</span> et de somme totale <span class="math inline">\(S_0(B) = \sum_i c_i\)</span>. Les codages usuels sont les suivants (styles de <code>spdep::nb2listw</code> et transformations de <code>libpysal</code>).</p>
+<div id="tbl-c4-codages" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c4-codages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.2: Codages usuels de la matrice de voisinage, à partir d’une matrice binaire.
+</figcaption>
+<div aria-describedby="tbl-c4-codages-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Codage</th>
+<th style="text-align: left;">Définition de <span class="math inline">\(w_{ij}\)</span></th>
+<th style="text-align: center;">Somme totale <span class="math inline">\(S_0\)</span></th>
+<th style="text-align: center;">spdep</th>
+<th style="text-align: center;">libpysal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Binaire</td>
+<td style="text-align: left;"><span class="math inline">\(b_{ij}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\sum_i c_i\)</span></td>
+<td style="text-align: center;"><code>"B"</code></td>
+<td style="text-align: center;"><code>"b"</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">En ligne</td>
+<td style="text-align: left;"><span class="math inline">\(b_{ij} / c_i\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;"><code>"W"</code></td>
+<td style="text-align: center;"><code>"r"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Globale</td>
+<td style="text-align: left;"><span class="math inline">\(n \, b_{ij} / S_0(B)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;"><code>"C"</code></td>
+<td style="text-align: center;">(à la main)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unitaire</td>
+<td style="text-align: left;"><span class="math inline">\(b_{ij} / S_0(B)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><code>"U"</code></td>
+<td style="text-align: center;"><code>"d"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Stabilisatrice de variance</td>
+<td style="text-align: left;"><span class="math inline">\(\frac{n}{Q} \, b_{ij} / \sqrt{c_i}\)</span>, <span class="math inline">\(Q = \sum_i \sqrt{c_i}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: center;"><code>"S"</code></td>
+<td style="text-align: center;"><code>"v"</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>La <strong>standardisation en ligne</strong> est le codage par défaut du cours (style <code>"W"</code> de spdep, <code>transform = "r"</code> de libpysal). Chaque ligne somme à 1 et le poids d’un voisin vaut <span class="math inline">\(1/c_i\)</span>. Son intérêt principal est l’interprétation de la variable décalée&nbsp;: <span class="math inline">\((Wy)_i\)</span> est la moyenne de <span class="math inline">\(y\)</span> chez les voisins de <span class="math inline">\(i\)</span> (<a href="#sec-c4-lag" class="quarto-xref"><span>Section 4.6</span></a>).</p>
+<p>Sa contrepartie est double. D’une part, <span class="math inline">\(W\)</span> n’est plus symétrique&nbsp;: <span class="math inline">\(w_{ij} = 1/c_i\)</span> et <span class="math inline">\(w_{ji} = 1/c_j\)</span> diffèrent dès que <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> n’ont pas le même nombre de voisins. D’autre part, une unité à un seul voisin lui donne un poids 1, tandis qu’une unité à huit voisins donne <span class="math inline">\(1/8\)</span> à chacun&nbsp;: les unités de bord, qui ont peu de voisins, voient leur unique voisin peser lourd.</p>
+<p>Le <strong>codage binaire</strong> a le défaut inverse&nbsp;: dans <span class="math inline">\(\sum_j w_{ij} y_j\)</span>, les unités à beaucoup de voisins pèsent plus. Le codage <strong>stabilisateur de variance</strong> de Tiefelsdorf, Griffith et Boots (1999) est un compromis&nbsp;: la somme de la ligne <span class="math inline">\(i\)</span> est proportionnelle à <span class="math inline">\(\sqrt{c_i}\)</span>, entre la constance du codage en ligne et la proportionnalité à <span class="math inline">\(c_i\)</span> du codage binaire. Il atténue l’hétérogénéité de la variance de <span class="math inline">\(\sum_j w_{ij} y_j\)</span> d’une unité à l’autre. Pour un <span class="math inline">\(W\)</span> non binaire, la définition générale est <span class="math inline">\(w^S_{ij} = (n/Q)\, w_{ij} / \sqrt{\sum_k w_{ik}^2}\)</span> avec <span class="math inline">\(Q\)</span> la somme des <span class="math inline">\(w_{ij}/\sqrt{\sum_k w_{ik}^2}\)</span>.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: les codes des logiciels ne se correspondent pas lettre à lettre
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le style <code>"C"</code> de spdep (somme totale <span class="math inline">\(n\)</span>) n’a pas d’équivalent direct dans libpysal&nbsp;: on l’obtient en multipliant la matrice binaire par <span class="math inline">\(n / S_0\)</span>. La transformation <code>"d"</code> de libpysal (double standardisation, somme totale 1) correspond au style <code>"U"</code> de spdep, et la transformation <code>"v"</code> de libpysal au style <code>"S"</code>. Nous l’avons vérifié numériquement sur les départements.</p>
+</div>
+</div>
+</section>
+<section id="propriétés-algébriques" class="level3">
+<h3 class="anchored" data-anchor-id="propriétés-algébriques">Propriétés algébriques</h3>
+<p>Les propriétés spectrales de <span class="math inline">\(W\)</span> comptent pour deux raisons&nbsp;: les bornes de l’indice de Moran (chapitre 5) et l’espace des paramètres des modèles autorégressifs, où <span class="math inline">\(I - \rho W\)</span> doit être inversible.</p>
+<p><strong>Proposition 4.2.</strong> Soit <span class="math inline">\(B\)</span> binaire symétrique sans île (<span class="math inline">\(c_i \ge 1\)</span> pour tout <span class="math inline">\(i\)</span>), et <span class="math inline">\(D = \mathrm{diag}(c_1, \dots, c_n)\)</span>.</p>
+<ol type="1">
+<li><span class="math inline">\(B\)</span>, la matrice globale et la matrice unitaire sont symétriques&nbsp;; leurs valeurs propres sont réelles.</li>
+<li>La matrice standardisée en ligne <span class="math inline">\(W = D^{-1} B\)</span> n’est pas symétrique en général, mais ses valeurs propres sont réelles.</li>
+<li>Son rayon spectral vaut 1&nbsp;: toutes ses valeurs propres sont dans <span class="math inline">\([-1, 1]\)</span> et <span class="math inline">\(1\)</span> est valeur propre, de vecteur propre <span class="math inline">\(\mathbf{1} = (1, \dots, 1)'\)</span>.</li>
+<li>La matrice stabilisatrice de variance a, elle aussi, des valeurs propres réelles.</li>
+</ol>
+<p><em>Démonstration.</em> (1) Ces matrices sont des multiples de <span class="math inline">\(B\)</span>. (2) <span class="math inline">\(D^{1/2} W D^{-1/2} = D^{-1/2} B D^{-1/2}\)</span> est symétrique réelle&nbsp;; <span class="math inline">\(W\)</span> lui est semblable, donc a les mêmes valeurs propres, qui sont réelles. (3) <span class="math inline">\(W \mathbf{1} = \mathbf{1}\)</span> car chaque ligne somme à 1. Pour toute valeur propre <span class="math inline">\(\lambda\)</span> de vecteur propre <span class="math inline">\(v\)</span>, choisissons <span class="math inline">\(i\)</span> tel que <span class="math inline">\(|v_i| = \max_j |v_j|\)</span>&nbsp;; alors <span class="math inline">\(|\lambda| |v_i| = |\sum_j w_{ij} v_j| \le \sum_j w_{ij} |v_j| \le |v_i|\)</span>, d’où <span class="math inline">\(|\lambda| \le 1\)</span>. (4) La matrice stabilisatrice est proportionnelle à <span class="math inline">\(D^{-1/2} B\)</span>, semblable à la matrice symétrique <span class="math inline">\(D^{-1/4} B D^{-1/4}\)</span>. <span class="math inline">\(\square\)</span></p>
+<div class="cell" data-execution_count="6">
+<div id="tbl-c4-spectre" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c4-spectre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.3: Propriétés des cinq codages, contiguïté reine des départements (valeurs propres calculées numériquement).
+</figcaption>
+<div aria-describedby="tbl-c4-spectre-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="6">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Codage</th>
+<th style="text-align: right;"><span class="math inline">\(S_0\)</span></th>
+<th style="text-align: center;">Symétrique</th>
+<th style="text-align: center;">Sommes des lignes</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{\min}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{\max}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">binaire</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: center;">2,000 à 8,000</td>
+<td style="text-align: right;">−2,725</td>
+<td style="text-align: right;">5,271</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">en ligne</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: center;">non</td>
+<td style="text-align: center;">1,000 à 1,000</td>
+<td style="text-align: right;">−0,612</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">globale</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: center;">0,465 à 1,859</td>
+<td style="text-align: right;">−0,633</td>
+<td style="text-align: right;">1,225</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">unitaire</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: center;">0,010 à 0,040</td>
+<td style="text-align: right;">−0,014</td>
+<td style="text-align: right;">0,027</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">stabilisatrice</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: center;">non</td>
+<td style="text-align: center;">0,692 à 1,384</td>
+<td style="text-align: right;">−0,606</td>
+<td style="text-align: right;">1,104</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Le <a href="#tbl-c4-spectre" class="quarto-xref">tableau&nbsp;<span>4.3</span></a> confirme la proposition&nbsp;: toutes les valeurs propres sont réelles (la plus grande partie imaginaire calculée est nulle à la précision machine), et la plus grande valeur propre de la matrice en ligne vaut exactement 1. On note aussi que la plus petite valeur propre de la matrice en ligne, −0,612, est loin de <span class="math inline">\(-1\)</span>&nbsp;: elle n’atteindrait <span class="math inline">\(-1\)</span> que pour un graphe biparti, comme un damier.</p>
+<p><strong>Invariance d’échelle.</strong> Multiplier <span class="math inline">\(W\)</span> par une constante ne change ni le graphe ni les indices d’autocorrélation du chapitre 5, qui font intervenir <span class="math inline">\(W/S_0\)</span>. Les codages binaire, global et unitaire donnent donc le même <span class="math inline">\(I\)</span> de Moran&nbsp;; seuls les codages qui modifient les <strong>proportions</strong> entre poids (en ligne, stabilisateur) donnent des valeurs différentes.</p>
+</section>
+</section>
+<section id="voisinages-par-la-distance-et-graphes-géométriques" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="voisinages-par-la-distance-et-graphes-géométriques"><span class="header-section-number">4.4</span> Voisinages par la distance et graphes géométriques</h2>
+<p>La contiguïté suppose des polygones qui pavent le territoire. Quand les unités sont des points (villages, marchés, centres de santé), quand les polygones sont de tailles très inégales, ou quand on soupçonne des interactions au-delà des frontières immédiates, on définit le voisinage à partir de coordonnées&nbsp;: ici les centroïdes des départements.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: des distances en degrés
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un degré de longitude ne mesure pas la même distance qu’un degré de latitude (à 14° N, environ 108 km contre 111 km, et l’écart croît vers les pôles). Toutes les distances de ce chapitre sont calculées en mètres sur des coordonnées projetées en UTM 28 N. Calculer un seuil «&nbsp;en degrés&nbsp;» sur des coordonnées géographiques déforme le voisinage.</p>
+</div>
+</div>
+<section id="seuil-de-distance" class="level3">
+<h3 class="anchored" data-anchor-id="seuil-de-distance">Seuil de distance</h3>
+<p>On note <span class="math inline">\(d_{ij}\)</span> la distance euclidienne entre les centroïdes de <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span>.</p>
+<p><strong>Définition 4.3 (voisinage par seuil).</strong> Pour un seuil <span class="math inline">\(\delta &gt; 0\)</span>, <span class="math inline">\(w_{ij} = 1\)</span> si <span class="math inline">\(0 &lt; d_{ij} \le \delta\)</span>, et <span class="math inline">\(0\)</span> sinon. La matrice est binaire et symétrique.</p>
+<p>Un seuil trop petit laisse des unités sans voisin, appelées <strong>îles</strong> (au sens du graphe). Le plus petit seuil qui n’en laisse aucune se calcule directement.</p>
+<p><strong>Proposition 4.3.</strong> Le plus petit seuil sans île vaut <span class="math inline">\(\delta^* = \max_i \min_{j \ne i} d_{ij}\)</span>, la plus grande des distances au plus proche voisin.</p>
+<p><em>Démonstration.</em> L’unité <span class="math inline">\(i\)</span> a au moins un voisin si et seulement si <span class="math inline">\(\delta \ge \min_{j \ne i} d_{ij}\)</span>. Toutes les unités en ont un si et seulement si cette inégalité vaut pour tout <span class="math inline">\(i\)</span>, c’est-à-dire <span class="math inline">\(\delta \ge \delta^*\)</span>. <span class="math inline">\(\square\)</span></p>
+<p>Pour les départements, <span class="math inline">\(\delta^* =\)</span> 112,9 km&nbsp;; pour les arrondissements, 88,0 km. Avec <span class="math inline">\(\delta^*\)</span>, les départements ont en moyenne 7,7 voisins, mais de 1 à 17&nbsp;: un seuil unique donne beaucoup de voisins aux petits départements de la région de Dakar, très proches les uns des autres, et très peu aux grands départements de l’est.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: «&nbsp;pas d’île&nbsp;» ne veut pas dire «&nbsp;connexe&nbsp;»
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le seuil <span class="math inline">\(\delta^*\)</span> garantit que chaque unité a un voisin, pas que le graphe soit d’un seul tenant. Sur les départements, le graphe de distance au seuil <span class="math inline">\(\delta^*\)</span> compte 2 composantes connexes&nbsp;: un groupe de départements n’est relié au reste du pays par aucun chemin de voisins. Les indices globaux se calculent quand même, mais ils mélangent alors deux sous-systèmes sans interaction.</p>
+</div>
+</div>
+</section>
+<section id="inverse-de-la-distance" class="level3">
+<h3 class="anchored" data-anchor-id="inverse-de-la-distance">Inverse de la distance</h3>
+<p>Plutôt qu’un tout-ou-rien, on peut faire décroître le poids avec la distance&nbsp;:</p>
+<p><span id="eq-inverse-distance"><span class="math display">\[
+w_{ij} = d_{ij}^{-\alpha} \quad (i \ne j), \qquad \text{éventuellement tronqué : } w_{ij} = 0 \text{ si } d_{ij} &gt; \delta.
+\tag{4.3}\]</span></span></p>
+<p>L’exposant <span class="math inline">\(\alpha\)</span> vaut 1 ou 2 en pratique&nbsp;; <span class="math inline">\(\alpha = 2\)</span> rappelle les modèles de gravité. Sans troncature, la matrice est pleine&nbsp;: toutes les unités sont voisines de toutes, avec des poids très inégaux. Les poids dépendent de l’unité de mesure (mètres ou kilomètres), mais seulement à une constante multiplicative près, sans effet sur les indices du chapitre 5 ni après standardisation en ligne. Sur les départements, les distances entre centroïdes vont de 5,0 à 638 km&nbsp;: avec <span class="math inline">\(\alpha = 1\)</span>, le couple le plus proche pèse environ 129 fois plus que le couple le plus éloigné.</p>
+</section>
+<section id="les-k-plus-proches-voisins" class="level3">
+<h3 class="anchored" data-anchor-id="les-k-plus-proches-voisins">Les k plus proches voisins</h3>
+<p><strong>Définition 4.4.</strong> Pour un entier <span class="math inline">\(k \ge 1\)</span>, <span class="math inline">\(w_{ij} = 1\)</span> si <span class="math inline">\(j\)</span> est l’un des <span class="math inline">\(k\)</span> centroïdes les plus proches de <span class="math inline">\(i\)</span> (hors <span class="math inline">\(i\)</span>), et <span class="math inline">\(0\)</span> sinon.</p>
+<p>Chaque unité reçoit exactement <span class="math inline">\(k\)</span> voisins&nbsp;: aucune île, et un nombre de voisins homogène, ce qui stabilise les indices locaux. En revanche, <strong>la relation n’est pas symétrique</strong>&nbsp;: <span class="math inline">\(j\)</span> peut être parmi les <span class="math inline">\(k\)</span> plus proches de <span class="math inline">\(i\)</span> sans que la réciproque soit vraie, typiquement quand <span class="math inline">\(i\)</span> est isolé et <span class="math inline">\(j\)</span> entouré d’unités proches. Avec <span class="math inline">\(k = 4\)</span> sur les départements, 42 liens sur 184 ne sont pas réciproques. Deux autres points demandent attention&nbsp;: en cas d’égalité de distances, le choix du <span class="math inline">\(k\)</span>-ième voisin dépend de l’algorithme&nbsp;; et le graphe des <span class="math inline">\(k\)</span> plus proches voisins n’est pas toujours connexe.</p>
+<p>Quand la méthode suppose <span class="math inline">\(W\)</span> symétrique (join counts, certains modèles), on <strong>symétrise</strong>&nbsp;: <span class="math inline">\(w^{s}_{ij} = \max(w_{ij}, w_{ji})\)</span>, c’est-à-dire que <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> sont voisins si l’un est parmi les <span class="math inline">\(k\)</span> plus proches de l’autre (<code>spdep::make.sym.nb</code>). La matrice des 4 plus proches voisins symétrisée compte 226 liens et de 4 à 7 voisins par département.</p>
+</section>
+<section id="delaunay-voronoï-gabriel-sphère-dinfluence" class="level3">
+<h3 class="anchored" data-anchor-id="delaunay-voronoï-gabriel-sphère-dinfluence">Delaunay, Voronoï, Gabriel, sphère d’influence</h3>
+<p>Les graphes géométriques définissent le voisinage à partir de la position relative des points, sans paramètre à choisir.</p>
+<ul>
+<li><strong>Triangulation de Delaunay.</strong> On triangule l’ensemble des centroïdes de sorte qu’aucun centroïde ne soit à l’intérieur du cercle circonscrit d’un triangle. Deux unités sont voisines si elles sont reliées par une arête de la triangulation. Par dualité, ce sont exactement les unités dont les <strong>cellules de Voronoï</strong> (la région des points du plan plus proches de <span class="math inline">\(i\)</span> que de tout autre centroïde) ont un côté commun. Le graphe est connexe, symétrique et sans île, mais il crée des liens longs sur l’enveloppe convexe du semis de points.</li>
+<li><strong>Graphe de Gabriel.</strong> <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> sont voisins si le disque de diamètre <span class="math inline">\([ij]\)</span> ne contient aucun autre centroïde.</li>
+<li><strong>Graphe de voisinage relatif</strong> (<em>relative neighbourhood</em>). <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> sont voisins s’il n’existe aucun <span class="math inline">\(m\)</span> avec <span class="math inline">\(\max(d_{im}, d_{jm}) &lt; d_{ij}\)</span>, autrement dit si la «&nbsp;lunule&nbsp;» formée par les deux disques de rayon <span class="math inline">\(d_{ij}\)</span> centrés en <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> est vide.</li>
+<li><strong>Sphère d’influence.</strong> On trace autour de chaque centroïde le disque de rayon égal à la distance à son plus proche voisin&nbsp;; <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> sont voisins si leurs disques se coupent, soit <span class="math inline">\(d_{ij} \le r_i + r_j\)</span>.</li>
+</ul>
+<p><strong>Proposition 4.4.</strong> Graphe de voisinage relatif <span class="math inline">\(\subseteq\)</span> graphe de Gabriel <span class="math inline">\(\subseteq\)</span> triangulation de Delaunay.</p>
+<p><em>Démonstration.</em> Le disque de diamètre <span class="math inline">\([ij]\)</span> est contenu dans la lunule&nbsp;: si la lunule est vide, le disque l’est aussi, d’où la première inclusion. Si le disque de diamètre <span class="math inline">\([ij]\)</span> est vide, il existe un cercle passant par <span class="math inline">\(i\)</span> et <span class="math inline">\(j\)</span> ne contenant aucun autre point&nbsp;; c’est la caractérisation des arêtes de Delaunay (propriété du cercle vide), d’où la seconde. <span class="math inline">\(\square\)</span></p>
+<p>Les graphes de Gabriel et de voisinage relatif servent donc à élaguer les liens longs de Delaunay. Sur les départements, on passe de 252 liens (Delaunay) à 160 (Gabriel) et 108 (voisinage relatif). Le graphe de sphère d’influence n’est pas emboîté dans les précédents&nbsp;; il peut, comme le seuil de distance, être non connexe (2 composantes sur les départements).</p>
+<div id="cell-fig-c4-graphes" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div id="fig-c4-graphes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c4-graphes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch4_files/figure-html/fig-c4-graphes-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-graphes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.3: Six graphes de voisinage sur les mêmes centroïdes de départements (UTM 28 N). Pour les 4 plus proches voisins, les liens non réciproques sont en rouge.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-c4-diag" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-c4-diag"><span class="header-section-number">4.5</span> Diagnostiquer et comparer les matrices</h2>
+<p>Une matrice de voisinage se décrit comme une variable&nbsp;: par des statistiques et des graphiques. Les graphiques suivants sont inspirés du paquet R GeoXp (Laurent, Ruiz-Gazen et Thomas-Agnan, 2012).</p>
+<ul>
+<li>Le <strong>diagramme en tuyaux d’orgue</strong>&nbsp;: la distribution du nombre de voisins <span class="math inline">\(c_i\)</span>. Il révèle les îles (<span class="math inline">\(c_i = 0\)</span>), les unités très connectées et l’effet de bord.</li>
+<li>L’<strong>histogramme des distances entre voisins</strong>&nbsp;: des liens anormalement longs signalent un problème (Delaunay sur le bord, voisins de part et d’autre d’un fleuve ou d’un pays enclavé, comme la Gambie entre le nord et le sud du Sénégal).</li>
+<li>Le <strong>nombre de composantes connexes</strong> du graphe&nbsp;: s’il dépasse 1, certaines unités n’interagissent jamais, même indirectement (<code>spdep::n.comp.nb</code>, <code>scipy.sparse.csgraph.connected_components</code>).</li>
+<li>La <strong>symétrie</strong> et le <strong>nombre de liens</strong>.</li>
+</ul>
+<div id="cell-fig-c4-diag" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div id="fig-c4-diag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c4-diag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch4_files/figure-html/fig-c4-diag-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-diag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.4: Diagnostics de la contiguïté reine. Gauche&nbsp;: nombre de voisins (tuyaux d’orgue). Droite&nbsp;: distance entre centroïdes de voisins. En haut les départements, en bas les arrondissements.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-tbl-colwidths="[24,8,11,7,7,12,7,13]" data-execution_count="9">
+<div id="tbl-c4-comparaison" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="9" data-tbl-colwidths="[24,8,11,7,7,12,7,13]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c4-comparaison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;4.4: Comparaison de neuf matrices de voisinage sur les 46 départements. Liens&nbsp;: coefficients non nuls&nbsp;; composantes&nbsp;: composantes connexes du graphe.
+</figcaption>
+<div aria-describedby="tbl-c4-comparaison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="9">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 8%">
+<col style="width: 11%">
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 12%">
+<col style="width: 7%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Matrice</th>
+<th style="text-align: right;">Liens</th>
+<th style="text-align: right;">Voisins moyens</th>
+<th style="text-align: right;">Min.</th>
+<th style="text-align: right;">Max.</th>
+<th style="text-align: center;">Symétrique</th>
+<th style="text-align: right;">Îles</th>
+<th style="text-align: right;">Composantes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Contiguïté reine</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: right;">4,30</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Contiguïté tour</td>
+<td style="text-align: right;">194</td>
+<td style="text-align: right;">4,22</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Distance ≤ 113 km</td>
+<td style="text-align: right;">354</td>
+<td style="text-align: right;">7,70</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4 plus proches voisins</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">4,00</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">non</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4 p.p.v. symétrisés</td>
+<td style="text-align: right;">226</td>
+<td style="text-align: right;">4,91</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Delaunay</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">5,48</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Gabriel</td>
+<td style="text-align: right;">160</td>
+<td style="text-align: right;">3,48</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sphère d’influence</td>
+<td style="text-align: right;">190</td>
+<td style="text-align: right;">4,13</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Voisinage relatif</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">2,35</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">oui</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Sur les arrondissements, la contiguïté reine ne laisse aucune île et le graphe est connexe (1 composante). Le <a href="#tbl-c4-comparaison" class="quarto-xref">tableau&nbsp;<span>4.4</span></a> montre que les neuf matrices diffèrent nettement par leur densité&nbsp;: de 2,3 à 7,7 voisins en moyenne. Le chapitre 5 vérifie que la conclusion sur l’autocorrélation du temps d’accès résiste à ce changement.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>À retenir&nbsp;: ce qu’il faut rapporter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Avec tout indice d’autocorrélation ou tout modèle spatial, on rapporte&nbsp;: la définition du voisinage (contiguïté, seuil, <span class="math inline">\(k\)</span>, graphe), le codage (binaire, en ligne…), le nombre de liens et de voisins moyens, le minimum et le maximum, les îles et leur traitement, et le nombre de composantes connexes. Sans ces informations, un indice n’est pas reproductible.</p>
+</div>
+</div>
+<p><strong>Que faire d’une île&nbsp;?</strong> Trois options, à justifier&nbsp;: la retirer de l’analyse (et le dire)&nbsp;; la relier à son plus proche voisin, ce qui revient à mélanger deux définitions du voisinage&nbsp;; ou passer aux <span class="math inline">\(k\)</span> plus proches voisins. Les logiciels refusent par défaut les îles&nbsp;: <code>zero.policy = TRUE</code> dans spdep les accepte avec une ligne nulle, ce qui fait que <span class="math inline">\((Wy)_i = 0\)</span> et que <span class="math inline">\(S_0 &lt; n\)</span> en codage en ligne.</p>
+</section>
+<section id="sec-c4-lag" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-c4-lag"><span class="header-section-number">4.6</span> La variable spatialement décalée Wy</h2>
+<p><strong>Définition 4.5.</strong> La variable spatialement décalée (<em>spatial lag</em>) de <span class="math inline">\(y\)</span> est le vecteur <span class="math inline">\(Wy\)</span>, de composantes</p>
+<p><span id="eq-lag"><span class="math display">\[
+(Wy)_i = \sum_{j=1}^n w_{ij} \, y_j .
+\tag{4.4}\]</span></span></p>
+<p>Avec <span class="math inline">\(W\)</span> standardisée en ligne, <span class="math inline">\((Wy)_i = \frac{1}{c_i} \sum_{j \in V(i)} y_j\)</span> est la moyenne de <span class="math inline">\(y\)</span> chez les voisins de <span class="math inline">\(i\)</span>. Elle vérifie donc <span class="math inline">\(\min_{j \in V(i)} y_j \le (Wy)_i \le \max_{j \in V(i)} y_j\)</span>. Avec <span class="math inline">\(W\)</span> binaire, c’est une somme, qui croît avec le nombre de voisins&nbsp;: elle est difficile à comparer d’une unité à l’autre.</p>
+<p><strong>Exemple.</strong> Ranérou, le département au temps d’accès à pied le plus long (203 min), a 7 voisins reine&nbsp;: Koumpentoum (141), Tambacounda (76), Linguère (116), Kanel (49), Matam (42), Koungheul (78), Podor (70). Sa valeur décalée est leur moyenne, 81,6 min.</p>
+<p>Deux propriétés méritent attention.</p>
+<ol type="1">
+<li><strong>La moyenne de <span class="math inline">\(Wy\)</span> n’est pas celle de <span class="math inline">\(y\)</span>.</strong> On a <span class="math inline">\(\frac{1}{n} \sum_i (Wy)_i = \frac{1}{n} \sum_j w_{\cdot j} \, y_j\)</span>&nbsp;: c’est une moyenne de <span class="math inline">\(y\)</span> pondérée par les sommes des colonnes de <span class="math inline">\(W\)</span>, qui ne valent pas 1 en codage en ligne. Les unités qui sont voisines de nombreuses unités à peu de voisins pèsent davantage. Ici, la moyenne de <span class="math inline">\(y\)</span> vaut 54,5 min et celle de <span class="math inline">\(Wy\)</span> 57,2 min.</li>
+<li><strong><span class="math inline">\(Wy\)</span> lisse la carte.</strong> Chaque valeur étant une moyenne locale, la dispersion diminue en général&nbsp;: l’écart type passe de 40,0 à 30,6 min. Ce n’est pas un théorème (les sommes de colonnes peuvent dépasser 1), mais c’est ce qu’on observe sur des données réelles.</li>
+</ol>
+<div id="cell-fig-c4-lag" class="cell" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div id="fig-c4-lag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c4-lag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="ch4_files/figure-html/fig-c4-lag-output-1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-lag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.5: Temps d’accès à pied aux soins (y) et sa moyenne chez les voisins (Wy), contiguïté reine standardisée en ligne&nbsp;; mêmes classes (quintiles de y) sur les deux cartes. Droite&nbsp;: Wy contre y (tirets&nbsp;: première bissectrice).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La corrélation entre <span class="math inline">\(y\)</span> et <span class="math inline">\(Wy\)</span> vaut ici 0,61. Comparer <span class="math inline">\(y\)</span> et <span class="math inline">\(Wy\)</span> unité par unité, c’est exactement ce que fait le <strong>diagramme de Moran</strong> du chapitre 5, dont la pente est l’indice de Moran. <span class="math inline">\(Wy\)</span> est aussi la variable explicative du modèle autorégressif <span class="math inline">\(y = \rho W y + X\beta + \varepsilon\)</span> (modèle SAR), et <span class="math inline">\(WX\)</span> celles du modèle SLX.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège&nbsp;: lire <span class="math inline">\(Wy\)</span> comme une donnée
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La carte de <span class="math inline">\(Wy\)</span> est plus lisse et plus «&nbsp;lisible&nbsp;» que celle de <span class="math inline">\(y\)</span>, mais ce n’est pas une donnée de plus&nbsp;: c’est une transformation de <span class="math inline">\(y\)</span> par l’hypothèse <span class="math inline">\(W\)</span>. Elle ne prouve aucune diffusion entre voisins. Rappelons de plus que le temps d’accès aux soins est lui-même une estimation modélisée (Weiss et al.), agrégée à l’échelle du département&nbsp;: le lissage s’ajoute à l’incertitude de l’estimation et à l’effet de l’échelle d’agrégation (MAUP).</p>
+</div>
+</div>
+</section>
+<section id="mise-en-œuvre-en-r-et-en-python" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="mise-en-œuvre-en-r-et-en-python"><span class="header-section-number">4.7</span> Mise en œuvre en R et en Python</h2>
+<p>Le code ci-dessous n’est pas exécuté dans ce document&nbsp;; il reprend les étapes du TP5.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf); <span class="fu">library</span>(spdep)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dep <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(<span class="fu">st_read</span>(<span class="st">"senegal_indicateurs.gpkg"</span>, <span class="st">"departements"</span>), <span class="dv">32628</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>nb_reine <span class="ot">&lt;-</span> <span class="fu">poly2nb</span>(dep, <span class="at">queen =</span> <span class="cn">TRUE</span>)            <span class="co"># tour : queen = FALSE ; tolérance : snap = 1</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(nb_reine); <span class="fu">card</span>(nb_reine); <span class="fu">n.comp.nb</span>(nb_reine)<span class="sc">$</span>nc</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>ordres <span class="ot">&lt;-</span> <span class="fu">nblag</span>(nb_reine, <span class="at">maxlag =</span> <span class="dv">3</span>)              <span class="co"># ordres 1 à 3 ; nblag_cumul() pour cumuler</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>lw  <span class="ot">&lt;-</span> <span class="fu">nb2listw</span>(nb_reine, <span class="at">style =</span> <span class="st">"W"</span>)             <span class="co"># "B", "C", "U", "S" ; zero.policy = TRUE si îles</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(<span class="fu">st_geometry</span>(dep)))</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>seuil  <span class="ot">&lt;-</span> <span class="fu">max</span>(<span class="fu">unlist</span>(<span class="fu">nbdists</span>(<span class="fu">knn2nb</span>(<span class="fu">knearneigh</span>(coords, <span class="at">k =</span> <span class="dv">1</span>)), coords)))</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>nb_dist <span class="ot">&lt;-</span> <span class="fu">dnearneigh</span>(coords, <span class="dv">0</span>, seuil)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>nb_knn  <span class="ot">&lt;-</span> <span class="fu">make.sym.nb</span>(<span class="fu">knn2nb</span>(<span class="fu">knearneigh</span>(coords, <span class="at">k =</span> <span class="dv">4</span>)))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>nb_del  <span class="ot">&lt;-</span> <span class="fu">tri2nb</span>(coords)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>nb_gab  <span class="ot">&lt;-</span> <span class="fu">graph2nb</span>(<span class="fu">gabrielneigh</span>(coords), <span class="at">sym =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>nb_soi  <span class="ot">&lt;-</span> <span class="fu">graph2nb</span>(<span class="fu">soi.graph</span>(nb_del, coords))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>lw_inv  <span class="ot">&lt;-</span> <span class="fu">nb2listwdist</span>(nb_dist, dep, <span class="at">type =</span> <span class="st">"idw"</span>, <span class="at">alpha =</span> <span class="dv">1</span>, <span class="at">style =</span> <span class="st">"W"</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>dep<span class="sc">$</span>lag_acces <span class="ot">&lt;-</span> <span class="fu">lag.listw</span>(lw, dep<span class="sc">$</span>acces_pied_min)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> libpysal <span class="im">import</span> weights</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>dep <span class="op">=</span> gpd.read_file(<span class="st">"senegal_indicateurs.gpkg"</span>, layer<span class="op">=</span><span class="st">"departements"</span>).to_crs(<span class="dv">32628</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> weights.Queen.from_dataframe(dep, use_index<span class="op">=</span><span class="va">False</span>)     <span class="co"># weights.Rook pour la tour</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>w.n, w.nonzero, w.mean_neighbors, w.islands, w.n_components</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>w2 <span class="op">=</span> weights.higher_order(w, k<span class="op">=</span><span class="dv">2</span>)                          <span class="co"># ordre exactement 2</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>w.transform <span class="op">=</span> <span class="st">"r"</span>                                          <span class="co"># "b", "d", "v" ; "o" pour revenir</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>xy <span class="op">=</span> dep.centroid.get_coordinates().to_numpy()</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>seuil <span class="op">=</span> weights.min_threshold_distance(xy)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>w_dist <span class="op">=</span> weights.DistanceBand(xy, threshold<span class="op">=</span>seuil, binary<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>w_inv <span class="op">=</span> weights.DistanceBand(xy, threshold<span class="op">=</span>seuil, binary<span class="op">=</span><span class="va">False</span>, alpha<span class="op">=-</span><span class="fl">1.0</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>w_knn <span class="op">=</span> weights.KNN(xy, k<span class="op">=</span><span class="dv">4</span>).symmetrize()</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>w_del, w_gab <span class="op">=</span> weights.Delaunay(xy), weights.Gabriel(xy)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>w_rel <span class="op">=</span> weights.Relative_Neighborhood(xy)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>dep[<span class="st">"lag_acces"</span>] <span class="op">=</span> weights.lag_spatial(w, dep[<span class="st">"acces_pied_min"</span>].to_numpy())</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-c4-quiz" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="sec-c4-quiz"><span class="header-section-number">4.8</span> Testez-vous</h2>
+<ol type="1">
+<li><strong>Vrai ou faux&nbsp;?</strong> Une matrice de voisinage standardisée en ligne est symétrique dès que la matrice binaire l’est.</li>
+<li>Une grille de <span class="math inline">\(3 \times 3\)</span> cellules. Combien la cellule centrale a-t-elle de voisins tour&nbsp;? de voisins reine&nbsp;? Combien de liens (coefficients non nuls) compte la matrice reine de la grille&nbsp;?</li>
+<li>Sur cette même grille, quelles cellules sont voisines d’ordre 2 (reine) du coin en haut à gauche&nbsp;?</li>
+<li><strong>QCM.</strong> Quel codage donne des valeurs propres toutes réelles&nbsp;? (a) binaire&nbsp;; (b) en ligne&nbsp;;
+<ol start="3" type="a">
+<li>stabilisateur de variance&nbsp;; (d) les trois.</li>
+</ol></li>
+<li>Pourquoi <span class="math inline">\(B^2\)</span> n’est-elle pas la matrice des voisins d’ordre 2&nbsp;?</li>
+<li><strong>Vrai ou faux&nbsp;?</strong> Le seuil de distance <span class="math inline">\(\delta^*\)</span> rend le graphe de voisinage connexe.</li>
+<li>Un département a trois voisins, de valeurs 20, 40 et 90 minutes. Que vaut <span class="math inline">\((Wy)_i\)</span> avec <span class="math inline">\(W\)</span> binaire&nbsp;? avec <span class="math inline">\(W\)</span> standardisée en ligne&nbsp;?</li>
+<li>Avec les 4 plus proches voisins, pourquoi la matrice n’est-elle pas symétrique&nbsp;? Proposez une correction.</li>
+</ol>
+</section>
+<section id="sec-c4-rep" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="sec-c4-rep"><span class="header-section-number">4.9</span> Réponses</h2>
+<ol type="1">
+<li><strong>Faux.</strong> <span class="math inline">\(w_{ij} = 1/c_i\)</span> et <span class="math inline">\(w_{ji} = 1/c_j\)</span>&nbsp;: la matrice n’est symétrique que si les voisins ont le même nombre de voisins. Ses valeurs propres restent réelles (proposition 4.2).</li>
+<li>4 voisins tour, 8 voisins reine. Liens reine&nbsp;: les 4 coins ont 3 voisins, les 4 milieux de bord 5, le centre 8&nbsp;; total <span class="math inline">\(4 \times 3 + 4 \times 5 + 8 = 40\)</span> liens, soit 20 paires.</li>
+<li>Le coin (1,1) a pour voisins reine (1,2), (2,1), (2,2). Les voisins d’ordre 2 sont les cellules à distance de graphe 2&nbsp;: (1,3), (2,3), (3,1), (3,2), (3,3), soit 5 cellules.</li>
+<li><strong>(d).</strong> Binaire&nbsp;: symétrique. En ligne et stabilisateur&nbsp;: semblables à des matrices symétriques (proposition 4.2).</li>
+<li><span class="math inline">\((B^2)_{ij}\)</span> compte les chemins de longueur 2. La diagonale est non nulle (<span class="math inline">\((B^2)_{ii} = c_i\)</span>), et des voisins d’ordre 1 ayant un voisin commun ont <span class="math inline">\((B^2)_{ij} &gt; 0\)</span>. Il faut passer au booléen et retirer la diagonale et l’ordre 1 (<a href="#eq-ordre-k" class="quarto-xref">équation&nbsp;<span>4.2</span></a>).</li>
+<li><strong>Faux.</strong> <span class="math inline">\(\delta^*\)</span> garantit seulement l’absence d’île. Sur les départements, le graphe obtenu compte 2 composantes connexes.</li>
+<li>Binaire&nbsp;: <span class="math inline">\(20 + 40 + 90 = 150\)</span>. En ligne&nbsp;: <span class="math inline">\(150 / 3 = 50\)</span> minutes, la moyenne des voisins.</li>
+<li>Parce que «&nbsp;<span class="math inline">\(j\)</span> est parmi les 4 plus proches de <span class="math inline">\(i\)</span>&nbsp;» n’implique pas la réciproque (unités isolées au bord, unités denses au centre). On symétrise&nbsp;: <span class="math inline">\(w^s_{ij} = \max(w_{ij}, w_{ji})\)</span> (<code>make.sym.nb</code>, <code>symmetrize()</code>), au prix d’un nombre de voisins variable (ici de 4 à 7).</li>
+</ol>
+</section>
+<section id="sec-c4-biblio" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="sec-c4-biblio"><span class="header-section-number">4.10</span> Bibliographie commentée</h2>
+<ul>
+<li><strong>Anselin, L. (1988).</strong> <em>Spatial Econometrics: Methods and Models</em>. Kluwer. Le chapitre 3 pose les définitions de <span class="math inline">\(W\)</span> et de la variable décalée utilisées dans toute l’économétrie spatiale.</li>
+<li><strong>Bivand, R., Pebesma, E. et Gómez-Rubio, V. (2013).</strong> <em>Applied Spatial Data Analysis with R</em> (2e éd.). Springer. Chapitre 9&nbsp;: construction des voisinages avec spdep, graphes et codages.</li>
+<li><strong>Getis, A. et Aldstadt, J. (2004).</strong> Constructing the spatial weights matrix using a local statistic. <em>Geographical Analysis</em>, 36(2), 90-104. Une méthode pour choisir <span class="math inline">\(W\)</span> à partir des données.</li>
+<li><strong>Laurent, T., Ruiz-Gazen, A. et Thomas-Agnan, C. (2012).</strong> GeoXp: An R package for exploratory spatial data analysis. <em>Journal of Statistical Software</em>, 47(2). Les graphiques de diagnostic de <span class="math inline">\(W\)</span>.</li>
+<li><strong>Rey, S., Arribas-Bel, D. et Wolf, L. J. (2023).</strong> <em>Geographic Data Science with Python</em>. CRC Press, chapitre 4. Les matrices de voisinage avec libpysal.</li>
+<li><strong>Tiefelsdorf, M., Griffith, D. et Boots, B. (1999).</strong> A variance-stabilizing coding scheme for spatial link matrices. <em>Environment and Planning A</em>, 31(1), 165-180. Le codage stabilisateur de variance.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch3.html" class="pagination-link" aria-label="Cartographie et données géographiques">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch5.html" class="pagination-link" aria-label="Autocorrélation spatiale">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Statistique exploratoire spatiale · ENSAE Pierre Ndiaye · ISEP3</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>CC BY-NC-SA 4.0 · Aboubacar HEMA</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
