@@ -4,17 +4,17 @@
     "href": "index.html",
     "title": "Statistique exploratoire spatiale",
     "section": "",
-    "text": "Accueil\nCe site est la version en ligne du polycopié du cours. Il présente la statistique descriptive spatiale, la cartographie, les matrices de voisinage et la mesure de l’autocorrélation spatiale, avec une mise en pratique en R, en Python et dans Google Earth Engine sur des données du Sénégal (46 départements, 125 arrondissements).\nLe cours répond à une question : que change, pour le statisticien, le fait que chaque observation soit attachée à un lieu ?\nCommencer le chapitre 1",
+    "text": "Accueil\nCe site est la version en ligne du polycopié. Il présente la statistique descriptive spatiale, la cartographie, les matrices de voisinage et la mesure de l’autocorrélation spatiale, avec une mise en pratique en R, en Python et dans Google Earth Engine sur des données du Sénégal (46 départements, 125 arrondissements). Enseignant : Aboubacar HEMA · 3 crédits · dix séances de trois heures.",
     "crumbs": [
       "Accueil"
     ]
   },
   {
-    "objectID": "index.html#contenu",
-    "href": "index.html#contenu",
+    "objectID": "index.html#les-chapitres",
+    "href": "index.html#les-chapitres",
     "title": "Statistique exploratoire spatiale",
-    "section": "Contenu",
-    "text": "Contenu\n\nLes cinq chapitres, leurs travaux dirigés et leurs travaux pratiques\n\n\n\nChapitre\nDurée\nTD\nTP\n\n\n\n\n1\nL’espace dans l’analyse économique\n4 h\nTD 1\nTP1\n\n\n2\nTechniques exploratoires spatiales\n6 h\nTD 2\nTP2, TP3\n\n\n3\nCartographie et données géographiques\n4 h\nTD 3\nTP4\n\n\n4\nMatrice de voisinage W\n8 h\nTD 4\nTP5\n\n\n5\nAutocorrélation spatiale\n8 h\nTD 5\nTP6, TP7, TP8, TP9",
+    "section": "Les chapitres",
+    "text": "Les chapitres\n\nChapitre 1 · 4 hL'espace dans l'analyse économiqueTD 1 · TP1\nChapitre 2 · 6 hTechniques exploratoires spatialesTD 2 · TP2, TP3\nChapitre 3 · 4 hCartographie et données géographiquesTD 3 · TP4\nChapitre 4 · 8 hMatrice de voisinage WTD 4 · TP5\nChapitre 5 · 8 hAutocorrélation spatialeTD 5 · TP6, TP7, TP8, TP9\nPratiquerExplorer les données sur une carte interactiveTravaux pratiques · Galerie",
     "crumbs": [
       "Accueil"
     ]
@@ -24,7 +24,7 @@
     "href": "index.html#comment-utiliser-ce-site",
     "title": "Statistique exploratoire spatiale",
     "section": "Comment utiliser ce site",
-    "text": "Comment utiliser ce site\n\nLe cours : chaque chapitre s’ouvre sur ses objectifs et se termine par une série « Testez-vous » (avec ses réponses) et une bibliographie commentée. Les figures et les chiffres cités sont calculés sur les données du cours, par du code R et Python reproductible.\nLes travaux dirigés se traitent à la main, avec une calculatrice ; les corrigés sont remis en séance.\nLes travaux pratiques (carnets, scripts, données) sont dans le dépôt GitHub de la promotion, réservé aux étudiants inscrits ; la page Travaux pratiques donne les énoncés.\nL’aide-mémoire en annexe met en regard les fonctions R et Python et rassemble les formules.\nLes versions imprimables (polycopié, TD, diaporamas) sont dans Ressources à télécharger.\n\nLa recherche (en haut de la barre latérale) porte sur tout le site. Les blocs de code ont un bouton de copie en haut à droite.\n\n\n\n\n\n\nImportantDes données modélisées, pas des mesures\n\n\n\nLes temps d’accès aux soins et les prévalences du paludisme utilisés dans le cours sont des estimations issues de modèles (Weiss et al., 2020 ; Malaria Atlas Project), avec leur propre incertitude. Les cartes et les tests du cours décrivent ces estimations ; ils ne mesurent pas directement l’état sanitaire des populations.",
+    "text": "Comment utiliser ce site\n\nLe cours : chaque chapitre s’ouvre sur ses objectifs et se termine par une série « Testez-vous » (avec ses réponses) et une bibliographie commentée. Les figures et les chiffres cités sont calculés sur les données du cours, par du code R et Python reproductible. Cliquez sur une figure pour l’agrandir.\nLes travaux dirigés se traitent à la main, avec une calculatrice ; les corrigés sont remis en séance.\nLes travaux pratiques (carnets, scripts, données) sont dans le dépôt GitHub de la promotion, réservé aux étudiants inscrits ; la page Travaux pratiques donne les énoncés.\nLa carte interactive (Explorer les données) montre les indicateurs du cours et leurs grappes LISA ; la galerie rassemble les figures des cinq chapitres.\nL’aide-mémoire en annexe met en regard les fonctions R et Python et rassemble les formules ; les versions imprimables sont dans Ressources à télécharger.\n\n\n\n\n\n\n\nImportantDes données modélisées, pas des mesures\n\n\n\nLes temps d’accès aux soins et les prévalences du paludisme utilisés dans le cours sont des estimations issues de modèles (Weiss et al., 2020 ; Malaria Atlas Project), avec leur propre incertitude. Les cartes et les tests du cours décrivent ces estimations ; ils ne mesurent pas directement l’état sanitaire des populations.",
     "crumbs": [
       "Accueil"
     ]
@@ -1003,6 +1003,83 @@
     "crumbs": [
       "Pratiquer",
       "Travaux pratiques"
+    ]
+  },
+  {
+    "objectID": "donnees.html",
+    "href": "donnees.html",
+    "title": "Explorer les données",
+    "section": "",
+    "text": "Les indicateurs du cours pour les 46 départements du Sénégal, sur une carte que l’on peut déplacer et agrandir. Choisissez la couche dans le menu en haut à droite ; survolez un département pour lire ses valeurs. Les classes sont des quintiles, comme au chapitre 2. La dernière couche donne les grappes LISA du temps d’accès à pied (chapitre 5) : contiguïté reine, \\(W\\) standardisée en ligne, 9 999 permutations, seuil de 5 % sans correction pour tests multiples.\n\n\nAfficher le code Python\nimport folium\nimport mapclassify as mc\nfrom esda import Moran_Local\nfrom libpysal import weights\n\ndep = departements().to_crs(4326)\ndep[\"geometry\"] = dep.geometry.simplify(0.003)\n\nw = weights.Queen.from_dataframe(dep, use_index=False)\nw.transform = \"r\"\nlisa = Moran_Local(dep[\"acces_pied_min\"], w, permutations=9999, seed=GRAINE)\netiq = {1: \"HH\", 2: \"LH\", 3: \"LL\", 4: \"HL\"}\ndep[\"lisa\"] = [etiq[q] if p &lt; 0.05 else \"non significatif\" for q, p in zip(lisa.q, lisa.p_sim)]\n\nCOUCHES = [  # colonne, intitulé, unité, palette (claire -&gt; foncée)\n    (\"acces_pied_min\", \"Temps d'accès à pied aux soins\", \"min\",\n     [\"#FDE7C8\", \"#F6B97A\", \"#E8804A\", \"#C0392B\", \"#7B1E16\"]),\n    (\"pfpr_2022\", \"Prévalence du paludisme 2022 (modélisée)\", \"%\",\n     [\"#EAF1F6\", \"#B9CCD8\", \"#6E9CB8\", \"#1F6E99\", \"#003F60\"]),\n    (\"densite_hab_km2\", \"Densité de population\", \"hab./km²\",\n     [\"#F3EEF7\", \"#D2C1E3\", \"#A98BC9\", \"#7A55A8\", \"#4B2C78\"]),\n]\nCOUL_LISA = {\"HH\": \"#C0392B\", \"LL\": \"#1F6E99\", \"HL\": \"#F1948A\", \"LH\": \"#A9CCE3\", \"non significatif\": \"#EEEEEE\"}\n\nm = folium.Map(location=[14.4, -14.6], zoom_start=7, tiles=None, control_scale=True, scrollWheelZoom=False)\nfolium.TileLayer(\"OpenStreetMap\", control=False, opacity=0.45).add_to(m)\nLEG = {}\ninfos = [\"departement\", \"region\", \"acces_pied_min\", \"pfpr_2022\", \"densite_hab_km2\", \"lisa\"]\nalias = [\"Département\", \"Région\", \"Accès à pied (min)\", \"Paludisme 2022 (%)\", \"Densité (hab./km²)\", \"LISA\"]\nfor i, (col, nom, unite, pal) in enumerate(COUCHES):\n    q = mc.Quantiles(dep[col], k=5)\n    dep[f\"_{col}\"] = q.yb\n    bornes = [dep[col].min(), *q.bins]\n    d = 1 if bornes[-1] &lt; 50 else 0\n    LEG[nom] = [(pal[j], f\"{bornes[j]:.{d}f} – {bornes[j + 1]:.{d}f}\".replace(\".\", \",\") + f\" {unite}\") for j in range(5)]\n    folium.GeoJson(\n        dep, name=f\"{nom} ({unite})\", show=(i == 0), overlay=False,\n        style_function=lambda f, c=col, p=pal: {\"fillColor\": p[f[\"properties\"][f\"_{c}\"]], \"color\": \"#ffffff\",\n                                                 \"weight\": 0.8, \"fillOpacity\": 0.85},\n        highlight_function=lambda f: {\"weight\": 2.5, \"color\": \"#003F60\"},\n        tooltip=folium.GeoJsonTooltip(fields=infos, aliases=alias, localize=True),\n    ).add_to(m)\nfolium.GeoJson(\n    dep, name=\"Grappes LISA du temps d'accès à pied\", show=False, overlay=False,\n    style_function=lambda f: {\"fillColor\": COUL_LISA[f[\"properties\"][\"lisa\"]], \"color\": \"#999999\",\n                              \"weight\": 0.6, \"fillOpacity\": 0.9},\n    highlight_function=lambda f: {\"weight\": 2.5, \"color\": \"#003F60\"},\n    tooltip=folium.GeoJsonTooltip(fields=infos, aliases=alias, localize=True),\n).add_to(m)\nfolium.LayerControl(collapsed=False).add_to(m)\nm\n\n\nMake this Notebook Trusted to load map: File -&gt; Trust Notebook\n\n\nLégendes (quintiles)\n\nTemps d’accès à pied aux soins : 2 – 27 min · 27 – 42 min · 42 – 55 min · 55 – 70 min · 70 – 203 min\nPrévalence du paludisme 2022 (modélisée) : 1,2 – 2,3 % · 2,3 – 2,8 % · 2,8 – 3,2 % · 3,2 – 3,8 % · 3,8 – 5,0 %\nDensité de population : 4 – 34 hab./km² · 34 – 64 hab./km² · 64 – 111 hab./km² · 111 – 317 hab./km² · 317 – 22516 hab./km²\nGrappes LISA (temps d’accès à pied) : HH · LL · HL · LH · non significatif\n\nGrappes LISA au seuil de 5 % : HH 6, LL 7, HL 0, LH 3 ; non significatif 30. Avec 46 tests, quelques départements significatifs au seuil de 5 % peuvent l’être par hasard : le chapitre 5 discute la correction pour tests multiples.\n\n\n\n\n\n\nNoteLire cette carte avec prudence\n\n\n\nLes temps d’accès (Weiss et al., 2020) et les prévalences (Malaria Atlas Project) sont des estimations issues de modèles, pas des mesures. Les grappes LISA dépendent du choix de \\(W\\) et du seuil ; elles décrivent une structure spatiale et n’en expliquent pas la cause. Le TP9 construit une application de ce type, en R Shiny ou en Python Streamlit.",
+    "crumbs": [
+      "Pratiquer",
+      "Explorer les données"
+    ]
+  },
+  {
+    "objectID": "galerie.html",
+    "href": "galerie.html",
+    "title": "Galerie des figures",
+    "section": "",
+    "text": "Chapitre 1 · L’espace dans l’analyse économique\nLes figures des cinq chapitres, produites par le code du cours sur les données du Sénégal. Cliquez sur une figure pour l’agrandir et faire défiler celles du chapitre ; le lien sous chaque groupe mène au chapitre.\nLire le chapitre 1",
+    "crumbs": [
+      "Pratiquer",
+      "Galerie des figures"
+    ]
+  },
+  {
+    "objectID": "galerie.html#chapitre-1-lespace-dans-lanalyse-économique",
+    "href": "galerie.html#chapitre-1-lespace-dans-lanalyse-économique",
+    "title": "Galerie des figures",
+    "section": "",
+    "text": "Trois types de données spatiales : géostatistiques, latticielles, ponctuelles\n\n\n\n\n\nDensité de population par département, en quintiles",
+    "crumbs": [
+      "Pratiquer",
+      "Galerie des figures"
+    ]
+  },
+  {
+    "objectID": "galerie.html#chapitre-2-techniques-exploratoires-spatiales",
+    "href": "galerie.html#chapitre-2-techniques-exploratoires-spatiales",
+    "title": "Galerie des figures",
+    "section": "Chapitre 2 · Techniques exploratoires spatiales",
+    "text": "Chapitre 2 · Techniques exploratoires spatiales\nLire le chapitre 2\n\n\n\n\nRépartition du temps d’accès à pied : histogramme, boîte, carte\n\n\n\n\n\nVariable qualitative : classes d’enclavement\n\n\n\n\n\nUne variable, quatre discrétisations\n\n\n\n\n\nEffectifs en cercles proportionnels, densités en choroplèthe\n\n\n\n\n\nDriftmap : tendances nord-sud et est-ouest\n\n\n\n\n\nAngleplot : l’écart selon la direction",
+    "crumbs": [
+      "Pratiquer",
+      "Galerie des figures"
+    ]
+  },
+  {
+    "objectID": "galerie.html#chapitre-3-cartographie-et-données-géographiques",
+    "href": "galerie.html#chapitre-3-cartographie-et-données-géographiques",
+    "title": "Galerie des figures",
+    "section": "Chapitre 3 · Cartographie et données géographiques",
+    "text": "Chapitre 3 · Cartographie et données géographiques\nLire le chapitre 3\n\n\n\n\nLe Sénégal dans quatre systèmes de coordonnées\n\n\n\n\n\nMode vecteur et mode raster\n\n\n\n\n\nPrévalence modélisée du paludisme, 2000 et 2022",
+    "crumbs": [
+      "Pratiquer",
+      "Galerie des figures"
+    ]
+  },
+  {
+    "objectID": "galerie.html#chapitre-4-matrice-de-voisinage-w",
+    "href": "galerie.html#chapitre-4-matrice-de-voisinage-w",
+    "title": "Galerie des figures",
+    "section": "Chapitre 4 · Matrice de voisinage W",
+    "text": "Chapitre 4 · Matrice de voisinage W\nLire le chapitre 4\n\n\n\n\nContiguïté tour et reine\n\n\n\n\n\nGraphe de contiguïté reine des départements\n\n\n\n\n\nQuatre définitions du voisinage\n\n\n\n\n\nLa matrice W standardisée en ligne\n\n\n\n\n\nNombre de voisins et distances entre voisins\n\n\n\n\n\nUne variable et sa moyenne chez les voisins (décalage spatial)",
+    "crumbs": [
+      "Pratiquer",
+      "Galerie des figures"
+    ]
+  },
+  {
+    "objectID": "galerie.html#chapitre-5-autocorrélation-spatiale",
+    "href": "galerie.html#chapitre-5-autocorrélation-spatiale",
+    "title": "Galerie des figures",
+    "section": "Chapitre 5 · Autocorrélation spatiale",
+    "text": "Chapitre 5 · Autocorrélation spatiale\nLire le chapitre 5\n\n\n\n\nAutocorrélation positive, nulle, négative\n\n\n\n\n\nDiagramme de Moran\n\n\n\n\n\nTest de l’I de Moran par permutations\n\n\n\n\n\nCorrélogramme de Moran\n\n\n\n\n\nGrappes LISA\n\n\n\n\n\nPoints chauds et froids (Gi*)\n\n\n\n\n\nMoran bivarié\n\n\n\n\n\nTaux bruts et lissage bayésien empirique (données fictives)",
+    "crumbs": [
+      "Pratiquer",
+      "Galerie des figures"
     ]
   },
   {

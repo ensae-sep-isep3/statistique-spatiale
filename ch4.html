@@ -67,6 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <link href="./ch5.html" rel="next">
 <link href="./ch3.html" rel="prev">
+<link href="./images/embleme.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -77,7 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f995b1373103c555eae3fdcb9dedd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-94dce4a34466ecf8d25f18c3db276638.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -163,6 +167,8 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Statistique exploratoire spatiale</a> 
@@ -282,6 +288,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./tp.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./donnees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Explorer les données</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./galerie.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Galerie des figures</span></a>
   </div>
 </li>
       </ul>
@@ -421,7 +439,7 @@ S_2 = \sum_{i=1}^n (w_{i\cdot} + w_{\cdot i})^2,
 <div id="fig-c4-reine" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c4-reine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch4_files/figure-html/fig-c4-reine-output-1.png" class="img-fluid figure-img">
+<a href="ch4_files/figure-html/fig-c4-reine-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;4.1: Gauche&nbsp;: graphe de contiguïté reine des départements (un segment relie les centroïdes de deux départements contigus). Droite&nbsp;: la matrice W standardisée en ligne, départements triés par région&nbsp;; une case colorée est un poids non nul, de valeur 1/c_i."><img src="ch4_files/figure-html/fig-c4-reine-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-reine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4.1: Gauche&nbsp;: graphe de contiguïté reine des départements (un segment relie les centroïdes de deux départements contigus). Droite&nbsp;: la matrice W standardisée en ligne, départements triés par région&nbsp;; une case colorée est un poids non nul, de valeur 1/c_i.
@@ -513,7 +531,7 @@ Tableau&nbsp;4.1: Contiguïté reine des départements&nbsp;: nombre de liens et
 <div id="fig-c4-ordres" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c4-ordres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch4_files/figure-html/fig-c4-ordres-output-1.png" class="img-fluid figure-img">
+<a href="ch4_files/figure-html/fig-c4-ordres-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;4.2: Gauche&nbsp;: voisins d’ordre 1, 2 et 3 du département de Kaffrine. Droite&nbsp;: nombre moyen de voisins par ordre de contiguïté reine&nbsp;; l’étiquette donne le nombre de liens."><img src="ch4_files/figure-html/fig-c4-ordres-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-ordres-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4.2: Gauche&nbsp;: voisins d’ordre 1, 2 et 3 du département de Kaffrine. Droite&nbsp;: nombre moyen de voisins par ordre de contiguïté reine&nbsp;; l’étiquette donne le nombre de liens.
@@ -770,7 +788,7 @@ w_{ij} = d_{ij}^{-\alpha} \quad (i \ne j), \qquad \text{éventuellement tronqué
 <div id="fig-c4-graphes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c4-graphes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch4_files/figure-html/fig-c4-graphes-output-1.png" class="img-fluid figure-img">
+<a href="ch4_files/figure-html/fig-c4-graphes-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;4.3: Six graphes de voisinage sur les mêmes centroïdes de départements (UTM 28 N). Pour les 4 plus proches voisins, les liens non réciproques sont en rouge."><img src="ch4_files/figure-html/fig-c4-graphes-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-graphes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4.3: Six graphes de voisinage sur les mêmes centroïdes de départements (UTM 28 N). Pour les 4 plus proches voisins, les liens non réciproques sont en rouge.
@@ -795,7 +813,7 @@ Figure&nbsp;4.3: Six graphes de voisinage sur les mêmes centroïdes de départe
 <div id="fig-c4-diag" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c4-diag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch4_files/figure-html/fig-c4-diag-output-1.png" class="img-fluid figure-img">
+<a href="ch4_files/figure-html/fig-c4-diag-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4.4: Diagnostics de la contiguïté reine. Gauche&nbsp;: nombre de voisins (tuyaux d’orgue). Droite&nbsp;: distance entre centroïdes de voisins. En haut les départements, en bas les arrondissements."><img src="ch4_files/figure-html/fig-c4-diag-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-diag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4.4: Diagnostics de la contiguïté reine. Gauche&nbsp;: nombre de voisins (tuyaux d’orgue). Droite&nbsp;: distance entre centroïdes de voisins. En haut les départements, en bas les arrondissements.
@@ -967,7 +985,7 @@ Tableau&nbsp;4.4: Comparaison de neuf matrices de voisinage sur les 46 départem
 <div id="fig-c4-lag" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c4-lag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch4_files/figure-html/fig-c4-lag-output-1.png" class="img-fluid figure-img">
+<a href="ch4_files/figure-html/fig-c4-lag-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;4.5: Temps d’accès à pied aux soins (y) et sa moyenne chez les voisins (Wy), contiguïté reine standardisée en ligne&nbsp;; mêmes classes (quintiles de y) sur les deux cartes. Droite&nbsp;: Wy contre y (tirets&nbsp;: première bissectrice)."><img src="ch4_files/figure-html/fig-c4-lag-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c4-lag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;4.5: Temps d’accès à pied aux soins (y) et sa moyenne chez les voisins (Wy), contiguïté reine standardisée en ligne&nbsp;; mêmes classes (quintiles de y) sur les deux cartes. Droite&nbsp;: Wy contre y (tirets&nbsp;: première bissectrice).
@@ -1495,6 +1513,38 @@ Figure&nbsp;4.5: Temps d’accès à pied aux soins (y) et sa moyenne chez les v
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

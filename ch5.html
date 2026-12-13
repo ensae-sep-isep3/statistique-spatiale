@@ -67,6 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <link href="./td.html" rel="next">
 <link href="./ch4.html" rel="prev">
+<link href="./images/embleme.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -77,7 +78,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8f995b1373103c555eae3fdcb9dedd7b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-94dce4a34466ecf8d25f18c3db276638.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -163,6 +167,8 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Statistique exploratoire spatiale</a> 
@@ -282,6 +288,18 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./tp.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./donnees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Explorer les données</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./galerie.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Galerie des figures</span></a>
   </div>
 </li>
       </ul>
@@ -524,7 +542,7 @@ p = \frac{M + 1}{R + 1} .
 <div id="fig-c5-moran" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c5-moran-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch5_files/figure-html/fig-c5-moran-output-1.png" class="img-fluid figure-img">
+<a href="ch5_files/figure-html/fig-c5-moran-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;5.1: Gauche&nbsp;: distribution de l’indice de Moran sous 999 permutations (temps d’accès à pied, départements, reine en ligne), avec l’indice observé et son espérance. Droite&nbsp;: diagramme de Moran&nbsp;; la pente de la droite est I."><img src="ch5_files/figure-html/fig-c5-moran-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-moran-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.1: Gauche&nbsp;: distribution de l’indice de Moran sous 999 permutations (temps d’accès à pied, départements, reine en ligne), avec l’indice observé et son espérance. Droite&nbsp;: diagramme de Moran&nbsp;; la pente de la droite est I.
@@ -597,7 +615,7 @@ Tableau&nbsp;5.2: Temps d’accès à pied, départements, contiguïté reine st
 <div id="fig-c5-correlo" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c5-correlo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch5_files/figure-html/fig-c5-correlo-output-1.png" class="img-fluid figure-img">
+<a href="ch5_files/figure-html/fig-c5-correlo-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;5.2: Corrélogramme spatial du temps d’accès à pied (départements, ordres 1 à 5 de la contiguïté reine, chaque matrice standardisée en ligne). Barres&nbsp;: ± 2 écarts types sous randomisation."><img src="ch5_files/figure-html/fig-c5-correlo-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-correlo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.2: Corrélogramme spatial du temps d’accès à pied (départements, ordres 1 à 5 de la contiguïté reine, chaque matrice standardisée en ligne). Barres&nbsp;: ± 2 écarts types sous randomisation.
@@ -651,7 +669,7 @@ I_i = \frac{z_i}{m_2} \sum_j w_{ij} z_j, \qquad m_2 = \frac{1}{n} \sum_k z_k^2 .
 <div id="fig-c5-lisa" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c5-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch5_files/figure-html/fig-c5-lisa-output-1.png" class="img-fluid figure-img">
+<a href="ch5_files/figure-html/fig-c5-lisa-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;5.3: Carte des grappes LISA du temps d’accès à pied (125 arrondissements, reine en ligne, 9 999 permutations conditionnelles, graine 20270101). Gauche&nbsp;: p < 0,05 sans correction. Droite&nbsp;: après correction de Benjamini-Hochberg."><img src="ch5_files/figure-html/fig-c5-lisa-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-lisa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.3: Carte des grappes LISA du temps d’accès à pied (125 arrondissements, reine en ligne, 9 999 permutations conditionnelles, graine 20270101). Gauche&nbsp;: p &lt; 0,05 sans correction. Droite&nbsp;: après correction de Benjamini-Hochberg.
@@ -704,7 +722,7 @@ Z(G_i^*) = \frac{\sum_j w_{ij} y_j - \bar y \, W_i}{s \sqrt{\big(n \sum_j w_{ij}
 <div id="fig-c5-gi" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c5-gi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch5_files/figure-html/fig-c5-gi-output-1.png" class="img-fluid figure-img">
+<a href="ch5_files/figure-html/fig-c5-gi-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;5.4: Statistique Gi* du temps d’accès à pied (125 arrondissements, reine binaire avec w_ii = 1). Gauche&nbsp;: score z. Droite&nbsp;: points chauds et froids, 9 999 permutations conditionnelles, p < 0,05 sans correction."><img src="ch5_files/figure-html/fig-c5-gi-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-gi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.4: Statistique Gi* du temps d’accès à pied (125 arrondissements, reine binaire avec w_ii = 1). Gauche&nbsp;: score z. Droite&nbsp;: points chauds et froids, 9 999 permutations conditionnelles, p &lt; 0,05 sans correction.
@@ -796,7 +814,7 @@ z_i = \frac{r_i - b}{\sqrt{v_i}}, \qquad v_i = a + \frac{b}{n_i} ,
 <div id="fig-c5-eb" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-c5-eb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="ch5_files/figure-html/fig-c5-eb-output-1.png" class="img-fluid figure-img">
+<a href="ch5_files/figure-html/fig-c5-eb-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5.5: Enquête de dépistage SIMULÉE (125 arrondissements). En haut&nbsp;: taux brut, lissage bayésien empirique global et local (même échelle). En bas&nbsp;: taux brut et taux lissé (global) selon l’effectif testé."><img src="ch5_files/figure-html/fig-c5-eb-output-1.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c5-eb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;5.5: Enquête de dépistage SIMULÉE (125 arrondissements). En haut&nbsp;: taux brut, lissage bayésien empirique global et local (même échelle). En bas&nbsp;: taux brut et taux lissé (global) selon l’effectif testé.
@@ -1522,6 +1540,38 @@ LM_{lag} = \frac{\big(e'Wy / \hat\sigma^2\big)^2}{\big[(WX\hat\beta)' M_X (WX\ha
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
