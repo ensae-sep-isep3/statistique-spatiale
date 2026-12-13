@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre – Statistique exploratoire spatiale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./td.html" rel="next">
+<link href="./ch6.html" rel="prev">
+<link href="./images/embleme.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-94dce4a34466ecf8d25f18c3db276638.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch6.html">Aller plus loin</a></li><li class="breadcrumb-item"><a href="./ch7.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Statistique exploratoire spatiale</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./avant_propos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Le cours</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Aller plus loin</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IA spatiale : l’apprentissage automatique face à la dépendance spatiale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux dirigés</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 · L’espace dans l’analyse économique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 · Techniques exploratoires spatiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 · Cartographie et données géographiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 · Matrices de voisinage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 · Autocorrélation spatiale</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pratiquer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./donnees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Explorer les données</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./galerie.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Galerie des figures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aide_memoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aide-mémoire R et Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ressources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ressources à télécharger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#quest-ce-que-la-geoai" id="toc-quest-ce-que-la-geoai" class="nav-link active" data-scroll-target="#quest-ce-que-la-geoai"><span class="header-section-number">7.1</span> Qu’est-ce que la GeoAI ?</a></li>
+  <li><a href="#vous-utilisez-déjà-de-la-geoai" id="toc-vous-utilisez-déjà-de-la-geoai" class="nav-link" data-scroll-target="#vous-utilisez-déjà-de-la-geoai"><span class="header-section-number">7.2</span> Vous utilisez déjà de la GeoAI</a></li>
+  <li><a href="#images-satellitaires-et-apprentissage-profond" id="toc-images-satellitaires-et-apprentissage-profond" class="nav-link" data-scroll-target="#images-satellitaires-et-apprentissage-profond"><span class="header-section-number">7.3</span> Images satellitaires et apprentissage profond</a>
+  <ul class="collapse">
+  <li><a href="#trois-tâches" id="toc-trois-tâches" class="nav-link" data-scroll-target="#trois-tâches">Trois tâches</a></li>
+  <li><a href="#une-alternative-légère-mosaiks" id="toc-une-alternative-légère-mosaiks" class="nav-link" data-scroll-target="#une-alternative-légère-mosaiks">Une alternative légère : MOSAIKS</a></li>
+  </ul></li>
+  <li><a href="#mesurer-le-développement-depuis-lespace" id="toc-mesurer-le-développement-depuis-lespace" class="nav-link" data-scroll-target="#mesurer-le-développement-depuis-lespace"><span class="header-section-number">7.4</span> Mesurer le développement depuis l’espace</a></li>
+  <li><a href="#modèles-de-fondation-et-plongements-géospatiaux" id="toc-modèles-de-fondation-et-plongements-géospatiaux" class="nav-link" data-scroll-target="#modèles-de-fondation-et-plongements-géospatiaux"><span class="header-section-number">7.5</span> Modèles de fondation et plongements géospatiaux</a></li>
+  <li><a href="#des-applications-en-afrique-de-louest" id="toc-des-applications-en-afrique-de-louest" class="nav-link" data-scroll-target="#des-applications-en-afrique-de-louest"><span class="header-section-number">7.6</span> Des applications en Afrique de l’Ouest</a></li>
+  <li><a href="#pour-commencer-un-premier-essai-dans-earth-engine" id="toc-pour-commencer-un-premier-essai-dans-earth-engine" class="nav-link" data-scroll-target="#pour-commencer-un-premier-essai-dans-earth-engine"><span class="header-section-number">7.7</span> Pour commencer : un premier essai dans Earth Engine</a></li>
+  <li><a href="#outils-et-ressources" id="toc-outils-et-ressources" class="nav-link" data-scroll-target="#outils-et-ressources"><span class="header-section-number">7.8</span> Outils et ressources</a></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir"><span class="header-section-number">7.9</span> À retenir</a></li>
+  <li><a href="#sec-c7-quiz" id="toc-sec-c7-quiz" class="nav-link" data-scroll-target="#sec-c7-quiz"><span class="header-section-number">7.10</span> Testez-vous</a></li>
+  <li><a href="#sec-c7-rep" id="toc-sec-c7-rep" class="nav-link" data-scroll-target="#sec-c7-rep"><span class="header-section-number">7.11</span> Réponses</a></li>
+  <li><a href="#sec-c7-biblio" id="toc-sec-c7-biblio" class="nav-link" data-scroll-target="#sec-c7-biblio"><span class="header-section-number">7.12</span> Bibliographie commentée</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch6.html">Aller plus loin</a></li><li class="breadcrumb-item"><a href="./ch7.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch7" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-tip callout-titled" title="Chapitre complémentaire, hors programme">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Chapitre complémentaire, hors programme
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ce chapitre ne fait pas partie de l’évaluation. Il situe les méthodes d’IA appliquées aux images satellitaires et aux données géographiques, montre que plusieurs données du cours en sont déjà le produit, et rassemble des ressources vérifiées pour se former. Les modèles évoqués évoluent vite : les dates de publication comptent.</p>
+</div>
+</div>
+<p><strong>Objectifs du chapitre.</strong> À la fin du chapitre, vous savez :</p>
+<ul>
+<li>définir la GeoAI et la situer par rapport à la statistique spatiale et à l’IA spatiale (chapitre 6) ;</li>
+<li>reconnaître dans les données du cours (population WorldPop, prévalence du Malaria Atlas Project) des produits de modèles, avec leurs incertitudes ;</li>
+<li>décrire les grandes tâches de l’apprentissage profond sur images (classification, segmentation, détection) et l’idée de modèle de fondation et de plongement (<em>embedding</em>) géospatial ;</li>
+<li>lire de façon critique une carte de pauvreté prédite par satellite : vérité terrain, validation, transposabilité ;</li>
+<li>choisir des outils et des ressources pour commencer.</li>
+</ul>
+<section id="quest-ce-que-la-geoai" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="quest-ce-que-la-geoai"><span class="header-section-number">7.1</span> Qu’est-ce que la GeoAI ?</h2>
+<p>Janowicz et al.&nbsp;(2020) définissent la <strong>GeoAI</strong> comme l’ensemble des techniques d’intelligence artificielle <strong>spatialement explicites</strong> appliquées à la découverte de connaissances géographiques. Le terme recouvre en pratique trois familles d’usages :</p>
+<ol type="1">
+<li><strong>l’observation de la Terre</strong> : extraire de l’information des images satellitaires ou aériennes (occupation du sol, bâtiments, cultures, inondations) ;</li>
+<li><strong>la cartographie d’indicateurs socio-économiques</strong> : prédire la population, la richesse ou l’accès aux services là où il n’existe pas d’enquête, en combinant images, téléphonie et données ouvertes ;</li>
+<li><strong>le raisonnement géographique</strong> : géocodage, analyse de textes qui citent des lieux, modèles de langage interrogés sur des questions géographiques.</li>
+</ol>
+<p>L’<strong>IA spatiale</strong> du chapitre 6 insiste sur la méthode (comment tenir compte de la dépendance) ; la <strong>GeoAI</strong> insiste sur les données et les applications. Les deux se recouvrent largement. Reichstein et al.&nbsp;(2019) ajoutent un point utile au statisticien : les meilleurs modèles des sciences de la Terre sont souvent <strong>hybrides</strong>, mêlant apprentissage et connaissance des processus physiques.</p>
+</section>
+<section id="vous-utilisez-déjà-de-la-geoai" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="vous-utilisez-déjà-de-la-geoai"><span class="header-section-number">7.2</span> Vous utilisez déjà de la GeoAI</h2>
+<p>Trois des quatre sources de données du cours sont des <strong>produits de modèles</strong> : les temps d’accès aux soins (Weiss et al., 2020) sont calculés sur une surface de friction, et deux autres relèvent de l’apprentissage statistique :</p>
+<ul>
+<li><strong>WorldPop</strong> (population 2020) répartit les effectifs des recensements sur une grille d’environ 100 m avec une <strong>forêt aléatoire</strong> qui apprend la densité à partir d’images satellitaires et de covariables (bâti, routes, occupation du sol) ; elle repose sur la méthode de Stevens et al.&nbsp;(2015). La <a href="#fig-c7-worldpop" class="quarto-xref">figure&nbsp;<span>7.1</span></a> montre le résultat.</li>
+<li><strong>La prévalence du paludisme</strong> du Malaria Atlas Project vient d’un modèle <strong>géostatistique bayésien</strong> spatio-temporel ajusté sur des enquêtes de prévalence et des covariables environnementales (Bhatt et al., 2015).</li>
+</ul>
+<div id="cell-fig-c7-worldpop" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-c7-worldpop" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c7-worldpop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="ch7_files/figure-html/fig-c7-worldpop-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;7.1: Population 2020 selon WorldPop (version contrainte, ajustée aux Nations unies), échelle logarithmique. Gauche : Sénégal, cellules agrégées par blocs de 8 × 8 (environ 750 m). Droite : région de Dakar, cellules d’origine (environ 100 m). Ce sont des estimations d’un modèle, pas des comptages."><img src="ch7_files/figure-html/fig-c7-worldpop-output-1.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c7-worldpop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Population 2020 selon WorldPop (version contrainte, ajustée aux Nations unies), échelle logarithmique. Gauche : Sénégal, cellules agrégées par blocs de 8 × 8 (environ 750 m). Droite : région de Dakar, cellules d’origine (environ 100 m). Ce sont des estimations d’un modèle, pas des comptages.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : une carte fine n'est pas une mesure fine">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : une carte fine n’est pas une mesure fine
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une grille à 100 m donne une impression de précision. Mais la valeur d’une cellule est une <strong>prédiction</strong>, dont l’erreur est plus grande là où les covariables sont pauvres ou les recensements anciens. Quand on agrège ces cellules (comme au TP2), on agrège aussi des erreurs qui ne sont pas indépendantes. Les tests d’autocorrélation du chapitre 5 décrivent donc en partie <strong>la structure du modèle de production</strong> autant que celle du phénomène.</p>
+</div>
+</div>
+</section>
+<section id="images-satellitaires-et-apprentissage-profond" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="images-satellitaires-et-apprentissage-profond"><span class="header-section-number">7.3</span> Images satellitaires et apprentissage profond</h2>
+<section id="trois-tâches" class="level3">
+<h3 class="anchored" data-anchor-id="trois-tâches">Trois tâches</h3>
+<p>Une image satellitaire est un tableau de pixels à plusieurs <strong>bandes</strong> (bleu, vert, rouge, proche infrarouge…), souvent répété dans le temps (chapitre 3). Les <strong>réseaux de neurones convolutifs</strong> apprennent des filtres qui détectent textures et formes. On distingue trois tâches :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tâche</th>
+<th style="text-align: left;">Sortie</th>
+<th style="text-align: left;">Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Classification d’images</td>
+<td style="text-align: left;">une étiquette par tuile</td>
+<td style="text-align: left;">« zone urbaine » ou « zone agricole »</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Segmentation</td>
+<td style="text-align: left;">une étiquette par pixel</td>
+<td style="text-align: left;">carte d’occupation du sol, contours des champs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Détection d’objets</td>
+<td style="text-align: left;">des objets localisés</td>
+<td style="text-align: left;">bâtiments, véhicules, bateaux</td>
+</tr>
+</tbody>
+</table>
+<p>Google Open Buildings, par exemple, détecte les emprises des bâtiments sur toute l’Afrique à partir d’images à 50 cm (Sirko et al., 2021, prépublication). Le modèle <strong>Segment Anything</strong> (Kirillov et al., 2023) segmente des objets à partir d’un simple clic ou d’un cadre ; le paquet Python <code>samgeo</code> l’applique aux images géoréférencées (Wu et Osco, 2023).</p>
+</section>
+<section id="une-alternative-légère-mosaiks" class="level3">
+<h3 class="anchored" data-anchor-id="une-alternative-légère-mosaiks">Une alternative légère : MOSAIKS</h3>
+<p>Entraîner un réseau profond coûte cher en données étiquetées et en calcul. Rolf et al.&nbsp;(2021) proposent MOSAIKS : on calcule <strong>une fois</strong> des caractéristiques aléatoires sur les images, puis chaque nouvelle variable se prédit par une simple <strong>régression ridge</strong>. Sur de nombreuses tâches, la performance approche celle de l’apprentissage profond pour un coût bien moindre. L’idée est familière au statisticien : une régression pénalisée sur un grand nombre de variables construites.</p>
+</section>
+</section>
+<section id="mesurer-le-développement-depuis-lespace" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="mesurer-le-développement-depuis-lespace"><span class="header-section-number">7.4</span> Mesurer le développement depuis l’espace</h2>
+<p>Une série d’articles prédit des indicateurs de niveau de vie à partir d’images :</p>
+<ul>
+<li><strong>Jean et al.&nbsp;(2016)</strong> utilisent l’apprentissage par transfert : un réseau apprend d’abord à prédire les <strong>lumières nocturnes</strong> à partir des images de jour, puis ses caractéristiques servent à prédire la consommation et les actifs des ménages des enquêtes, dans cinq pays africains.</li>
+<li><strong>Yeh et al.&nbsp;(2020)</strong> étendent l’approche à environ 20 000 villages de 23 pays africains avec des images publiques (Landsat) ; ils trouvent que les <strong>niveaux</strong> de richesse sont bien prédits, mais les <strong>évolutions</strong> dans le temps beaucoup moins bien.</li>
+<li><strong>Chi et al.&nbsp;(2022)</strong> publient un indice de richesse relative à 2,4 km pour 135 pays à revenu faible et intermédiaire, validé contre les enquêtes démographiques et de santé (EDS/DHS).</li>
+<li><strong>Au Sénégal</strong>, Pokhriyal et Jacques (2017) combinent données environnementales et données de téléphonie mobile, avec une régression par processus gaussien, pour prédire un indice de pauvreté multidimensionnelle dans 552 communes.</li>
+<li><strong>Aiken et al.&nbsp;(2022)</strong> montrent, pour le programme de transferts Novissi au Togo, que le ciblage fondé sur des prédictions de pauvreté (téléphonie et satellite) réduit les erreurs de ciblage par rapport aux options de ciblage géographique disponibles.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled" title="Lire ces cartes avec l'œil du statisticien">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Lire ces cartes avec l’œil du statisticien
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>La vérité terrain est rare et bruitée.</strong> Les modèles apprennent sur des grappes d’enquêtes ; or les coordonnées des grappes EDS sont volontairement déplacées (jusqu’à 2 km en ville, 5 km à la campagne, et 10 km pour 1 % des grappes rurales) pour protéger l’anonymat.</li>
+<li><strong>La validation doit imiter l’usage</strong> (chapitre 6) : un modèle validé par plis aléatoires dans des pays couverts peut échouer dans un pays sans enquête récente.</li>
+<li><strong>Ce que la carte ne dit pas.</strong> Une corrélation élevée entre prédiction et enquête au niveau des villages ne garantit ni la précision pour un ménage, ni la capacité à suivre des changements (Yeh et al., 2020).</li>
+<li><strong>Les choix sont politiques.</strong> Utiliser une prédiction pour cibler une aide engage des arbitrages (erreurs d’inclusion et d’exclusion, transparence, consentement à l’usage des données) qui ne relèvent pas de la seule statistique (Burke et al., 2021 ; Aiken et al., 2022).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="modèles-de-fondation-et-plongements-géospatiaux" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="modèles-de-fondation-et-plongements-géospatiaux"><span class="header-section-number">7.5</span> Modèles de fondation et plongements géospatiaux</h2>
+<p>Un <strong>modèle de fondation</strong> est pré-entraîné sur de très grandes masses de données non étiquetées, puis adapté à de nombreuses tâches avec peu d’exemples. En observation de la Terre :</p>
+<ul>
+<li><strong>Prithvi</strong> (Jakubik et al., 2023, prépublication) est pré-entraîné sur plus d’un téraoctet d’images Landsat-Sentinel-2 harmonisées, puis adapté à la détection d’inondations, de zones brûlées et de cultures.</li>
+<li><strong>SatCLIP</strong> (Klemmer et al., 2025) apprend à associer une image Sentinel-2 à ses coordonnées : il produit un <strong>plongement de position</strong>, un vecteur qui résume « à quoi ressemble ce lieu » et qui améliore la prédiction de la température, de la présence d’espèces ou de la densité de population.</li>
+<li><strong>AlphaEarth Foundations</strong> (Brown et al., 2025, prépublication) combine plusieurs sources d’observation en un <strong>champ de plongements</strong> annuel : un vecteur de 64 dimensions pour chaque pixel de 10 m. Ces plongements sont publiés dans Google Earth Engine (jeu « Satellite Embedding », licence CC BY 4.0).</li>
+</ul>
+<p>Pour le statisticien, un plongement est un <strong>ensemble de variables explicatives construites</strong> : on peut le donner à une régression, à une forêt aléatoire ou à un k-means, comme les covariables du chapitre 6. Les questions de validation spatiale et d’autocorrélation des résidus restent entières.</p>
+<p>Mai et al.&nbsp;(2024) font le point sur les promesses et les limites de ces modèles pour la GeoAI, y compris les <strong>grands modèles de langage</strong>, qui contiennent des connaissances géographiques mais restent souvent moins bons que des modèles spécialisés. Manvi et al.&nbsp;(2024) montrent qu’un modèle de langage affiné, à qui l’on fournit le contexte OpenStreetMap d’un lieu, prédit des indicateurs comme la densité de population ; les coordonnées seules ne suffisaient pas. Rolf et al.&nbsp;(2024) soutiennent que les données satellitaires forment une <strong>modalité à part</strong> (multispectrale, multitemporelle, géolocalisée), qui demande ses propres méthodes et jeux d’évaluation.</p>
+</section>
+<section id="des-applications-en-afrique-de-louest" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="des-applications-en-afrique-de-louest"><span class="header-section-number">7.6</span> Des applications en Afrique de l’Ouest</h2>
+<ul>
+<li><strong>Dakar</strong> : forêts aléatoires géographiques pour la densité de population (Georganos et al., 2021, chapitre 6) ; cartographie de l’usage du sol par îlot à Dakar et Ouagadougou, à partir d’OpenStreetMap, d’images à très haute résolution et d’une forêt aléatoire (Grippa et al., 2018).</li>
+<li><strong>Sénégal</strong> : pauvreté multidimensionnelle par commune à partir de téléphonie et de données environnementales (Pokhriyal et Jacques, 2017).</li>
+<li><strong>Mali</strong> : types de cultures et production de petites exploitations par village à partir de séries Sentinel-2 (Lambert et al., 2018).</li>
+</ul>
+</section>
+<section id="pour-commencer-un-premier-essai-dans-earth-engine" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="pour-commencer-un-premier-essai-dans-earth-engine"><span class="header-section-number">7.7</span> Pour commencer : un premier essai dans Earth Engine</h2>
+<p>L’exemple suivant regroupe en 8 classes, par k-means, les plongements « Satellite Embedding » de 2023 sur le Sénégal, avec les limites GAUL 2015 utilisées au chapitre 3. Il n’est <strong>pas exécuté</strong> sur ce site : il demande un compte Google Earth Engine et un projet Cloud enregistré, comme au TP4.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ee</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>ee.Initialize(project<span class="op">=</span><span class="st">"votre-projet-cloud"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>senegal <span class="op">=</span> ee.FeatureCollection(<span class="st">"FAO/GAUL/2015/level0"</span>).<span class="bu">filter</span>(ee.Filter.eq(<span class="st">"ADM0_NAME"</span>, <span class="st">"Senegal"</span>))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>emb <span class="op">=</span> (ee.ImageCollection(<span class="st">"GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>       .filterDate(<span class="st">"2023-01-01"</span>, <span class="st">"2024-01-01"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>       .filterBounds(senegal)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>       .mosaic()</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>       .clip(senegal))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>echantillon <span class="op">=</span> emb.sample(region<span class="op">=</span>senegal.geometry(), scale<span class="op">=</span><span class="dv">500</span>, numPixels<span class="op">=</span><span class="dv">5000</span>, seed<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>kmeans <span class="op">=</span> ee.Clusterer.wekaKMeans(<span class="dv">8</span>).train(echantillon)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>classes <span class="op">=</span> emb.cluster(kmeans)          <span class="co"># une image : la classe de chaque pixel</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Les classes obtenues ne portent pas de nom : c’est à l’analyste de les interpréter (eau, villes, cultures, savanes…) en les superposant à d’autres couches. Comme au chapitre 6, on peut ensuite tester leur structure spatiale ou s’en servir comme covariables, en validant par blocs.</p>
+</section>
+<section id="outils-et-ressources" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="outils-et-ressources"><span class="header-section-number">7.8</span> Outils et ressources</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ressource</th>
+<th style="text-align: left;">Usage</th>
+<th style="text-align: left;">Lien</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Google Earth Engine</td>
+<td style="text-align: left;">catalogue d’images et calcul en ligne (TP4)</td>
+<td style="text-align: left;"><a href="https://earthengine.google.com/" class="uri">https://earthengine.google.com/</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Copernicus Data Space Ecosystem</td>
+<td style="text-align: left;">images Sentinel, accès européen gratuit</td>
+<td style="text-align: left;"><a href="https://dataspace.copernicus.eu/" class="uri">https://dataspace.copernicus.eu/</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Microsoft Planetary Computer</td>
+<td style="text-align: left;">catalogue d’images et de données ouvertes</td>
+<td style="text-align: left;"><a href="https://planetarycomputer.microsoft.com/" class="uri">https://planetarycomputer.microsoft.com/</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TorchGeo</td>
+<td style="text-align: left;">apprentissage profond géospatial en PyTorch</td>
+<td style="text-align: left;"><a href="https://torchgeo.readthedocs.io" class="uri">https://torchgeo.readthedocs.io</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">geoai (paquet <code>geoai-py</code>)</td>
+<td style="text-align: left;">segmentation, détection, classification, avec un livre en ligne</td>
+<td style="text-align: left;"><a href="https://opengeoai.org" class="uri">https://opengeoai.org</a> ; <a href="https://book.opengeoai.org" class="uri">https://book.opengeoai.org</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">samgeo</td>
+<td style="text-align: left;">Segment Anything sur images géoréférencées</td>
+<td style="text-align: left;"><a href="https://samgeo.gishub.org" class="uri">https://samgeo.gishub.org</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Clay</td>
+<td style="text-align: left;">modèle de fondation ouvert pour l’observation de la Terre</td>
+<td style="text-align: left;"><a href="https://madewithclay.org/" class="uri">https://madewithclay.org/</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Google Open Buildings</td>
+<td style="text-align: left;">emprises des bâtiments en Afrique</td>
+<td style="text-align: left;"><a href="https://sites.research.google/gr/open-buildings/" class="uri">https://sites.research.google/gr/open-buildings/</a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Satellite Embedding (AlphaEarth)</td>
+<td style="text-align: left;">plongements annuels à 10 m</td>
+<td style="text-align: left;"><a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL">catalogue Earth Engine</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="à-retenir" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="à-retenir"><span class="header-section-number">7.9</span> À retenir</h2>
+<ul>
+<li>La GeoAI applique l’IA aux images et aux données géographiques ; plusieurs données « observées » du cours sont en réalité des <strong>produits de modèles</strong>, avec leur incertitude.</li>
+<li>Les grandes tâches sur images sont la classification, la segmentation et la détection ; les <strong>plongements</strong> géospatiaux offrent des variables explicatives prêtes à l’emploi.</li>
+<li>Les cartes de pauvreté par satellite sont utiles mais limitées par une vérité terrain rare et déplacée, par la transposabilité et par la difficulté à suivre les changements.</li>
+<li>Les outils du cours restent nécessaires : <strong>validation par blocs</strong>, <strong>indice de Moran des résidus</strong>, <strong>choix de l’échelle</strong>.</li>
+</ul>
+</section>
+<section id="sec-c7-quiz" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="sec-c7-quiz"><span class="header-section-number">7.10</span> Testez-vous</h2>
+<ol type="1">
+<li>Pourquoi peut-on dire que la grille WorldPop est un produit de GeoAI ? Qu’est-ce que cela implique quand on agrège ses cellules par département ?</li>
+<li>Quelle est la différence entre une segmentation et une détection d’objets ? Donnez un exemple de chaque tâche utile à un institut de statistique.</li>
+<li>Qu’est-ce qu’un plongement (<em>embedding</em>) de 64 dimensions par pixel ? Comment l’utiliser avec les méthodes du chapitre 6 ?</li>
+<li>Un article annonce une corrélation de 0,9 entre la richesse prédite par satellite et la richesse mesurée par enquête. Quelles questions posez-vous avant d’utiliser la carte pour cibler une aide ?</li>
+<li>Pourquoi les coordonnées déplacées des grappes EDS posent-elles un problème pour l’apprentissage sur des images à haute résolution ?</li>
+<li>En quoi MOSAIKS ressemble-t-il à une méthode statistique classique ?</li>
+</ol>
+</section>
+<section id="sec-c7-rep" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="sec-c7-rep"><span class="header-section-number">7.11</span> Réponses</h2>
+<ol type="1">
+<li>Elle est prédite par une forêt aléatoire à partir de covariables satellitaires (Stevens et al., 2015). Agréger des cellules, c’est agréger des prédictions dont les erreurs sont corrélées dans l’espace : la somme est plus fiable que chaque cellule, mais son incertitude n’est pas celle d’un comptage.</li>
+<li>La segmentation attribue une classe à chaque pixel (carte d’occupation du sol, surfaces cultivées) ; la détection localise des objets distincts (bâtiments pour préparer une base de sondage ou un recensement).</li>
+<li>Un vecteur de 64 variables construites par un modèle pré-entraîné, qui résume l’apparence du lieu. On l’utilise comme covariables d’une régression ou d’une forêt, ou pour une classification non supervisée, en validant par blocs et en testant les résidus.</li>
+<li>Validation aléatoire ou par pays ? Niveau d’agrégation (village, ménage) ? Année des enquêtes et des images ? Performance dans le pays cible ? Erreurs d’inclusion et d’exclusion pour les seuils de ciblage ? Qui est oublié par les données (zones sans couverture, populations mobiles) ?</li>
+<li>L’image associée à une grappe peut ne pas montrer le lieu enquêté : l’étiquette est bruitée, d’autant plus que l’image est fine. On travaille sur des fenêtres plus larges que le déplacement, ou l’on modélise cette erreur.</li>
+<li>C’est une régression ridge sur un grand nombre de variables aléatoires construites, apparentée aux méthodes à noyau et aux caractéristiques aléatoires.</li>
+</ol>
+</section>
+<section id="sec-c7-biblio" class="level2" data-number="7.12">
+<h2 data-number="7.12" class="anchored" data-anchor-id="sec-c7-biblio"><span class="header-section-number">7.12</span> Bibliographie commentée</h2>
+<p><strong>Vue d’ensemble</strong></p>
+<ul>
+<li><strong>Janowicz, K., Gao, S., McKenzie, G., Hu, Y. et Bhaduri, B. (2020).</strong> GeoAI: spatially explicit artificial intelligence techniques for geographic knowledge discovery and beyond. <em>International Journal of Geographical Information Science</em>, 34(4), 625-636. <a href="https://doi.org/10.1080/13658816.2019.1684500">doi:10.1080/13658816.2019.1684500</a>. La définition de référence, en quelques pages.</li>
+<li><strong>Gao, S., Hu, Y. et Li, W. (dir.) (2023).</strong> <em>Handbook of Geospatial Artificial Intelligence</em>. CRC Press. <a href="https://doi.org/10.1201/9781003308423">doi:10.1201/9781003308423</a>. Le manuel le plus complet : fondements, méthodes, applications.</li>
+<li><strong>Burke, M., Driscoll, A., Lobell, D. B. et Ermon, S. (2021).</strong> Using satellite imagery to understand and promote sustainable development. <em>Science</em>, 371(6535), eabe8628. <a href="https://doi.org/10.1126/science.abe8628">doi:10.1126/science.abe8628</a>. Revue des usages pour les objectifs de développement durable ; la rareté de la vérité terrain comme principal verrou.</li>
+<li><strong>Reichstein, M. et al.&nbsp;(2019).</strong> Deep learning and process understanding for data-driven Earth system science. <em>Nature</em>, 566, 195-204. <a href="https://doi.org/10.1038/s41586-019-0912-1">doi:10.1038/s41586-019-0912-1</a>. Pour des modèles hybrides, physiques et appris.</li>
+</ul>
+<p><strong>Les données du cours</strong></p>
+<ul>
+<li><strong>Stevens, F. R., Gaughan, A. E., Linard, C. et Tatem, A. J. (2015).</strong> Disaggregating census data for population mapping using random forests with remotely-sensed and ancillary data. <em>PLoS ONE</em>, 10(2), e0107042. <a href="https://doi.org/10.1371/journal.pone.0107042">doi:10.1371/journal.pone.0107042</a>. Accès libre. La méthode de WorldPop.</li>
+<li><strong>Bhatt, S. et al.&nbsp;(2015).</strong> The effect of malaria control on <em>Plasmodium falciparum</em> in Africa between 2000 and
+<ol start="2015" type="1">
+<li><em>Nature</em>, 526, 207-211. <a href="https://doi.org/10.1038/nature15535">doi:10.1038/nature15535</a>. Le modèle géostatistique du Malaria Atlas Project ; les effets attribués aux interventions y sont estimés par modèle.</li>
+</ol></li>
+<li><strong>Weiss, D. J. et al.&nbsp;(2020).</strong> Global maps of travel time to healthcare facilities. <em>Nature Medicine</em>, 26, 1835-1838. Les temps d’accès du cours, calculés sur une surface de friction.</li>
+</ul>
+<p><strong>Développement et niveau de vie</strong></p>
+<ul>
+<li><strong>Jean, N. et al.&nbsp;(2016).</strong> Combining satellite imagery and machine learning to predict poverty. <em>Science</em>, 353(6301), 790-794. <a href="https://doi.org/10.1126/science.aaf7894">doi:10.1126/science.aaf7894</a>.</li>
+<li><strong>Yeh, C. et al.&nbsp;(2020).</strong> Using publicly available satellite imagery and deep learning to understand economic well-being in Africa. <em>Nature Communications</em>, 11, 2583. <a href="https://doi.org/10.1038/s41467-020-16185-w">doi:10.1038/s41467-020-16185-w</a>. Accès libre.</li>
+<li><strong>Chi, G., Fang, H., Chatterjee, S. et Blumenstock, J. E. (2022).</strong> Microestimates of wealth for all low- and middle-income countries. <em>PNAS</em>, 119(3), e2113658119. <a href="https://doi.org/10.1073/pnas.2113658119">doi:10.1073/pnas.2113658119</a>. Accès libre.</li>
+<li><strong>Pokhriyal, N. et Jacques, D. C. (2017).</strong> Combining disparate data sources for improved poverty prediction and mapping. <em>PNAS</em>, 114(46), E9783-E9792. <a href="https://doi.org/10.1073/pnas.1700319114">doi:10.1073/pnas.1700319114</a>. Accès libre. Le cas du Sénégal.</li>
+<li><strong>Aiken, E., Bellue, S., Karlan, D., Udry, C. et Blumenstock, J. E. (2022).</strong> Machine learning and phone data can improve targeting of humanitarian aid. <em>Nature</em>, 603, 864-870. <a href="https://doi.org/10.1038/s41586-022-04484-9">doi:10.1038/s41586-022-04484-9</a>. Accès libre.</li>
+<li><strong>Rolf, E. et al.&nbsp;(2021).</strong> A generalizable and accessible approach to machine learning with global satellite imagery. <em>Nature Communications</em>, 12, 4392. <a href="https://doi.org/10.1038/s41467-021-24638-z">doi:10.1038/s41467-021-24638-z</a>. Accès libre. MOSAIKS.</li>
+</ul>
+<p><strong>Modèles de fondation, plongements, langage</strong></p>
+<ul>
+<li><strong>Mai, G. et al.&nbsp;(2024).</strong> On the opportunities and challenges of foundation models for GeoAI (vision paper). <em>ACM Transactions on Spatial Algorithms and Systems</em>, 10(2), article 11. <a href="https://doi.org/10.1145/3653070">doi:10.1145/3653070</a>. Version libre : arXiv:2304.06798.</li>
+<li><strong>Jakubik, J. et al.&nbsp;(2023).</strong> Foundation models for generalist geospatial artificial intelligence. <a href="https://arxiv.org/abs/2310.18660">arXiv:2310.18660</a>. Prépublication (Prithvi).</li>
+<li><strong>Klemmer, K., Rolf, E., Robinson, C., Mackey, L. et Rußwurm, M. (2025).</strong> SatCLIP: global, general-purpose location embeddings with satellite imagery. <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, 39(4), 4347-4355. <a href="https://doi.org/10.1609/aaai.v39i4.32457">doi:10.1609/aaai.v39i4.32457</a>.</li>
+<li><strong>Brown, C. F. et al.&nbsp;(2025).</strong> AlphaEarth Foundations: an embedding field model for accurate and efficient global mapping from sparse label data. <a href="https://arxiv.org/abs/2507.22291">arXiv:2507.22291</a>. Prépublication.</li>
+<li><strong>Rolf, E., Klemmer, K., Robinson, C. et Kerner, H. (2024).</strong> Position: mission critical – satellite data is a distinct modality in machine learning. <em>ICML 2024</em>, PMLR 235, 42691-42706. <a href="https://proceedings.mlr.press/v235/rolf24a.html" class="uri">https://proceedings.mlr.press/v235/rolf24a.html</a>.</li>
+<li><strong>Manvi, R. et al.&nbsp;(2024).</strong> GeoLLM: extracting geospatial knowledge from large language models. <em>ICLR 2024</em>. <a href="https://arxiv.org/abs/2310.06213">arXiv:2310.06213</a>.</li>
+</ul>
+<p><strong>Images : segmentation et détection</strong></p>
+<ul>
+<li><strong>Kirillov, A. et al.&nbsp;(2023).</strong> Segment Anything. <em>ICCV 2023</em>. <a href="https://doi.org/10.1109/ICCV51070.2023.00371">doi:10.1109/ICCV51070.2023.00371</a>.</li>
+<li><strong>Wu, Q. et Osco, L. P. (2023).</strong> samgeo: a Python package for segmenting geospatial data with the Segment Anything Model (SAM). <em>Journal of Open Source Software</em>, 8(89), 5663. <a href="https://doi.org/10.21105/joss.05663">doi:10.21105/joss.05663</a>.</li>
+<li><strong>Sirko, W. et al.&nbsp;(2021).</strong> Continental-scale building detection from high resolution satellite imagery. <a href="https://arxiv.org/abs/2107.12283">arXiv:2107.12283</a>. Prépublication (Google Open Buildings).</li>
+<li><strong>Stewart, A. J. et al.&nbsp;(2022).</strong> TorchGeo: deep learning with geospatial data. <em>SIGSPATIAL ’22</em>, 1-12. <a href="https://doi.org/10.1145/3557915.3560953">doi:10.1145/3557915.3560953</a>. Version libre : arXiv:2111.08872.</li>
+</ul>
+<p><strong>Afrique de l’Ouest</strong></p>
+<ul>
+<li><strong>Grippa, T. et al.&nbsp;(2018).</strong> Mapping urban land use at street block level using OpenStreetMap, remote sensing data, and spatial metrics. <em>ISPRS International Journal of Geo-Information</em>, 7(7), 246. <a href="https://doi.org/10.3390/ijgi7070246">doi:10.3390/ijgi7070246</a>. Accès libre. Dakar et Ouagadougou.</li>
+<li><strong>Lambert, M.-J., Traoré, P. C. S., Blaes, X., Baret, P. et Defourny, P. (2018).</strong> Estimating smallholder crops production at village level from Sentinel-2 time series in Mali’s cotton belt. <em>Remote Sensing of Environment</em>, 216, 647-657. <a href="https://doi.org/10.1016/j.rse.2018.06.036">doi:10.1016/j.rse.2018.06.036</a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch6.html" class="pagination-link" aria-label="IA spatiale : l'apprentissage automatique face à la dépendance spatiale">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IA spatiale : l’apprentissage automatique face à la dépendance spatiale</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./td.html" class="pagination-link" aria-label="Travaux dirigés">
+        <span class="nav-page-text">Travaux dirigés</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Statistique exploratoire spatiale · ENSAE Pierre Ndiaye · ISEP3</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>CC BY-NC-SA 4.0 · Aboubacar HEMA</p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

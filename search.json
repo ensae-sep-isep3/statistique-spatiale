@@ -14,7 +14,7 @@
     "href": "index.html#les-chapitres",
     "title": "Statistique exploratoire spatiale",
     "section": "Les chapitres",
-    "text": "Les chapitres\n\nChapitre 1 · 4 hL'espace dans l'analyse économiqueTD 1 · TP1\nChapitre 2 · 6 hTechniques exploratoires spatialesTD 2 · TP2, TP3\nChapitre 3 · 4 hCartographie et données géographiquesTD 3 · TP4\nChapitre 4 · 8 hMatrice de voisinage WTD 4 · TP5\nChapitre 5 · 8 hAutocorrélation spatialeTD 5 · TP6, TP7, TP8, TP9\nPratiquerExplorer les données sur une carte interactiveTravaux pratiques · Galerie",
+    "text": "Les chapitres\n\nChapitre 1 · 4 hL'espace dans l'analyse économiqueTD 1 · TP1\nChapitre 2 · 6 hTechniques exploratoires spatialesTD 2 · TP2, TP3\nChapitre 3 · 4 hCartographie et données géographiquesTD 3 · TP4\nChapitre 4 · 8 hMatrice de voisinage WTD 4 · TP5\nChapitre 5 · 8 hAutocorrélation spatialeTD 5 · TP6, TP7, TP8, TP9\nChapitre 6 · aller plus loinIA spatiale : apprentissage et dépendanceHors programme · ressources commentées\nChapitre 7 · aller plus loinGeoAI : l'IA et l'observation de la TerreHors programme · ressources commentées\nPratiquerExplorer les données sur une carte interactiveTravaux pratiques · Galerie",
     "crumbs": [
       "Accueil"
     ]
@@ -642,6 +642,281 @@
     "crumbs": [
       "Le cours",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Autocorrélation spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html",
+    "href": "ch6.html",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "",
+    "text": "6.1 Qu’est-ce que l’IA spatiale ?\nObjectifs du chapitre. À la fin du chapitre, vous savez :\nLien avec le cours. On réutilise la contiguïté reine (chapitre 4), l’indice de Moran et son test par permutations (chapitre 5), sur les 125 arrondissements du Sénégal.\nOn appelle ici IA spatiale l’ensemble des méthodes d’apprentissage automatique (forêts aléatoires, boosting, réseaux de neurones) appliquées à des observations repérées dans l’espace, et adaptées à ce repérage. La littérature parle d’IA « spatialement explicite » (Janowicz et al., 2020) : un modèle l’est s’il tient compte d’au moins une des propriétés qui distinguent les données spatiales des données indépendantes (Nikparvar et Thill, 2021) :\nUn algorithme d’apprentissage générique ignore ces trois propriétés : il traite chaque ligne du tableau comme un tirage indépendant. Rien ne l’empêche de bien prédire ; mais l’évaluation de sa qualité, l’interprétation de ses résultats et sa capacité à prédire ailleurs en dépendent directement. C’est ce que montre l’exemple fil rouge.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#quest-ce-que-lia-spatiale",
+    "href": "ch6.html#quest-ce-que-lia-spatiale",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "",
+    "text": "la dépendance spatiale : des unités proches se ressemblent (chapitre 5) ; les observations ne sont pas indépendantes, ce qui fausse l’évaluation et l’inférence ;\nl’hétérogénéité spatiale : la relation entre \\(y\\) et \\(x\\) change d’un lieu à l’autre (chapitre 1) ;\nl’échelle et le découpage : les résultats dépendent du maillage (problème des unités spatiales modifiables, chapitre 1).",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#exemple-fil-rouge-prédire-une-prévalence-par-arrondissement",
+    "href": "ch6.html#exemple-fil-rouge-prédire-une-prévalence-par-arrondissement",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.2 Exemple fil rouge : prédire une prévalence par arrondissement",
+    "text": "6.2 Exemple fil rouge : prédire une prévalence par arrondissement\nOn cherche à prédire la prévalence du paludisme 2022 (pfpr_2022, en %) de chaque arrondissement à partir de quatre covariables : la pluie normale, le logarithme de la densité de population, le temps d’accès aux soins à pied et en véhicule. On compare trois modèles : une régression linéaire, une forêt aléatoire (500 arbres, au moins 3 observations par feuille) et la même forêt à laquelle on ajoute les coordonnées du centroïde.\n\n\n\n\n\n\nAvertissementPiège : on prédit la sortie d’un modèle\n\n\n\nLa « prévalence » du Malaria Atlas Project est elle-même estimée par un modèle géostatistique bayésien, nourri d’enquêtes et de covariables environnementales (Bhatt et al., 2015). Prédire cette estimation avec des covariables proches revient en partie à réapprendre le modèle du MAP. L’exemple sert à comparer des méthodes d’évaluation ; ses chiffres ne disent rien des déterminants réels du paludisme au Sénégal.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#évaluer-un-modèle-validation-croisée-aléatoire-ou-spatiale",
+    "href": "ch6.html#évaluer-un-modèle-validation-croisée-aléatoire-ou-spatiale",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.3 Évaluer un modèle : validation croisée aléatoire ou spatiale",
+    "text": "6.3 Évaluer un modèle : validation croisée aléatoire ou spatiale\n\nLe principe\nLa validation croisée estime l’erreur de prédiction sur des données non vues : on partage l’échantillon en \\(K\\) plis, on apprend sur \\(K-1\\) plis et on prédit le pli restant, à tour de rôle. Dans la version aléatoire, les plis sont tirés au hasard. Dans une version spatiale (par blocs), chaque pli est un bloc d’un seul tenant : ici, une région entière (14 plis). La figure 6.1 montre les deux découpages.\n\n\n\n\n\n\n\n\nFigure 6.1: Deux découpages des 125 arrondissements en plis de validation croisée. Gauche : 5 plis tirés au hasard, mêlés dans l’espace. Droite : chaque région forme un pli (validation spatiale par blocs).\n\n\n\n\n\nPourquoi la différence compte-t-elle ? Avec des plis aléatoires, presque chaque arrondissement à prédire a un voisin immédiat dans l’échantillon d’apprentissage : la distance médiane au plus proche arrondissement d’apprentissage vaut 25 km. Avec des plis par région, elle passe à 42 km. Comme la variable est fortement autocorrélée (\\(I =\\) 0,76, reine, \\(p\\) &lt; 0,001), un modèle qui « se souvient » des valeurs voisines paraît excellent sous validation aléatoire, sans avoir rien appris qui se transpose à une zone nouvelle.\n\n\nLe résultat\n\n\n\n\n\n\n\n\nFigure 6.2: R² hors échantillon des trois modèles selon le schéma de validation croisée (prévalence modélisée du paludisme 2022, 125 arrondissements). Validation aléatoire : moyenne de 10 répétitions de 5 plis.\n\n\n\n\n\n\n\n\n\nTableau 6.1: Erreur hors échantillon selon le modèle et le schéma de validation (RMSE en points de prévalence).\n\n\n\n\n\n\n\n\n\n\n\n\n\nModèle\nRMSE aléatoire\nR² aléatoire\nRMSE par région\nR² par région\n\n\n\n\nRégression linéaire\n0,86\n0,17\n1,02\n−0,18\n\n\nForêt aléatoire\n0,63\n0,55\n0,84\n0,20\n\n\nForêt aléatoire + coordonnées\n0,54\n0,67\n0,73\n0,39\n\n\n\n\n\n\n\n\nTrois constats (tableau 6.1) :\n\nTous les modèles paraissent meilleurs sous validation aléatoire. La forêt avec coordonnées passe d’un R² de 0,67 (aléatoire) à 0,39 (par région).\nLa régression linéaire a un R² négatif par région (−0,18) : sur une région qu’il n’a pas vue, ses prédictions sont en moyenne plus éloignées des valeurs observées qu’une constante égale à la moyenne nationale. Le R² hors échantillon n’est pas borné à \\([0, 1]\\).\nLe classement des modèles est le même ici sous les deux schémas, mais l’écart entre eux est surestimé par la validation aléatoire. Sur d’autres données, le classement lui-même peut s’inverser (Ploton et al., 2020).\n\n\n\n\n\n\n\nNoteUn débat ouvert\n\n\n\nLa validation spatiale n’est pas la réponse universelle. Roberts et al. (2017) et Ploton et al. (2020) montrent que la validation aléatoire est optimiste quand on prédit loin des données d’apprentissage. Wadoux et al. (2021) répondent que la validation spatiale peut être pessimiste quand les cartes sont utilisées là où les données sont denses, et que seul un échantillon probabiliste de validation estime sans biais la précision d’une carte. La bonne question est donc : où le modèle sera-t-il utilisé ? Prédire un arrondissement entouré de données connues (interpolation) ou une région entière sans données (extrapolation) n’appelle pas la même validation. Meyer et Pebesma (2021) proposent de délimiter l’aire d’applicabilité d’un modèle : la zone de l’espace des covariables où l’erreur estimée par validation reste valable.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#les-résidus-dun-modèle-dia-restent-spatiaux",
+    "href": "ch6.html#les-résidus-dun-modèle-dia-restent-spatiaux",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.4 Les résidus d’un modèle d’IA restent spatiaux",
+    "text": "6.4 Les résidus d’un modèle d’IA restent spatiaux\nLe chapitre 5 testait l’autocorrélation des résidus d’une régression. Le même réflexe s’applique à un modèle d’apprentissage, sur les résidus hors échantillon. Avec la validation par région, l’indice de Moran des résidus vaut 0,73 pour la régression linéaire, 0,60 pour la forêt et 0,58 pour la forêt avec coordonnées (9 999 permutations, \\(p\\) &lt; 0,001 dans les trois cas). La figure 6.3 montre pourquoi : les erreurs sont groupées par région.\n\n\n\n\n\n\n\n\nFigure 6.3: Résidus hors échantillon (observé − prédit) de la forêt aléatoire avec coordonnées, validation par région. Traits noirs : limites des régions. Les erreurs de même signe se regroupent.\n\n\n\n\n\nDeux conséquences. D’abord, une forêt aléatoire ne « capture » pas automatiquement la dépendance spatiale : il reste une structure que le modèle n’explique pas. Ensuite, les intervalles de prédiction et les tests qui supposent des erreurs indépendantes sont trop optimistes. Saha et al. (2023) proposent une forêt aléatoire pour données spatialement dépendantes (RF-GLS), qui modélise explicitement des erreurs corrélées par un processus gaussien.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#introduire-lespace-dans-un-modèle",
+    "href": "ch6.html#introduire-lespace-dans-un-modèle",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.5 Introduire l’espace dans un modèle",
+    "text": "6.5 Introduire l’espace dans un modèle\n\nLes coordonnées comme variables\nLa solution la plus simple ajoute la longitude et la latitude (ou les coordonnées projetées) aux covariables. Elle améliore souvent la prédiction, ici de 0,20 à 0,39 de R² par région. Mais l’importance par permutation (figure 6.4) révèle que le modèle s’appuie alors d’abord sur la position : les coordonnées \\(x\\) et \\(y\\) sont les deux variables les plus importantes, devant la pluie.\n\n\n\n\n\n\n\n\nFigure 6.4: Importance par permutation des variables de la forêt aléatoire avec coordonnées (baisse moyenne du R², 30 permutations, sur l’échantillon d’apprentissage). En rouge, les coordonnées.\n\n\n\n\n\n\n\n\n\n\n\nAvertissementPiège : la position n’est pas une explication\n\n\n\nUne forte importance des coordonnées dit que la valeur dépend du lieu, pas pourquoi. Elle signale des variables explicatives manquantes, structurées dans l’espace. Le modèle apprend une carte, pas un mécanisme : il ne se transpose pas à un autre pays. De plus, l’importance par permutation calculée sur l’échantillon d’apprentissage est optimiste, et elle se répartit mal entre variables corrélées (ici, la pluie varie du nord au sud comme \\(y\\)).\n\n\n\n\nVariables spatialement décalées et distances\nOn peut ajouter la moyenne des voisins de chaque covariable, \\(WX\\) (chapitre 4), ou même de la cible observée chez les voisins quand elle est connue. Hengl et al. (2018) ajoutent, pour la prédiction en des points, les distances à chaque point d’observation : la forêt aléatoire (« RFsp ») retrouve alors une partie de ce que fait le krigeage.\n\n\nModèles locaux\nPour l’hétérogénéité, les forêts aléatoires géographiques (Georganos et al., 2021) estiment une forêt par voisinage, comme la régression géographiquement pondérée estime une régression par voisinage. Leur étude de cas porte sur la densité de population de Dakar à partir d’images à très haute résolution.\n\n\nRéseaux de neurones sur graphes : \\(W\\) comme architecture\nUn réseau de neurones sur graphe traite les unités spatiales comme les nœuds d’un graphe dont les arêtes sont les relations de voisinage. Une couche de convolution sur graphe (Kipf et Welling, 2017) s’écrit\n\\[\nH^{(l+1)} = \\sigma\\!\\left(\\tilde D^{-1/2} \\tilde A \\, \\tilde D^{-1/2} \\, H^{(l)} \\, \\Theta^{(l)}\\right),\n\\qquad \\tilde A = A + I_n ,\n\\tag{6.1}\\]\noù \\(A\\) est la matrice d’adjacence (la contiguïté binaire du chapitre 4), \\(\\tilde D\\) la matrice diagonale des degrés de \\(\\tilde A\\), \\(H^{(l)}\\) les variables de la couche \\(l\\) et \\(\\Theta^{(l)}\\) des poids appris. Si l’on remplace la normalisation symétrique par une standardisation en ligne, \\(\\tilde D^{-1} \\tilde A\\), le produit \\(\\tilde D^{-1} \\tilde A \\, H\\) est exactement la moyenne de chaque unité et de ses voisins : une variable spatialement décalée, au sens du chapitre 4, où l’unité compte parmi ses propres voisins. Une couche de réseau sur graphe est donc une suite de décalages spatiaux \\(WX\\) suivis d’une combinaison linéaire et d’une non-linéarité. Le choix de \\(W\\), discuté au chapitre 4, devient un choix d’architecture. Klemmer et al. (2023) vont plus loin : leur modèle PE-GNN apprend un encodage des coordonnées et prédit l’indice de Moran local comme tâche auxiliaire.\n\n\nEncodages de position\nPlutôt que les coordonnées brutes, on peut les transformer en un vecteur de sinus et cosinus à plusieurs échelles (Space2Vec, Mai et al., 2020), ou apprendre un plongement (embedding) de chaque lieu à partir d’images satellitaires (SatCLIP, chapitre suivant). Ces encodages permettent au réseau de représenter des variations fines comme des tendances régionales.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#apprentissage-non-supervisé-la-régionalisation",
+    "href": "ch6.html#apprentissage-non-supervisé-la-régionalisation",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.6 Apprentissage non supervisé : la régionalisation",
+    "text": "6.6 Apprentissage non supervisé : la régionalisation\nLa classification non supervisée regroupe des unités qui se ressemblent. Sans contrainte, un k-means sur les 5 variables standardisées (les covariables et la prévalence) forme 6 classes dispersées en 13 blocs d’un seul tenant. Une régionalisation impose que chaque classe soit d’un seul tenant : la classification ascendante de Ward contrainte par la contiguïté reine ne fusionne que des groupes voisins. Elle donne 6 blocs pour 6 classes (figure 6.5).\n\n\n\n\n\n\n\n\nFigure 6.5: Six classes d’arrondissements sur les mêmes variables standardisées. Gauche : k-means sans contrainte. Droite : classification de Ward contrainte par la contiguïté reine (régionalisation).\n\n\n\n\n\nLa contrainte a un coût : la part de l’inertie expliquée par les classes passe de 74 % (k-means) à 67 % (Ward contraint). En contrepartie, les classes forment des zones qu’un service peut gérer d’un seul tenant. Le choix entre les deux dépend de l’usage, pas de la statistique seule.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#mise-en-œuvre-en-r-et-en-python",
+    "href": "ch6.html#mise-en-œuvre-en-r-et-en-python",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.7 Mise en œuvre en R et en Python",
+    "text": "6.7 Mise en œuvre en R et en Python\nLa validation croisée par région se code en quelques lignes avec scikit-learn : un GroupKFold dont les groupes sont les régions.\n\nfrom sklearn.ensemble import RandomForestRegressor\nfrom sklearn.model_selection import GroupKFold, KFold, cross_val_score\n\narr = c67.donnees()                       # 125 arrondissements, avec x_km, y_km, log_densite\nX = arr[[\"pluie_normale_mm\", \"log_densite\", \"acces_pied_min\", \"acces_motorise_min\"]]\ny = arr[\"pfpr_2022\"]\nrf = RandomForestRegressor(n_estimators=500, min_samples_leaf=3, random_state=20270101)\n\nalea = cross_val_score(rf, X, y, cv=KFold(5, shuffle=True, random_state=1), scoring=\"r2\")\nregion = cross_val_score(rf, X, y, cv=GroupKFold(n_splits=14), groups=arr[\"region\"], scoring=\"r2\")\nprint(f\"R² moyen par pli : aléatoire {alea.mean():.2f}, par région {region.mean():.2f}\")\n\nR² moyen par pli : aléatoire 0.56, par région -4.77\n\n\nLe R² moyen par pli diffère du R² calculé sur l’ensemble des prédictions hors échantillon (tableau 6.1) : avec des plis par région, chaque pli a sa propre moyenne et le R² d’un pli peut être très négatif. Les deux calculs racontent la même histoire.\n\n\n\n\n\n\n\n\nTâche\nR\nPython\n\n\n\n\nValidation croisée par blocs\nspatialsample::spatial_block_cv(), CAST::CreateSpacetimeFolds()\nsklearn.model_selection.GroupKFold\n\n\nAire d’applicabilité\nCAST::aoa()\n(à coder : distance dans l’espace des covariables)\n\n\nForêt aléatoire, importance\nranger, vip\nRandomForestRegressor, permutation_importance\n\n\nRésidus : indice de Moran\nspdep::moran.mc()\nesda.Moran\n\n\nRégionalisation\nrgeoda::skater(), rgeoda::redcap()\nAgglomerativeClustering(connectivity=w.sparse) ; spopt\n\n\nRéseaux sur graphes\ntorch (R)\nPyTorch Geometric (Fey et Lenssen, 2019)",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#à-retenir",
+    "href": "ch6.html#à-retenir",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.8 À retenir",
+    "text": "6.8 À retenir\n\nUn modèle d’apprentissage appliqué à des données spatiales reste soumis à la dépendance spatiale : il faut l’évaluer, tester ses résidus et savoir où il est valable.\nLa validation croisée aléatoire est optimiste dès que l’on prédit loin des données d’apprentissage ; la validation par blocs l’est moins, mais peut être pessimiste. Le schéma de validation doit imiter l’usage.\nAjouter les coordonnées améliore la prédiction sur place mais n’explique rien et ne se transpose pas.\nLa matrice \\(W\\) du chapitre 4 réapparaît partout : variables décalées, régionalisation, réseaux sur graphes.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#sec-c6-quiz",
+    "href": "ch6.html#sec-c6-quiz",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.9 Testez-vous",
+    "text": "6.9 Testez-vous\n\nPourquoi la validation croisée aléatoire est-elle optimiste sur des données autocorrélées ? Reliez votre réponse à la distance au plus proche point d’apprentissage.\nVrai ou faux ? Un R² hors échantillon est toujours compris entre 0 et 1.\nUn modèle a un R² de 0,9 en validation aléatoire et de 0,2 en validation par région. On veut l’utiliser pour combler quelques arrondissements manquants, dispersés dans un pays bien couvert. Quel chiffre est le plus pertinent ? Et pour prédire un pays voisin sans données ?\nMontrer qu’avec \\(\\tilde A = A + I_n\\) et \\(\\tilde D\\) la matrice des degrés de \\(\\tilde A\\), la \\(i\\)-ième ligne de \\(\\tilde D^{-1}\\tilde A \\, x\\) est la moyenne de \\(x\\) sur \\(i\\) et ses voisins.\nAprès une forêt aléatoire, l’indice de Moran des résidus hors échantillon vaut 0,55 avec \\(p &lt; 0{,}001\\). Citez deux conséquences pratiques et deux remèdes.\nLes coordonnées sont les variables les plus importantes d’un modèle. Qu’en concluez-vous, et que n’en concluez-vous pas ?\nPourquoi une régionalisation explique-t-elle toujours une part de l’inertie inférieure ou égale à celle d’une classification optimale sans contrainte avec le même nombre de classes ?",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#sec-c6-rep",
+    "href": "ch6.html#sec-c6-rep",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.10 Réponses",
+    "text": "6.10 Réponses\n\nLes voisins d’une unité de test, très semblables à elle, sont presque tous dans l’échantillon d’apprentissage : le modèle « interpole » sur de courtes distances (ici 25 km en médiane). En usage réel loin des données, cette information n’existe pas.\nFaux : \\(R^2 = 1 - \\sum (y_i - \\hat y_i)^2 / \\sum (y_i - \\bar y)^2\\) est négatif dès que les prédictions font pire que la moyenne ; voir la régression linéaire validée par région.\nPour combler des trous dispersés dans une zone couverte, la validation aléatoire (ou par petits blocs) imite l’usage ; pour un pays voisin, la validation par région, voire par pays, est plus honnête, et 0,2 indique un modèle peu transposable.\n\\((\\tilde A x)_i = x_i + \\sum_{j \\in V(i)} x_j\\) et \\(\\tilde D_{ii} = 1 + c_i\\), d’où \\((\\tilde D^{-1}\\tilde A x)_i = (x_i + \\sum_{j \\in V(i)} x_j)/(1 + c_i)\\).\nConséquences : erreurs de même signe groupées (biais local), intervalles de prédiction trop étroits. Remèdes : ajouter des covariables spatialement structurées ou des variables décalées ; modéliser l’erreur (krigeage des résidus, RF-GLS).\nLa valeur dépend du lieu, donc des facteurs spatialement structurés manquent ; on n’en conclut ni un effet « causal » de la position, ni la validité du modèle ailleurs.\nToute partition contrainte est une partition admissible du problème sans contrainte ; l’optimum sans contrainte est donc au moins aussi bon (k-means n’atteint pas toujours cet optimum, mais il le vise).",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch6.html#sec-c6-biblio",
+    "href": "ch6.html#sec-c6-biblio",
+    "title": "6  IA spatiale : l’apprentissage automatique face à la dépendance spatiale",
+    "section": "6.11 Bibliographie commentée",
+    "text": "6.11 Bibliographie commentée\nPour commencer\n\nNikparvar, B. et Thill, J.-C. (2021). Machine learning of spatial data. ISPRS International Journal of Geo-Information, 10(9), 600. doi:10.3390/ijgi10090600. Accès libre. Panorama clair des façons de traiter autocorrélation, hétérogénéité et échelle en apprentissage automatique.\nPebesma, E. et Bivand, R. (2023). Spatial Data Science: With Applications in R. CRC Press. Version en ligne gratuite : https://r-spatial.org/book/. La référence R du domaine, par les auteurs de sf et spdep.\n\nÉvaluer un modèle spatial\n\nRoberts, D. R. et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. Ecography, 40(8), 913-929. doi:10.1111/ecog.02881. Pourquoi et comment construire des plis par blocs.\nPloton, P. et al. (2020). Spatial validation reveals poor predictive performance of large-scale ecological mapping models. Nature Communications, 11, 4540. doi:10.1038/s41467-020-18321-y. Accès libre. Un cas d’école : la validation aléatoire masque l’échec d’une carte de biomasse.\nWadoux, A. M. J.-C., Heuvelink, G. B. M., de Bruin, S. et Brus, D. J. (2021). Spatial cross-validation is not the right way to evaluate map accuracy. Ecological Modelling, 457, 109692. doi:10.1016/j.ecolmodel.2021.109692. Le contrepoint : pour évaluer une carte, un échantillon probabiliste.\nMeyer, H. et Pebesma, E. (2021). Predicting into unknown space? Estimating the area of applicability of spatial prediction models. Methods in Ecology and Evolution, 12(9), 1620-1633. doi:10.1111/2041-210X.13650. Accès libre. L’aire d’applicabilité, implémentée dans le paquet R CAST.\n\nIntroduire l’espace dans les modèles\n\nHengl, T. et al. (2018). Random forest as a generic framework for predictive modeling of spatial and spatio-temporal variables. PeerJ, 6, e5518. doi:10.7717/peerj.5518. Accès libre. Forêts aléatoires et distances aux observations comme alternative au krigeage.\nGeorganos, S. et al. (2021). Geographical random forests. Geocarto International, 36(2), 121-136. doi:10.1080/10106049.2019.1595177. Forêts locales ; cas de la densité de population à Dakar.\nSaha, A., Basu, S. et Datta, A. (2023). Random forests for spatially dependent data. Journal of the American Statistical Association, 118(541), 665-683. doi:10.1080/01621459.2021.1950003. Version libre : arXiv:2007.15421. Le point de vue du statisticien : une forêt aléatoire avec erreurs corrélées (RF-GLS).\nLi, Z. (2022). Extracting spatial effects from machine learning model using local interpretation method: an example of SHAP and XGBoost. Computers, Environment and Urban Systems, 96, 101845. doi:10.1016/j.compenvurbsys.2022.101845. Accès libre. Lire des effets locaux avec les valeurs SHAP, comparés à la régression géographiquement pondérée.\n\nRéseaux de neurones et encodages de position\n\nKipf, T. N. et Welling, M. (2017). Semi-supervised classification with graph convolutional networks. ICLR 2017. arXiv:1609.02907. L’article fondateur de la convolution sur graphe (équation 6.1).\nKlemmer, K., Safir, N. S. et Neill, D. B. (2023). Positional encoder graph neural networks for geographic data. AISTATS 2023, PMLR 206, 1379-1389. https://proceedings.mlr.press/v206/klemmer23a.html. Un réseau sur graphe qui apprend la position et l’autocorrélation locale.\nMai, G., Janowicz, K., Yan, B., Zhu, R., Cai, L. et Lao, N. (2020). Multi-scale representation learning for spatial feature distributions using grid cells. ICLR 2020. arXiv:2003.00824. Space2Vec, encodage multi-échelle des coordonnées.\nFey, M. et Lenssen, J. E. (2019). Fast graph representation learning with PyTorch Geometric. ICLR 2019 Workshop RLGM. arXiv:1903.02428. La bibliothèque Python de référence.\nLiu, P. et Biljecki, F. (2022). A review of spatially-explicit GeoAI applications in Urban Geography. International Journal of Applied Earth Observation and Geoinformation, 112, 102936. doi:10.1016/j.jag.2022.102936. Accès libre. Revue des applications urbaines.\n\nLogiciels : CAST (https://hannameyer.github.io/CAST/) et spatialsample (https://spatialsample.tidymodels.org/) en R ; scikit-learn (GroupKFold) et PyTorch Geometric (https://github.com/pyg-team/pytorch_geometric) en Python.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>IA spatiale : l'apprentissage automatique face à la dépendance spatiale</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html",
+    "href": "ch7.html",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "",
+    "text": "7.1 Qu’est-ce que la GeoAI ?\nObjectifs du chapitre. À la fin du chapitre, vous savez :\nJanowicz et al. (2020) définissent la GeoAI comme l’ensemble des techniques d’intelligence artificielle spatialement explicites appliquées à la découverte de connaissances géographiques. Le terme recouvre en pratique trois familles d’usages :\nL’IA spatiale du chapitre 6 insiste sur la méthode (comment tenir compte de la dépendance) ; la GeoAI insiste sur les données et les applications. Les deux se recouvrent largement. Reichstein et al. (2019) ajoutent un point utile au statisticien : les meilleurs modèles des sciences de la Terre sont souvent hybrides, mêlant apprentissage et connaissance des processus physiques.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#quest-ce-que-la-geoai",
+    "href": "ch7.html#quest-ce-que-la-geoai",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "",
+    "text": "l’observation de la Terre : extraire de l’information des images satellitaires ou aériennes (occupation du sol, bâtiments, cultures, inondations) ;\nla cartographie d’indicateurs socio-économiques : prédire la population, la richesse ou l’accès aux services là où il n’existe pas d’enquête, en combinant images, téléphonie et données ouvertes ;\nle raisonnement géographique : géocodage, analyse de textes qui citent des lieux, modèles de langage interrogés sur des questions géographiques.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#vous-utilisez-déjà-de-la-geoai",
+    "href": "ch7.html#vous-utilisez-déjà-de-la-geoai",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.2 Vous utilisez déjà de la GeoAI",
+    "text": "7.2 Vous utilisez déjà de la GeoAI\nTrois des quatre sources de données du cours sont des produits de modèles : les temps d’accès aux soins (Weiss et al., 2020) sont calculés sur une surface de friction, et deux autres relèvent de l’apprentissage statistique :\n\nWorldPop (population 2020) répartit les effectifs des recensements sur une grille d’environ 100 m avec une forêt aléatoire qui apprend la densité à partir d’images satellitaires et de covariables (bâti, routes, occupation du sol) ; elle repose sur la méthode de Stevens et al. (2015). La figure 7.1 montre le résultat.\nLa prévalence du paludisme du Malaria Atlas Project vient d’un modèle géostatistique bayésien spatio-temporel ajusté sur des enquêtes de prévalence et des covariables environnementales (Bhatt et al., 2015).\n\n\n\n\n\n\n\n\n\nFigure 7.1: Population 2020 selon WorldPop (version contrainte, ajustée aux Nations unies), échelle logarithmique. Gauche : Sénégal, cellules agrégées par blocs de 8 × 8 (environ 750 m). Droite : région de Dakar, cellules d’origine (environ 100 m). Ce sont des estimations d’un modèle, pas des comptages.\n\n\n\n\n\n\n\n\n\n\n\nAvertissementPiège : une carte fine n’est pas une mesure fine\n\n\n\nUne grille à 100 m donne une impression de précision. Mais la valeur d’une cellule est une prédiction, dont l’erreur est plus grande là où les covariables sont pauvres ou les recensements anciens. Quand on agrège ces cellules (comme au TP2), on agrège aussi des erreurs qui ne sont pas indépendantes. Les tests d’autocorrélation du chapitre 5 décrivent donc en partie la structure du modèle de production autant que celle du phénomène.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#images-satellitaires-et-apprentissage-profond",
+    "href": "ch7.html#images-satellitaires-et-apprentissage-profond",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.3 Images satellitaires et apprentissage profond",
+    "text": "7.3 Images satellitaires et apprentissage profond\n\nTrois tâches\nUne image satellitaire est un tableau de pixels à plusieurs bandes (bleu, vert, rouge, proche infrarouge…), souvent répété dans le temps (chapitre 3). Les réseaux de neurones convolutifs apprennent des filtres qui détectent textures et formes. On distingue trois tâches :\n\n\n\n\n\n\n\n\nTâche\nSortie\nExemple\n\n\n\n\nClassification d’images\nune étiquette par tuile\n« zone urbaine » ou « zone agricole »\n\n\nSegmentation\nune étiquette par pixel\ncarte d’occupation du sol, contours des champs\n\n\nDétection d’objets\ndes objets localisés\nbâtiments, véhicules, bateaux\n\n\n\nGoogle Open Buildings, par exemple, détecte les emprises des bâtiments sur toute l’Afrique à partir d’images à 50 cm (Sirko et al., 2021, prépublication). Le modèle Segment Anything (Kirillov et al., 2023) segmente des objets à partir d’un simple clic ou d’un cadre ; le paquet Python samgeo l’applique aux images géoréférencées (Wu et Osco, 2023).\n\n\nUne alternative légère : MOSAIKS\nEntraîner un réseau profond coûte cher en données étiquetées et en calcul. Rolf et al. (2021) proposent MOSAIKS : on calcule une fois des caractéristiques aléatoires sur les images, puis chaque nouvelle variable se prédit par une simple régression ridge. Sur de nombreuses tâches, la performance approche celle de l’apprentissage profond pour un coût bien moindre. L’idée est familière au statisticien : une régression pénalisée sur un grand nombre de variables construites.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#mesurer-le-développement-depuis-lespace",
+    "href": "ch7.html#mesurer-le-développement-depuis-lespace",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.4 Mesurer le développement depuis l’espace",
+    "text": "7.4 Mesurer le développement depuis l’espace\nUne série d’articles prédit des indicateurs de niveau de vie à partir d’images :\n\nJean et al. (2016) utilisent l’apprentissage par transfert : un réseau apprend d’abord à prédire les lumières nocturnes à partir des images de jour, puis ses caractéristiques servent à prédire la consommation et les actifs des ménages des enquêtes, dans cinq pays africains.\nYeh et al. (2020) étendent l’approche à environ 20 000 villages de 23 pays africains avec des images publiques (Landsat) ; ils trouvent que les niveaux de richesse sont bien prédits, mais les évolutions dans le temps beaucoup moins bien.\nChi et al. (2022) publient un indice de richesse relative à 2,4 km pour 135 pays à revenu faible et intermédiaire, validé contre les enquêtes démographiques et de santé (EDS/DHS).\nAu Sénégal, Pokhriyal et Jacques (2017) combinent données environnementales et données de téléphonie mobile, avec une régression par processus gaussien, pour prédire un indice de pauvreté multidimensionnelle dans 552 communes.\nAiken et al. (2022) montrent, pour le programme de transferts Novissi au Togo, que le ciblage fondé sur des prédictions de pauvreté (téléphonie et satellite) réduit les erreurs de ciblage par rapport aux options de ciblage géographique disponibles.\n\n\n\n\n\n\n\nImportantLire ces cartes avec l’œil du statisticien\n\n\n\n\nLa vérité terrain est rare et bruitée. Les modèles apprennent sur des grappes d’enquêtes ; or les coordonnées des grappes EDS sont volontairement déplacées (jusqu’à 2 km en ville, 5 km à la campagne, et 10 km pour 1 % des grappes rurales) pour protéger l’anonymat.\nLa validation doit imiter l’usage (chapitre 6) : un modèle validé par plis aléatoires dans des pays couverts peut échouer dans un pays sans enquête récente.\nCe que la carte ne dit pas. Une corrélation élevée entre prédiction et enquête au niveau des villages ne garantit ni la précision pour un ménage, ni la capacité à suivre des changements (Yeh et al., 2020).\nLes choix sont politiques. Utiliser une prédiction pour cibler une aide engage des arbitrages (erreurs d’inclusion et d’exclusion, transparence, consentement à l’usage des données) qui ne relèvent pas de la seule statistique (Burke et al., 2021 ; Aiken et al., 2022).",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#modèles-de-fondation-et-plongements-géospatiaux",
+    "href": "ch7.html#modèles-de-fondation-et-plongements-géospatiaux",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.5 Modèles de fondation et plongements géospatiaux",
+    "text": "7.5 Modèles de fondation et plongements géospatiaux\nUn modèle de fondation est pré-entraîné sur de très grandes masses de données non étiquetées, puis adapté à de nombreuses tâches avec peu d’exemples. En observation de la Terre :\n\nPrithvi (Jakubik et al., 2023, prépublication) est pré-entraîné sur plus d’un téraoctet d’images Landsat-Sentinel-2 harmonisées, puis adapté à la détection d’inondations, de zones brûlées et de cultures.\nSatCLIP (Klemmer et al., 2025) apprend à associer une image Sentinel-2 à ses coordonnées : il produit un plongement de position, un vecteur qui résume « à quoi ressemble ce lieu » et qui améliore la prédiction de la température, de la présence d’espèces ou de la densité de population.\nAlphaEarth Foundations (Brown et al., 2025, prépublication) combine plusieurs sources d’observation en un champ de plongements annuel : un vecteur de 64 dimensions pour chaque pixel de 10 m. Ces plongements sont publiés dans Google Earth Engine (jeu « Satellite Embedding », licence CC BY 4.0).\n\nPour le statisticien, un plongement est un ensemble de variables explicatives construites : on peut le donner à une régression, à une forêt aléatoire ou à un k-means, comme les covariables du chapitre 6. Les questions de validation spatiale et d’autocorrélation des résidus restent entières.\nMai et al. (2024) font le point sur les promesses et les limites de ces modèles pour la GeoAI, y compris les grands modèles de langage, qui contiennent des connaissances géographiques mais restent souvent moins bons que des modèles spécialisés. Manvi et al. (2024) montrent qu’un modèle de langage affiné, à qui l’on fournit le contexte OpenStreetMap d’un lieu, prédit des indicateurs comme la densité de population ; les coordonnées seules ne suffisaient pas. Rolf et al. (2024) soutiennent que les données satellitaires forment une modalité à part (multispectrale, multitemporelle, géolocalisée), qui demande ses propres méthodes et jeux d’évaluation.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#des-applications-en-afrique-de-louest",
+    "href": "ch7.html#des-applications-en-afrique-de-louest",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.6 Des applications en Afrique de l’Ouest",
+    "text": "7.6 Des applications en Afrique de l’Ouest\n\nDakar : forêts aléatoires géographiques pour la densité de population (Georganos et al., 2021, chapitre 6) ; cartographie de l’usage du sol par îlot à Dakar et Ouagadougou, à partir d’OpenStreetMap, d’images à très haute résolution et d’une forêt aléatoire (Grippa et al., 2018).\nSénégal : pauvreté multidimensionnelle par commune à partir de téléphonie et de données environnementales (Pokhriyal et Jacques, 2017).\nMali : types de cultures et production de petites exploitations par village à partir de séries Sentinel-2 (Lambert et al., 2018).",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#pour-commencer-un-premier-essai-dans-earth-engine",
+    "href": "ch7.html#pour-commencer-un-premier-essai-dans-earth-engine",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.7 Pour commencer : un premier essai dans Earth Engine",
+    "text": "7.7 Pour commencer : un premier essai dans Earth Engine\nL’exemple suivant regroupe en 8 classes, par k-means, les plongements « Satellite Embedding » de 2023 sur le Sénégal, avec les limites GAUL 2015 utilisées au chapitre 3. Il n’est pas exécuté sur ce site : il demande un compte Google Earth Engine et un projet Cloud enregistré, comme au TP4.\nimport ee\nee.Initialize(project=\"votre-projet-cloud\")\n\nsenegal = ee.FeatureCollection(\"FAO/GAUL/2015/level0\").filter(ee.Filter.eq(\"ADM0_NAME\", \"Senegal\"))\nemb = (ee.ImageCollection(\"GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL\")\n       .filterDate(\"2023-01-01\", \"2024-01-01\")\n       .filterBounds(senegal)\n       .mosaic()\n       .clip(senegal))\n\nechantillon = emb.sample(region=senegal.geometry(), scale=500, numPixels=5000, seed=1)\nkmeans = ee.Clusterer.wekaKMeans(8).train(echantillon)\nclasses = emb.cluster(kmeans)          # une image : la classe de chaque pixel\nLes classes obtenues ne portent pas de nom : c’est à l’analyste de les interpréter (eau, villes, cultures, savanes…) en les superposant à d’autres couches. Comme au chapitre 6, on peut ensuite tester leur structure spatiale ou s’en servir comme covariables, en validant par blocs.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#outils-et-ressources",
+    "href": "ch7.html#outils-et-ressources",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.8 Outils et ressources",
+    "text": "7.8 Outils et ressources\n\n\n\nRessource\nUsage\nLien\n\n\n\n\nGoogle Earth Engine\ncatalogue d’images et calcul en ligne (TP4)\nhttps://earthengine.google.com/\n\n\nCopernicus Data Space Ecosystem\nimages Sentinel, accès européen gratuit\nhttps://dataspace.copernicus.eu/\n\n\nMicrosoft Planetary Computer\ncatalogue d’images et de données ouvertes\nhttps://planetarycomputer.microsoft.com/\n\n\nTorchGeo\napprentissage profond géospatial en PyTorch\nhttps://torchgeo.readthedocs.io\n\n\ngeoai (paquet geoai-py)\nsegmentation, détection, classification, avec un livre en ligne\nhttps://opengeoai.org ; https://book.opengeoai.org\n\n\nsamgeo\nSegment Anything sur images géoréférencées\nhttps://samgeo.gishub.org\n\n\nClay\nmodèle de fondation ouvert pour l’observation de la Terre\nhttps://madewithclay.org/\n\n\nGoogle Open Buildings\nemprises des bâtiments en Afrique\nhttps://sites.research.google/gr/open-buildings/\n\n\nSatellite Embedding (AlphaEarth)\nplongements annuels à 10 m\ncatalogue Earth Engine",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#à-retenir",
+    "href": "ch7.html#à-retenir",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.9 À retenir",
+    "text": "7.9 À retenir\n\nLa GeoAI applique l’IA aux images et aux données géographiques ; plusieurs données « observées » du cours sont en réalité des produits de modèles, avec leur incertitude.\nLes grandes tâches sur images sont la classification, la segmentation et la détection ; les plongements géospatiaux offrent des variables explicatives prêtes à l’emploi.\nLes cartes de pauvreté par satellite sont utiles mais limitées par une vérité terrain rare et déplacée, par la transposabilité et par la difficulté à suivre les changements.\nLes outils du cours restent nécessaires : validation par blocs, indice de Moran des résidus, choix de l’échelle.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#sec-c7-quiz",
+    "href": "ch7.html#sec-c7-quiz",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.10 Testez-vous",
+    "text": "7.10 Testez-vous\n\nPourquoi peut-on dire que la grille WorldPop est un produit de GeoAI ? Qu’est-ce que cela implique quand on agrège ses cellules par département ?\nQuelle est la différence entre une segmentation et une détection d’objets ? Donnez un exemple de chaque tâche utile à un institut de statistique.\nQu’est-ce qu’un plongement (embedding) de 64 dimensions par pixel ? Comment l’utiliser avec les méthodes du chapitre 6 ?\nUn article annonce une corrélation de 0,9 entre la richesse prédite par satellite et la richesse mesurée par enquête. Quelles questions posez-vous avant d’utiliser la carte pour cibler une aide ?\nPourquoi les coordonnées déplacées des grappes EDS posent-elles un problème pour l’apprentissage sur des images à haute résolution ?\nEn quoi MOSAIKS ressemble-t-il à une méthode statistique classique ?",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#sec-c7-rep",
+    "href": "ch7.html#sec-c7-rep",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.11 Réponses",
+    "text": "7.11 Réponses\n\nElle est prédite par une forêt aléatoire à partir de covariables satellitaires (Stevens et al., 2015). Agréger des cellules, c’est agréger des prédictions dont les erreurs sont corrélées dans l’espace : la somme est plus fiable que chaque cellule, mais son incertitude n’est pas celle d’un comptage.\nLa segmentation attribue une classe à chaque pixel (carte d’occupation du sol, surfaces cultivées) ; la détection localise des objets distincts (bâtiments pour préparer une base de sondage ou un recensement).\nUn vecteur de 64 variables construites par un modèle pré-entraîné, qui résume l’apparence du lieu. On l’utilise comme covariables d’une régression ou d’une forêt, ou pour une classification non supervisée, en validant par blocs et en testant les résidus.\nValidation aléatoire ou par pays ? Niveau d’agrégation (village, ménage) ? Année des enquêtes et des images ? Performance dans le pays cible ? Erreurs d’inclusion et d’exclusion pour les seuils de ciblage ? Qui est oublié par les données (zones sans couverture, populations mobiles) ?\nL’image associée à une grappe peut ne pas montrer le lieu enquêté : l’étiquette est bruitée, d’autant plus que l’image est fine. On travaille sur des fenêtres plus larges que le déplacement, ou l’on modélise cette erreur.\nC’est une régression ridge sur un grand nombre de variables aléatoires construites, apparentée aux méthodes à noyau et aux caractéristiques aléatoires.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
+    ]
+  },
+  {
+    "objectID": "ch7.html#sec-c7-biblio",
+    "href": "ch7.html#sec-c7-biblio",
+    "title": "7  GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre",
+    "section": "7.12 Bibliographie commentée",
+    "text": "7.12 Bibliographie commentée\nVue d’ensemble\n\nJanowicz, K., Gao, S., McKenzie, G., Hu, Y. et Bhaduri, B. (2020). GeoAI: spatially explicit artificial intelligence techniques for geographic knowledge discovery and beyond. International Journal of Geographical Information Science, 34(4), 625-636. doi:10.1080/13658816.2019.1684500. La définition de référence, en quelques pages.\nGao, S., Hu, Y. et Li, W. (dir.) (2023). Handbook of Geospatial Artificial Intelligence. CRC Press. doi:10.1201/9781003308423. Le manuel le plus complet : fondements, méthodes, applications.\nBurke, M., Driscoll, A., Lobell, D. B. et Ermon, S. (2021). Using satellite imagery to understand and promote sustainable development. Science, 371(6535), eabe8628. doi:10.1126/science.abe8628. Revue des usages pour les objectifs de développement durable ; la rareté de la vérité terrain comme principal verrou.\nReichstein, M. et al. (2019). Deep learning and process understanding for data-driven Earth system science. Nature, 566, 195-204. doi:10.1038/s41586-019-0912-1. Pour des modèles hybrides, physiques et appris.\n\nLes données du cours\n\nStevens, F. R., Gaughan, A. E., Linard, C. et Tatem, A. J. (2015). Disaggregating census data for population mapping using random forests with remotely-sensed and ancillary data. PLoS ONE, 10(2), e0107042. doi:10.1371/journal.pone.0107042. Accès libre. La méthode de WorldPop.\nBhatt, S. et al. (2015). The effect of malaria control on Plasmodium falciparum in Africa between 2000 and\n\nNature, 526, 207-211. doi:10.1038/nature15535. Le modèle géostatistique du Malaria Atlas Project ; les effets attribués aux interventions y sont estimés par modèle.\n\nWeiss, D. J. et al. (2020). Global maps of travel time to healthcare facilities. Nature Medicine, 26, 1835-1838. Les temps d’accès du cours, calculés sur une surface de friction.\n\nDéveloppement et niveau de vie\n\nJean, N. et al. (2016). Combining satellite imagery and machine learning to predict poverty. Science, 353(6301), 790-794. doi:10.1126/science.aaf7894.\nYeh, C. et al. (2020). Using publicly available satellite imagery and deep learning to understand economic well-being in Africa. Nature Communications, 11, 2583. doi:10.1038/s41467-020-16185-w. Accès libre.\nChi, G., Fang, H., Chatterjee, S. et Blumenstock, J. E. (2022). Microestimates of wealth for all low- and middle-income countries. PNAS, 119(3), e2113658119. doi:10.1073/pnas.2113658119. Accès libre.\nPokhriyal, N. et Jacques, D. C. (2017). Combining disparate data sources for improved poverty prediction and mapping. PNAS, 114(46), E9783-E9792. doi:10.1073/pnas.1700319114. Accès libre. Le cas du Sénégal.\nAiken, E., Bellue, S., Karlan, D., Udry, C. et Blumenstock, J. E. (2022). Machine learning and phone data can improve targeting of humanitarian aid. Nature, 603, 864-870. doi:10.1038/s41586-022-04484-9. Accès libre.\nRolf, E. et al. (2021). A generalizable and accessible approach to machine learning with global satellite imagery. Nature Communications, 12, 4392. doi:10.1038/s41467-021-24638-z. Accès libre. MOSAIKS.\n\nModèles de fondation, plongements, langage\n\nMai, G. et al. (2024). On the opportunities and challenges of foundation models for GeoAI (vision paper). ACM Transactions on Spatial Algorithms and Systems, 10(2), article 11. doi:10.1145/3653070. Version libre : arXiv:2304.06798.\nJakubik, J. et al. (2023). Foundation models for generalist geospatial artificial intelligence. arXiv:2310.18660. Prépublication (Prithvi).\nKlemmer, K., Rolf, E., Robinson, C., Mackey, L. et Rußwurm, M. (2025). SatCLIP: global, general-purpose location embeddings with satellite imagery. Proceedings of the AAAI Conference on Artificial Intelligence, 39(4), 4347-4355. doi:10.1609/aaai.v39i4.32457.\nBrown, C. F. et al. (2025). AlphaEarth Foundations: an embedding field model for accurate and efficient global mapping from sparse label data. arXiv:2507.22291. Prépublication.\nRolf, E., Klemmer, K., Robinson, C. et Kerner, H. (2024). Position: mission critical – satellite data is a distinct modality in machine learning. ICML 2024, PMLR 235, 42691-42706. https://proceedings.mlr.press/v235/rolf24a.html.\nManvi, R. et al. (2024). GeoLLM: extracting geospatial knowledge from large language models. ICLR 2024. arXiv:2310.06213.\n\nImages : segmentation et détection\n\nKirillov, A. et al. (2023). Segment Anything. ICCV 2023. doi:10.1109/ICCV51070.2023.00371.\nWu, Q. et Osco, L. P. (2023). samgeo: a Python package for segmenting geospatial data with the Segment Anything Model (SAM). Journal of Open Source Software, 8(89), 5663. doi:10.21105/joss.05663.\nSirko, W. et al. (2021). Continental-scale building detection from high resolution satellite imagery. arXiv:2107.12283. Prépublication (Google Open Buildings).\nStewart, A. J. et al. (2022). TorchGeo: deep learning with geospatial data. SIGSPATIAL ’22, 1-12. doi:10.1145/3557915.3560953. Version libre : arXiv:2111.08872.\n\nAfrique de l’Ouest\n\nGrippa, T. et al. (2018). Mapping urban land use at street block level using OpenStreetMap, remote sensing data, and spatial metrics. ISPRS International Journal of Geo-Information, 7(7), 246. doi:10.3390/ijgi7070246. Accès libre. Dakar et Ouagadougou.\nLambert, M.-J., Traoré, P. C. S., Blaes, X., Baret, P. et Defourny, P. (2018). Estimating smallholder crops production at village level from Sentinel-2 time series in Mali’s cotton belt. Remote Sensing of Environment, 216, 647-657. doi:10.1016/j.rse.2018.06.036.",
+    "crumbs": [
+      "Aller plus loin",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre</span>"
     ]
   },
   {

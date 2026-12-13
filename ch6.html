@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.25">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; IA spatiale : l’apprentissage automatique face à la dépendance spatiale – Statistique exploratoire spatiale</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch7.html" rel="next">
+<link href="./ch5.html" rel="prev">
+<link href="./images/embleme.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-94dce4a34466ecf8d25f18c3db276638.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch6.html">Aller plus loin</a></li><li class="breadcrumb-item"><a href="./ch6.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IA spatiale : l’apprentissage automatique face à la dépendance spatiale</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      <img src="./images/logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./images/logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Statistique exploratoire spatiale</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accueil</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./avant_propos.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Avant-propos</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Le cours</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Techniques exploratoires spatiales de données</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Cartographie et données géographiques</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Matrice de voisinage W</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Aller plus loin</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IA spatiale : l’apprentissage automatique face à la dépendance spatiale</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./td.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux dirigés</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 · L’espace dans l’analyse économique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 · Techniques exploratoires spatiales</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 · Cartographie et données géographiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 · Matrices de voisinage</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./td5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 · Autocorrélation spatiale</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pratiquer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tp.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Travaux pratiques</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./donnees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Explorer les données</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./galerie.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Galerie des figures</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Annexes</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aide_memoire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aide-mémoire R et Python</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ressources.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ressources à télécharger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#quest-ce-que-lia-spatiale" id="toc-quest-ce-que-lia-spatiale" class="nav-link active" data-scroll-target="#quest-ce-que-lia-spatiale"><span class="header-section-number">6.1</span> Qu’est-ce que l’IA spatiale ?</a></li>
+  <li><a href="#exemple-fil-rouge-prédire-une-prévalence-par-arrondissement" id="toc-exemple-fil-rouge-prédire-une-prévalence-par-arrondissement" class="nav-link" data-scroll-target="#exemple-fil-rouge-prédire-une-prévalence-par-arrondissement"><span class="header-section-number">6.2</span> Exemple fil rouge : prédire une prévalence par arrondissement</a></li>
+  <li><a href="#évaluer-un-modèle-validation-croisée-aléatoire-ou-spatiale" id="toc-évaluer-un-modèle-validation-croisée-aléatoire-ou-spatiale" class="nav-link" data-scroll-target="#évaluer-un-modèle-validation-croisée-aléatoire-ou-spatiale"><span class="header-section-number">6.3</span> Évaluer un modèle : validation croisée aléatoire ou spatiale</a>
+  <ul class="collapse">
+  <li><a href="#le-principe" id="toc-le-principe" class="nav-link" data-scroll-target="#le-principe">Le principe</a></li>
+  <li><a href="#le-résultat" id="toc-le-résultat" class="nav-link" data-scroll-target="#le-résultat">Le résultat</a></li>
+  </ul></li>
+  <li><a href="#les-résidus-dun-modèle-dia-restent-spatiaux" id="toc-les-résidus-dun-modèle-dia-restent-spatiaux" class="nav-link" data-scroll-target="#les-résidus-dun-modèle-dia-restent-spatiaux"><span class="header-section-number">6.4</span> Les résidus d’un modèle d’IA restent spatiaux</a></li>
+  <li><a href="#introduire-lespace-dans-un-modèle" id="toc-introduire-lespace-dans-un-modèle" class="nav-link" data-scroll-target="#introduire-lespace-dans-un-modèle"><span class="header-section-number">6.5</span> Introduire l’espace dans un modèle</a>
+  <ul class="collapse">
+  <li><a href="#les-coordonnées-comme-variables" id="toc-les-coordonnées-comme-variables" class="nav-link" data-scroll-target="#les-coordonnées-comme-variables">Les coordonnées comme variables</a></li>
+  <li><a href="#variables-spatialement-décalées-et-distances" id="toc-variables-spatialement-décalées-et-distances" class="nav-link" data-scroll-target="#variables-spatialement-décalées-et-distances">Variables spatialement décalées et distances</a></li>
+  <li><a href="#modèles-locaux" id="toc-modèles-locaux" class="nav-link" data-scroll-target="#modèles-locaux">Modèles locaux</a></li>
+  <li><a href="#réseaux-de-neurones-sur-graphes-w-comme-architecture" id="toc-réseaux-de-neurones-sur-graphes-w-comme-architecture" class="nav-link" data-scroll-target="#réseaux-de-neurones-sur-graphes-w-comme-architecture">Réseaux de neurones sur graphes : <span class="math inline">\(W\)</span> comme architecture</a></li>
+  <li><a href="#encodages-de-position" id="toc-encodages-de-position" class="nav-link" data-scroll-target="#encodages-de-position">Encodages de position</a></li>
+  </ul></li>
+  <li><a href="#apprentissage-non-supervisé-la-régionalisation" id="toc-apprentissage-non-supervisé-la-régionalisation" class="nav-link" data-scroll-target="#apprentissage-non-supervisé-la-régionalisation"><span class="header-section-number">6.6</span> Apprentissage non supervisé : la régionalisation</a></li>
+  <li><a href="#mise-en-œuvre-en-r-et-en-python" id="toc-mise-en-œuvre-en-r-et-en-python" class="nav-link" data-scroll-target="#mise-en-œuvre-en-r-et-en-python"><span class="header-section-number">6.7</span> Mise en œuvre en R et en Python</a></li>
+  <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir"><span class="header-section-number">6.8</span> À retenir</a></li>
+  <li><a href="#sec-c6-quiz" id="toc-sec-c6-quiz" class="nav-link" data-scroll-target="#sec-c6-quiz"><span class="header-section-number">6.9</span> Testez-vous</a></li>
+  <li><a href="#sec-c6-rep" id="toc-sec-c6-rep" class="nav-link" data-scroll-target="#sec-c6-rep"><span class="header-section-number">6.10</span> Réponses</a></li>
+  <li><a href="#sec-c6-biblio" id="toc-sec-c6-biblio" class="nav-link" data-scroll-target="#sec-c6-biblio"><span class="header-section-number">6.11</span> Bibliographie commentée</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch6.html">Aller plus loin</a></li><li class="breadcrumb-item"><a href="./ch6.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IA spatiale : l’apprentissage automatique face à la dépendance spatiale</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ch6" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">IA spatiale : l’apprentissage automatique face à la dépendance spatiale</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-tip callout-titled" title="Chapitre complémentaire, hors programme">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Chapitre complémentaire, hors programme
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Ce chapitre et le suivant ne font pas partie des 30 heures du cours ni de l’évaluation. Ils montrent comment les outils des chapitres 4 et 5 (la matrice <span class="math inline">\(W\)</span>, l’indice de Moran, le test des résidus) restent indispensables quand on passe aux méthodes d’apprentissage automatique, et ils donnent des ressources pour aller plus loin.</p>
+</div>
+</div>
+<p><strong>Objectifs du chapitre.</strong> À la fin du chapitre, vous savez :</p>
+<ul>
+<li>dire ce que l’« IA spatiale » ajoute à l’apprentissage automatique classique, et ce qu’elle doit à la statistique spatiale ;</li>
+<li>expliquer pourquoi la validation croisée aléatoire surestime la qualité d’un modèle sur données spatiales, et mettre en œuvre une validation croisée spatiale ;</li>
+<li>tester l’autocorrélation des résidus d’un modèle d’apprentissage avec l’indice de Moran ;</li>
+<li>citer quatre façons d’introduire l’espace dans un modèle (coordonnées, variables décalées, modèles locaux, graphes) et le lien entre une couche de réseau de neurones sur graphe et la variable décalée <span class="math inline">\(WY\)</span> ;</li>
+<li>construire une régionalisation (classification contrainte par la contiguïté).</li>
+</ul>
+<p><strong>Lien avec le cours.</strong> On réutilise la contiguïté reine (chapitre 4), l’indice de Moran et son test par permutations (chapitre 5), sur les 125 arrondissements du Sénégal.</p>
+<section id="quest-ce-que-lia-spatiale" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="quest-ce-que-lia-spatiale"><span class="header-section-number">6.1</span> Qu’est-ce que l’IA spatiale ?</h2>
+<p>On appelle ici <strong>IA spatiale</strong> l’ensemble des méthodes d’apprentissage automatique (forêts aléatoires, <em>boosting</em>, réseaux de neurones) appliquées à des observations repérées dans l’espace, <strong>et adaptées à ce repérage</strong>. La littérature parle d’IA « spatialement explicite » (Janowicz et al., 2020) : un modèle l’est s’il tient compte d’au moins une des propriétés qui distinguent les données spatiales des données indépendantes (Nikparvar et Thill, 2021) :</p>
+<ol type="1">
+<li><strong>la dépendance spatiale</strong> : des unités proches se ressemblent (chapitre 5) ; les observations ne sont pas indépendantes, ce qui fausse l’évaluation et l’inférence ;</li>
+<li><strong>l’hétérogénéité spatiale</strong> : la relation entre <span class="math inline">\(y\)</span> et <span class="math inline">\(x\)</span> change d’un lieu à l’autre (chapitre 1) ;</li>
+<li><strong>l’échelle et le découpage</strong> : les résultats dépendent du maillage (problème des unités spatiales modifiables, chapitre 1).</li>
+</ol>
+<p>Un algorithme d’apprentissage générique ignore ces trois propriétés : il traite chaque ligne du tableau comme un tirage indépendant. Rien ne l’empêche de bien prédire ; mais <strong>l’évaluation de sa qualité</strong>, l’<strong>interprétation</strong> de ses résultats et <strong>sa capacité à prédire ailleurs</strong> en dépendent directement. C’est ce que montre l’exemple fil rouge.</p>
+</section>
+<section id="exemple-fil-rouge-prédire-une-prévalence-par-arrondissement" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="exemple-fil-rouge-prédire-une-prévalence-par-arrondissement"><span class="header-section-number">6.2</span> Exemple fil rouge : prédire une prévalence par arrondissement</h2>
+<p>On cherche à prédire la prévalence du paludisme 2022 (<code>pfpr_2022</code>, en %) de chaque arrondissement à partir de quatre covariables : la pluie normale, le logarithme de la densité de population, le temps d’accès aux soins à pied et en véhicule. On compare trois modèles : une régression linéaire, une forêt aléatoire (500 arbres, au moins 3 observations par feuille) et la même forêt à laquelle on ajoute les coordonnées du centroïde.</p>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : on prédit la sortie d'un modèle">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : on prédit la sortie d’un modèle
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La « prévalence » du Malaria Atlas Project est elle-même <strong>estimée par un modèle</strong> géostatistique bayésien, nourri d’enquêtes et de covariables environnementales (Bhatt et al., 2015). Prédire cette estimation avec des covariables proches revient en partie à <strong>réapprendre le modèle du MAP</strong>. L’exemple sert à comparer des méthodes d’évaluation ; ses chiffres ne disent rien des déterminants réels du paludisme au Sénégal.</p>
+</div>
+</div>
+</section>
+<section id="évaluer-un-modèle-validation-croisée-aléatoire-ou-spatiale" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="évaluer-un-modèle-validation-croisée-aléatoire-ou-spatiale"><span class="header-section-number">6.3</span> Évaluer un modèle : validation croisée aléatoire ou spatiale</h2>
+<section id="le-principe" class="level3">
+<h3 class="anchored" data-anchor-id="le-principe">Le principe</h3>
+<p>La <strong>validation croisée</strong> estime l’erreur de prédiction sur des données non vues : on partage l’échantillon en <span class="math inline">\(K\)</span> plis, on apprend sur <span class="math inline">\(K-1\)</span> plis et on prédit le pli restant, à tour de rôle. Dans la version <strong>aléatoire</strong>, les plis sont tirés au hasard. Dans une version <strong>spatiale</strong> (par blocs), chaque pli est un bloc d’un seul tenant : ici, une région entière (14 plis). La <a href="#fig-c6-plis" class="quarto-xref">figure&nbsp;<span>6.1</span></a> montre les deux découpages.</p>
+<div id="cell-fig-c6-plis" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-c6-plis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c6-plis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="ch6_files/figure-html/fig-c6-plis-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;6.1: Deux découpages des 125 arrondissements en plis de validation croisée. Gauche : 5 plis tirés au hasard, mêlés dans l’espace. Droite : chaque région forme un pli (validation spatiale par blocs)."><img src="ch6_files/figure-html/fig-c6-plis-output-1.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c6-plis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Deux découpages des 125 arrondissements en plis de validation croisée. Gauche : 5 plis tirés au hasard, mêlés dans l’espace. Droite : chaque région forme un pli (validation spatiale par blocs).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Pourquoi la différence compte-t-elle ? Avec des plis aléatoires, presque chaque arrondissement à prédire a un <strong>voisin immédiat dans l’échantillon d’apprentissage</strong> : la distance médiane au plus proche arrondissement d’apprentissage vaut 25 km. Avec des plis par région, elle passe à 42 km. Comme la variable est fortement autocorrélée (<span class="math inline">\(I =\)</span> 0,76, reine, <span class="math inline">\(p\)</span> &lt; 0,001), un modèle qui « se souvient » des valeurs voisines paraît excellent sous validation aléatoire, sans avoir rien appris qui se transpose à une zone nouvelle.</p>
+</section>
+<section id="le-résultat" class="level3">
+<h3 class="anchored" data-anchor-id="le-résultat">Le résultat</h3>
+<div id="cell-fig-c6-validation" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div id="fig-c6-validation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c6-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="ch6_files/figure-html/fig-c6-validation-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;6.2: R² hors échantillon des trois modèles selon le schéma de validation croisée (prévalence modélisée du paludisme 2022, 125 arrondissements). Validation aléatoire : moyenne de 10 répétitions de 5 plis."><img src="ch6_files/figure-html/fig-c6-validation-output-1.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c6-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: R² hors échantillon des trois modèles selon le schéma de validation croisée (prévalence modélisée du paludisme 2022, 125 arrondissements). Validation aléatoire : moyenne de 10 répétitions de 5 plis.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-execution_count="5">
+<div id="tbl-c6-validation" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c6-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tableau&nbsp;6.1: Erreur hors échantillon selon le modèle et le schéma de validation (RMSE en points de prévalence).
+</figcaption>
+<div aria-describedby="tbl-c6-validation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="5">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modèle</th>
+<th style="text-align: right;">RMSE aléatoire</th>
+<th style="text-align: right;">R² aléatoire</th>
+<th style="text-align: right;">RMSE par région</th>
+<th style="text-align: right;">R² par région</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Régression linéaire</td>
+<td style="text-align: right;">0,86</td>
+<td style="text-align: right;">0,17</td>
+<td style="text-align: right;">1,02</td>
+<td style="text-align: right;">−0,18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Forêt aléatoire</td>
+<td style="text-align: right;">0,63</td>
+<td style="text-align: right;">0,55</td>
+<td style="text-align: right;">0,84</td>
+<td style="text-align: right;">0,20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Forêt aléatoire + coordonnées</td>
+<td style="text-align: right;">0,54</td>
+<td style="text-align: right;">0,67</td>
+<td style="text-align: right;">0,73</td>
+<td style="text-align: right;">0,39</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Trois constats (<a href="#tbl-c6-validation" class="quarto-xref">tableau&nbsp;<span>6.1</span></a>) :</p>
+<ul>
+<li><strong>Tous les modèles paraissent meilleurs sous validation aléatoire.</strong> La forêt avec coordonnées passe d’un R² de 0,67 (aléatoire) à 0,39 (par région).</li>
+<li><strong>La régression linéaire a un R² négatif par région</strong> (−0,18) : sur une région qu’il n’a pas vue, ses prédictions sont en moyenne plus éloignées des valeurs observées qu’une constante égale à la moyenne nationale. Le R² hors échantillon n’est pas borné à <span class="math inline">\([0, 1]\)</span>.</li>
+<li><strong>Le classement des modèles est le même ici</strong> sous les deux schémas, mais l’<strong>écart</strong> entre eux est surestimé par la validation aléatoire. Sur d’autres données, le classement lui-même peut s’inverser (Ploton et al., 2020).</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled" title="Un débat ouvert">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Un débat ouvert
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La validation spatiale n’est pas la réponse universelle. Roberts et al.&nbsp;(2017) et Ploton et al.&nbsp;(2020) montrent que la validation aléatoire est <strong>optimiste</strong> quand on prédit loin des données d’apprentissage. Wadoux et al.&nbsp;(2021) répondent que la validation spatiale peut être <strong>pessimiste</strong> quand les cartes sont utilisées là où les données sont denses, et que seul un <strong>échantillon probabiliste</strong> de validation estime sans biais la précision d’une carte. La bonne question est donc : <strong>où le modèle sera-t-il utilisé ?</strong> Prédire un arrondissement entouré de données connues (interpolation) ou une région entière sans données (extrapolation) n’appelle pas la même validation. Meyer et Pebesma (2021) proposent de délimiter l’<strong>aire d’applicabilité</strong> d’un modèle : la zone de l’espace des covariables où l’erreur estimée par validation reste valable.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="les-résidus-dun-modèle-dia-restent-spatiaux" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="les-résidus-dun-modèle-dia-restent-spatiaux"><span class="header-section-number">6.4</span> Les résidus d’un modèle d’IA restent spatiaux</h2>
+<p>Le chapitre 5 testait l’autocorrélation des résidus d’une régression. Le même réflexe s’applique à un modèle d’apprentissage, sur les <strong>résidus hors échantillon</strong>. Avec la validation par région, l’indice de Moran des résidus vaut 0,73 pour la régression linéaire, 0,60 pour la forêt et 0,58 pour la forêt avec coordonnées (9 999 permutations, <span class="math inline">\(p\)</span> &lt; 0,001 dans les trois cas). La <a href="#fig-c6-residus" class="quarto-xref">figure&nbsp;<span>6.3</span></a> montre pourquoi : les erreurs sont groupées par région.</p>
+<div id="cell-fig-c6-residus" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div id="fig-c6-residus" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c6-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="ch6_files/figure-html/fig-c6-residus-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;6.3: Résidus hors échantillon (observé − prédit) de la forêt aléatoire avec coordonnées, validation par région. Traits noirs : limites des régions. Les erreurs de même signe se regroupent."><img src="ch6_files/figure-html/fig-c6-residus-output-1.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c6-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: Résidus hors échantillon (observé − prédit) de la forêt aléatoire avec coordonnées, validation par région. Traits noirs : limites des régions. Les erreurs de même signe se regroupent.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Deux conséquences. D’abord, une forêt aléatoire ne « capture » pas automatiquement la dépendance spatiale : il reste une structure que le modèle n’explique pas. Ensuite, les intervalles de prédiction et les tests qui supposent des erreurs indépendantes sont trop optimistes. Saha et al.&nbsp;(2023) proposent une forêt aléatoire pour données spatialement dépendantes (RF-GLS), qui modélise explicitement des erreurs corrélées par un processus gaussien.</p>
+</section>
+<section id="introduire-lespace-dans-un-modèle" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="introduire-lespace-dans-un-modèle"><span class="header-section-number">6.5</span> Introduire l’espace dans un modèle</h2>
+<section id="les-coordonnées-comme-variables" class="level3">
+<h3 class="anchored" data-anchor-id="les-coordonnées-comme-variables">Les coordonnées comme variables</h3>
+<p>La solution la plus simple ajoute la longitude et la latitude (ou les coordonnées projetées) aux covariables. Elle améliore souvent la prédiction, ici de 0,20 à 0,39 de R² par région. Mais l’importance par permutation (<a href="#fig-c6-importance" class="quarto-xref">figure&nbsp;<span>6.4</span></a>) révèle que le modèle s’appuie alors <strong>d’abord sur la position</strong> : les coordonnées <span class="math inline">\(x\)</span> et <span class="math inline">\(y\)</span> sont les deux variables les plus importantes, devant la pluie.</p>
+<div id="cell-fig-c6-importance" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div id="fig-c6-importance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c6-importance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="ch6_files/figure-html/fig-c6-importance-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;6.4: Importance par permutation des variables de la forêt aléatoire avec coordonnées (baisse moyenne du R², 30 permutations, sur l’échantillon d’apprentissage). En rouge, les coordonnées."><img src="ch6_files/figure-html/fig-c6-importance-output-1.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c6-importance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: Importance par permutation des variables de la forêt aléatoire avec coordonnées (baisse moyenne du R², 30 permutations, sur l’échantillon d’apprentissage). En rouge, les coordonnées.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Piège : la position n'est pas une explication">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Piège : la position n’est pas une explication
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une forte importance des coordonnées dit que <strong>la valeur dépend du lieu</strong>, pas <strong>pourquoi</strong>. Elle signale des variables explicatives manquantes, structurées dans l’espace. Le modèle apprend une carte, pas un mécanisme : il ne se transpose pas à un autre pays. De plus, l’importance par permutation calculée sur l’échantillon d’apprentissage est optimiste, et elle se répartit mal entre variables corrélées (ici, la pluie varie du nord au sud comme <span class="math inline">\(y\)</span>).</p>
+</div>
+</div>
+</section>
+<section id="variables-spatialement-décalées-et-distances" class="level3">
+<h3 class="anchored" data-anchor-id="variables-spatialement-décalées-et-distances">Variables spatialement décalées et distances</h3>
+<p>On peut ajouter la <strong>moyenne des voisins</strong> de chaque covariable, <span class="math inline">\(WX\)</span> (chapitre 4), ou même de la cible observée chez les voisins quand elle est connue. Hengl et al.&nbsp;(2018) ajoutent, pour la prédiction en des points, les <strong>distances à chaque point d’observation</strong> : la forêt aléatoire (« RFsp ») retrouve alors une partie de ce que fait le krigeage.</p>
+</section>
+<section id="modèles-locaux" class="level3">
+<h3 class="anchored" data-anchor-id="modèles-locaux">Modèles locaux</h3>
+<p>Pour l’<strong>hétérogénéité</strong>, les <strong>forêts aléatoires géographiques</strong> (Georganos et al., 2021) estiment une forêt par voisinage, comme la régression géographiquement pondérée estime une régression par voisinage. Leur étude de cas porte sur la densité de population de <strong>Dakar</strong> à partir d’images à très haute résolution.</p>
+</section>
+<section id="réseaux-de-neurones-sur-graphes-w-comme-architecture" class="level3">
+<h3 class="anchored" data-anchor-id="réseaux-de-neurones-sur-graphes-w-comme-architecture">Réseaux de neurones sur graphes : <span class="math inline">\(W\)</span> comme architecture</h3>
+<p>Un <strong>réseau de neurones sur graphe</strong> traite les unités spatiales comme les nœuds d’un graphe dont les arêtes sont les relations de voisinage. Une couche de convolution sur graphe (Kipf et Welling, 2017) s’écrit</p>
+<p><span id="eq-c6-gcn"><span class="math display">\[
+H^{(l+1)} = \sigma\!\left(\tilde D^{-1/2} \tilde A \, \tilde D^{-1/2} \, H^{(l)} \, \Theta^{(l)}\right),
+\qquad \tilde A = A + I_n ,
+\tag{6.1}\]</span></span></p>
+<p>où <span class="math inline">\(A\)</span> est la matrice d’adjacence (la contiguïté binaire du chapitre 4), <span class="math inline">\(\tilde D\)</span> la matrice diagonale des degrés de <span class="math inline">\(\tilde A\)</span>, <span class="math inline">\(H^{(l)}\)</span> les variables de la couche <span class="math inline">\(l\)</span> et <span class="math inline">\(\Theta^{(l)}\)</span> des poids appris. Si l’on remplace la normalisation symétrique par une <strong>standardisation en ligne</strong>, <span class="math inline">\(\tilde D^{-1} \tilde A\)</span>, le produit <span class="math inline">\(\tilde D^{-1} \tilde A \, H\)</span> est exactement la <strong>moyenne de chaque unité et de ses voisins</strong> : une variable spatialement décalée, au sens du chapitre 4, où l’unité compte parmi ses propres voisins. Une couche de réseau sur graphe est donc une suite de décalages spatiaux <span class="math inline">\(WX\)</span> suivis d’une combinaison linéaire et d’une non-linéarité. Le choix de <span class="math inline">\(W\)</span>, discuté au chapitre 4, devient un choix d’<strong>architecture</strong>. Klemmer et al.&nbsp;(2023) vont plus loin : leur modèle PE-GNN apprend un encodage des coordonnées et prédit l’indice de Moran local comme tâche auxiliaire.</p>
+</section>
+<section id="encodages-de-position" class="level3">
+<h3 class="anchored" data-anchor-id="encodages-de-position">Encodages de position</h3>
+<p>Plutôt que les coordonnées brutes, on peut les transformer en un vecteur de sinus et cosinus à plusieurs échelles (Space2Vec, Mai et al., 2020), ou apprendre un <strong>plongement</strong> (<em>embedding</em>) de chaque lieu à partir d’images satellitaires (SatCLIP, chapitre suivant). Ces encodages permettent au réseau de représenter des variations fines comme des tendances régionales.</p>
+</section>
+</section>
+<section id="apprentissage-non-supervisé-la-régionalisation" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="apprentissage-non-supervisé-la-régionalisation"><span class="header-section-number">6.6</span> Apprentissage non supervisé : la régionalisation</h2>
+<p>La classification non supervisée regroupe des unités qui se ressemblent. Sans contrainte, un k-means sur les 5 variables standardisées (les covariables et la prévalence) forme 6 classes dispersées en 13 blocs d’un seul tenant. Une <strong>régionalisation</strong> impose que chaque classe soit d’un seul tenant : la classification ascendante de Ward <strong>contrainte par la contiguïté reine</strong> ne fusionne que des groupes voisins. Elle donne 6 blocs pour 6 classes (<a href="#fig-c6-regions" class="quarto-xref">figure&nbsp;<span>6.5</span></a>).</p>
+<div id="cell-fig-c6-regions" class="cell" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div id="fig-c6-regions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-c6-regions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="ch6_files/figure-html/fig-c6-regions-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;6.5: Six classes d’arrondissements sur les mêmes variables standardisées. Gauche : k-means sans contrainte. Droite : classification de Ward contrainte par la contiguïté reine (régionalisation)."><img src="ch6_files/figure-html/fig-c6-regions-output-1.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-c6-regions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.5: Six classes d’arrondissements sur les mêmes variables standardisées. Gauche : k-means sans contrainte. Droite : classification de Ward contrainte par la contiguïté reine (régionalisation).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>La contrainte a un coût : la part de l’inertie expliquée par les classes passe de 74 % (k-means) à 67 % (Ward contraint). En contrepartie, les classes forment des zones qu’un service peut gérer d’un seul tenant. Le choix entre les deux dépend de l’usage, pas de la statistique seule.</p>
+</section>
+<section id="mise-en-œuvre-en-r-et-en-python" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="mise-en-œuvre-en-r-et-en-python"><span class="header-section-number">6.7</span> Mise en œuvre en R et en Python</h2>
+<p>La validation croisée par région se code en quelques lignes avec scikit-learn : un <code>GroupKFold</code> dont les groupes sont les régions.</p>
+<div id="428a9bd2" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.ensemble <span class="im">import</span> RandomForestRegressor</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GroupKFold, KFold, cross_val_score</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>arr <span class="op">=</span> c67.donnees()                       <span class="co"># 125 arrondissements, avec x_km, y_km, log_densite</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> arr[[<span class="st">"pluie_normale_mm"</span>, <span class="st">"log_densite"</span>, <span class="st">"acces_pied_min"</span>, <span class="st">"acces_motorise_min"</span>]]</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> arr[<span class="st">"pfpr_2022"</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>rf <span class="op">=</span> RandomForestRegressor(n_estimators<span class="op">=</span><span class="dv">500</span>, min_samples_leaf<span class="op">=</span><span class="dv">3</span>, random_state<span class="op">=</span><span class="dv">20270101</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>alea <span class="op">=</span> cross_val_score(rf, X, y, cv<span class="op">=</span>KFold(<span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">1</span>), scoring<span class="op">=</span><span class="st">"r2"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>region <span class="op">=</span> cross_val_score(rf, X, y, cv<span class="op">=</span>GroupKFold(n_splits<span class="op">=</span><span class="dv">14</span>), groups<span class="op">=</span>arr[<span class="st">"region"</span>], scoring<span class="op">=</span><span class="st">"r2"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"R² moyen par pli : aléatoire </span><span class="sc">{</span>alea<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">, par région </span><span class="sc">{</span>region<span class="sc">.</span>mean()<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>R² moyen par pli : aléatoire 0.56, par région -4.77</code></pre>
+</div>
+</div>
+<p>Le R² moyen <strong>par pli</strong> diffère du R² calculé sur l’ensemble des prédictions hors échantillon (<a href="#tbl-c6-validation" class="quarto-xref">tableau&nbsp;<span>6.1</span></a>) : avec des plis par région, chaque pli a sa propre moyenne et le R² d’un pli peut être très négatif. Les deux calculs racontent la même histoire.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tâche</th>
+<th style="text-align: left;">R</th>
+<th style="text-align: left;">Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Validation croisée par blocs</td>
+<td style="text-align: left;"><code>spatialsample::spatial_block_cv()</code>, <code>CAST::CreateSpacetimeFolds()</code></td>
+<td style="text-align: left;"><code>sklearn.model_selection.GroupKFold</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Aire d’applicabilité</td>
+<td style="text-align: left;"><code>CAST::aoa()</code></td>
+<td style="text-align: left;">(à coder : distance dans l’espace des covariables)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Forêt aléatoire, importance</td>
+<td style="text-align: left;"><code>ranger</code>, <code>vip</code></td>
+<td style="text-align: left;"><code>RandomForestRegressor</code>, <code>permutation_importance</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Résidus : indice de Moran</td>
+<td style="text-align: left;"><code>spdep::moran.mc()</code></td>
+<td style="text-align: left;"><code>esda.Moran</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Régionalisation</td>
+<td style="text-align: left;"><code>rgeoda::skater()</code>, <code>rgeoda::redcap()</code></td>
+<td style="text-align: left;"><code>AgglomerativeClustering(connectivity=w.sparse)</code> ; <code>spopt</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Réseaux sur graphes</td>
+<td style="text-align: left;"><code>torch</code> (R)</td>
+<td style="text-align: left;">PyTorch Geometric (Fey et Lenssen, 2019)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="à-retenir" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="à-retenir"><span class="header-section-number">6.8</span> À retenir</h2>
+<ul>
+<li>Un modèle d’apprentissage appliqué à des données spatiales reste soumis à la dépendance spatiale : il faut <strong>l’évaluer</strong>, <strong>tester ses résidus</strong> et <strong>savoir où il est valable</strong>.</li>
+<li>La <strong>validation croisée aléatoire est optimiste</strong> dès que l’on prédit loin des données d’apprentissage ; la validation par blocs l’est moins, mais peut être pessimiste. Le schéma de validation doit <strong>imiter l’usage</strong>.</li>
+<li>Ajouter les coordonnées améliore la prédiction <strong>sur place</strong> mais n’explique rien et ne se transpose pas.</li>
+<li>La matrice <span class="math inline">\(W\)</span> du chapitre 4 réapparaît partout : variables décalées, régionalisation, réseaux sur graphes.</li>
+</ul>
+</section>
+<section id="sec-c6-quiz" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="sec-c6-quiz"><span class="header-section-number">6.9</span> Testez-vous</h2>
+<ol type="1">
+<li>Pourquoi la validation croisée aléatoire est-elle optimiste sur des données autocorrélées ? Reliez votre réponse à la distance au plus proche point d’apprentissage.</li>
+<li><strong>Vrai ou faux ?</strong> Un R² hors échantillon est toujours compris entre 0 et 1.</li>
+<li>Un modèle a un R² de 0,9 en validation aléatoire et de 0,2 en validation par région. On veut l’utiliser pour combler quelques arrondissements manquants, dispersés dans un pays bien couvert. Quel chiffre est le plus pertinent ? Et pour prédire un pays voisin sans données ?</li>
+<li>Montrer qu’avec <span class="math inline">\(\tilde A = A + I_n\)</span> et <span class="math inline">\(\tilde D\)</span> la matrice des degrés de <span class="math inline">\(\tilde A\)</span>, la <span class="math inline">\(i\)</span>-ième ligne de <span class="math inline">\(\tilde D^{-1}\tilde A \, x\)</span> est la moyenne de <span class="math inline">\(x\)</span> sur <span class="math inline">\(i\)</span> et ses voisins.</li>
+<li>Après une forêt aléatoire, l’indice de Moran des résidus hors échantillon vaut 0,55 avec <span class="math inline">\(p &lt; 0{,}001\)</span>. Citez deux conséquences pratiques et deux remèdes.</li>
+<li>Les coordonnées sont les variables les plus importantes d’un modèle. Qu’en concluez-vous, et que n’en concluez-vous pas ?</li>
+<li>Pourquoi une régionalisation explique-t-elle toujours une part de l’inertie inférieure ou égale à celle d’une classification optimale sans contrainte avec le même nombre de classes ?</li>
+</ol>
+</section>
+<section id="sec-c6-rep" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="sec-c6-rep"><span class="header-section-number">6.10</span> Réponses</h2>
+<ol type="1">
+<li>Les voisins d’une unité de test, très semblables à elle, sont presque tous dans l’échantillon d’apprentissage : le modèle « interpole » sur de courtes distances (ici 25 km en médiane). En usage réel loin des données, cette information n’existe pas.</li>
+<li>Faux : <span class="math inline">\(R^2 = 1 - \sum (y_i - \hat y_i)^2 / \sum (y_i - \bar y)^2\)</span> est négatif dès que les prédictions font pire que la moyenne ; voir la régression linéaire validée par région.</li>
+<li>Pour combler des trous dispersés dans une zone couverte, la validation aléatoire (ou par petits blocs) imite l’usage ; pour un pays voisin, la validation par région, voire par pays, est plus honnête, et 0,2 indique un modèle peu transposable.</li>
+<li><span class="math inline">\((\tilde A x)_i = x_i + \sum_{j \in V(i)} x_j\)</span> et <span class="math inline">\(\tilde D_{ii} = 1 + c_i\)</span>, d’où <span class="math inline">\((\tilde D^{-1}\tilde A x)_i = (x_i + \sum_{j \in V(i)} x_j)/(1 + c_i)\)</span>.</li>
+<li>Conséquences : erreurs de même signe groupées (biais local), intervalles de prédiction trop étroits. Remèdes : ajouter des covariables spatialement structurées ou des variables décalées ; modéliser l’erreur (krigeage des résidus, RF-GLS).</li>
+<li>La valeur dépend du lieu, donc des facteurs spatialement structurés manquent ; on n’en conclut ni un effet « causal » de la position, ni la validité du modèle ailleurs.</li>
+<li>Toute partition contrainte est une partition admissible du problème sans contrainte ; l’optimum sans contrainte est donc au moins aussi bon (k-means n’atteint pas toujours cet optimum, mais il le vise).</li>
+</ol>
+</section>
+<section id="sec-c6-biblio" class="level2" data-number="6.11">
+<h2 data-number="6.11" class="anchored" data-anchor-id="sec-c6-biblio"><span class="header-section-number">6.11</span> Bibliographie commentée</h2>
+<p><strong>Pour commencer</strong></p>
+<ul>
+<li><strong>Nikparvar, B. et Thill, J.-C. (2021).</strong> Machine learning of spatial data. <em>ISPRS International Journal of Geo-Information</em>, 10(9), 600. <a href="https://doi.org/10.3390/ijgi10090600">doi:10.3390/ijgi10090600</a>. Accès libre. Panorama clair des façons de traiter autocorrélation, hétérogénéité et échelle en apprentissage automatique.</li>
+<li><strong>Pebesma, E. et Bivand, R. (2023).</strong> <em>Spatial Data Science: With Applications in R</em>. CRC Press. Version en ligne gratuite : <a href="https://r-spatial.org/book/" class="uri">https://r-spatial.org/book/</a>. La référence R du domaine, par les auteurs de <code>sf</code> et <code>spdep</code>.</li>
+</ul>
+<p><strong>Évaluer un modèle spatial</strong></p>
+<ul>
+<li><strong>Roberts, D. R. et al.&nbsp;(2017).</strong> Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. <em>Ecography</em>, 40(8), 913-929. <a href="https://doi.org/10.1111/ecog.02881">doi:10.1111/ecog.02881</a>. Pourquoi et comment construire des plis par blocs.</li>
+<li><strong>Ploton, P. et al.&nbsp;(2020).</strong> Spatial validation reveals poor predictive performance of large-scale ecological mapping models. <em>Nature Communications</em>, 11, 4540. <a href="https://doi.org/10.1038/s41467-020-18321-y">doi:10.1038/s41467-020-18321-y</a>. Accès libre. Un cas d’école : la validation aléatoire masque l’échec d’une carte de biomasse.</li>
+<li><strong>Wadoux, A. M. J.-C., Heuvelink, G. B. M., de Bruin, S. et Brus, D. J. (2021).</strong> Spatial cross-validation is not the right way to evaluate map accuracy. <em>Ecological Modelling</em>, 457, 109692. <a href="https://doi.org/10.1016/j.ecolmodel.2021.109692">doi:10.1016/j.ecolmodel.2021.109692</a>. Le contrepoint : pour évaluer une carte, un échantillon probabiliste.</li>
+<li><strong>Meyer, H. et Pebesma, E. (2021).</strong> Predicting into unknown space? Estimating the area of applicability of spatial prediction models. <em>Methods in Ecology and Evolution</em>, 12(9), 1620-1633. <a href="https://doi.org/10.1111/2041-210X.13650">doi:10.1111/2041-210X.13650</a>. Accès libre. L’aire d’applicabilité, implémentée dans le paquet R <code>CAST</code>.</li>
+</ul>
+<p><strong>Introduire l’espace dans les modèles</strong></p>
+<ul>
+<li><strong>Hengl, T. et al.&nbsp;(2018).</strong> Random forest as a generic framework for predictive modeling of spatial and spatio-temporal variables. <em>PeerJ</em>, 6, e5518. <a href="https://doi.org/10.7717/peerj.5518">doi:10.7717/peerj.5518</a>. Accès libre. Forêts aléatoires et distances aux observations comme alternative au krigeage.</li>
+<li><strong>Georganos, S. et al.&nbsp;(2021).</strong> Geographical random forests. <em>Geocarto International</em>, 36(2), 121-136. <a href="https://doi.org/10.1080/10106049.2019.1595177">doi:10.1080/10106049.2019.1595177</a>. Forêts locales ; cas de la densité de population à Dakar.</li>
+<li><strong>Saha, A., Basu, S. et Datta, A. (2023).</strong> Random forests for spatially dependent data. <em>Journal of the American Statistical Association</em>, 118(541), 665-683. <a href="https://doi.org/10.1080/01621459.2021.1950003">doi:10.1080/01621459.2021.1950003</a>. Version libre : arXiv:2007.15421. Le point de vue du statisticien : une forêt aléatoire avec erreurs corrélées (RF-GLS).</li>
+<li><strong>Li, Z. (2022).</strong> Extracting spatial effects from machine learning model using local interpretation method: an example of SHAP and XGBoost. <em>Computers, Environment and Urban Systems</em>, 96, 101845. <a href="https://doi.org/10.1016/j.compenvurbsys.2022.101845">doi:10.1016/j.compenvurbsys.2022.101845</a>. Accès libre. Lire des effets locaux avec les valeurs SHAP, comparés à la régression géographiquement pondérée.</li>
+</ul>
+<p><strong>Réseaux de neurones et encodages de position</strong></p>
+<ul>
+<li><strong>Kipf, T. N. et Welling, M. (2017).</strong> Semi-supervised classification with graph convolutional networks. <em>ICLR 2017</em>. <a href="https://arxiv.org/abs/1609.02907">arXiv:1609.02907</a>. L’article fondateur de la convolution sur graphe (<a href="#eq-c6-gcn" class="quarto-xref">équation&nbsp;<span>6.1</span></a>).</li>
+<li><strong>Klemmer, K., Safir, N. S. et Neill, D. B. (2023).</strong> Positional encoder graph neural networks for geographic data. <em>AISTATS 2023</em>, PMLR 206, 1379-1389. <a href="https://proceedings.mlr.press/v206/klemmer23a.html" class="uri">https://proceedings.mlr.press/v206/klemmer23a.html</a>. Un réseau sur graphe qui apprend la position et l’autocorrélation locale.</li>
+<li><strong>Mai, G., Janowicz, K., Yan, B., Zhu, R., Cai, L. et Lao, N. (2020).</strong> Multi-scale representation learning for spatial feature distributions using grid cells. <em>ICLR 2020</em>. <a href="https://arxiv.org/abs/2003.00824">arXiv:2003.00824</a>. Space2Vec, encodage multi-échelle des coordonnées.</li>
+<li><strong>Fey, M. et Lenssen, J. E. (2019).</strong> Fast graph representation learning with PyTorch Geometric. <em>ICLR 2019 Workshop RLGM</em>. <a href="https://arxiv.org/abs/1903.02428">arXiv:1903.02428</a>. La bibliothèque Python de référence.</li>
+<li><strong>Liu, P. et Biljecki, F. (2022).</strong> A review of spatially-explicit GeoAI applications in Urban Geography. <em>International Journal of Applied Earth Observation and Geoinformation</em>, 112, 102936. <a href="https://doi.org/10.1016/j.jag.2022.102936">doi:10.1016/j.jag.2022.102936</a>. Accès libre. Revue des applications urbaines.</li>
+</ul>
+<p><strong>Logiciels</strong> : <code>CAST</code> (<a href="https://hannameyer.github.io/CAST/" class="uri">https://hannameyer.github.io/CAST/</a>) et <code>spatialsample</code> (<a href="https://spatialsample.tidymodels.org/" class="uri">https://spatialsample.tidymodels.org/</a>) en R ; scikit-learn (<code>GroupKFold</code>) et PyTorch Geometric (<a href="https://github.com/pyg-team/pytorch_geometric" class="uri">https://github.com/pyg-team/pytorch_geometric</a>) en Python.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch5.html" class="pagination-link" aria-label="Autocorrélation spatiale">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Autocorrélation spatiale</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch7.html" class="pagination-link" aria-label="GeoAI : l'intelligence artificielle appliquée à l'observation de la Terre">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">GeoAI : l’intelligence artificielle appliquée à l’observation de la Terre</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Statistique exploratoire spatiale · ENSAE Pierre Ndiaye · ISEP3</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>CC BY-NC-SA 4.0 · Aboubacar HEMA</p>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
