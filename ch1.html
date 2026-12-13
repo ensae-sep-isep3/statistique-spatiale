@@ -75,10 +75,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-94dce4a34466ecf8d25f18c3db276638.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-7f87c7b6d8bd3745da8673900928659f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-0d4b449f813829e121fd77e56a99dbc4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-7f87c7b6d8bd3745da8673900928659f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -141,9 +145,177 @@ window.Quarto = {
 };
 </script>
 
+<meta property="og:title" content="1&nbsp; Conséquences de l’introduction de l’espace dans l’analyse économique – Statistique exploratoire spatiale">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://ensae-sep-isep3.github.io/statistique-spatiale/ch1_files/figure-html/fig-c1-densite-output-1.png">
+<meta property="og:site_name" content="Statistique exploratoire spatiale">
+<meta property="og:image:height" content="574">
+<meta property="og:image:width" content="783">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -172,6 +344,10 @@ window.Quarto = {
       </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Statistique exploratoire spatiale</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/ensae-sep-isep3/sep-ensae-2027" title="Dépôt de la promotion (étudiants inscrits)" class="quarto-navigation-tool px-1" aria-label="Dépôt de la promotion (étudiants inscrits)"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
+</div>
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -390,6 +566,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
+
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html">Le cours</a></li><li class="breadcrumb-item"><a href="./ch1.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-ch1" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Conséquences de l’introduction de l’espace dans l’analyse économique</span></span></h1>
@@ -409,6 +586,9 @@ window.Quarto = {
 </header>
 
 
+<div class="fiche-chapitre">
+<p><strong>4 h</strong> de cours · <a href="telechargements/20261213_SEP_C1_espace_economie_v02_HEMA.pdf" target="_blank">Diaporama PDF</a> · <a href="./td1.html">TD 1</a> · <a href="./tp.html">TP1</a></p>
+</div>
 <p><strong>Objectifs du chapitre.</strong> Comprendre pourquoi la localisation des observations change à la fois les questions de l’économiste et les outils du statisticien ; distinguer statistique spatiale, économétrie spatiale et géostatistique ; formaliser les données spatiales comme la réalisation d’un processus aléatoire indexé par l’espace ; mesurer ce que coûte, pour l’inférence, l’oubli de la dépendance spatiale et du découpage.</p>
 <p><strong>Lien avec la suite.</strong> Le chapitre 2 décrit et cartographie une variable spatiale ; le chapitre 3 donne les outils géographiques (projections, rasters) ; les chapitres 4 et 5 formalisent le voisinage et mesurent la dépendance que le présent chapitre se contente de mettre en évidence.</p>
 <section id="lespace-en-économie" class="level2" data-number="1.1">
@@ -854,6 +1034,18 @@ Figure&nbsp;1.3: Effet d’échelle : temps d’accès à pied aux soins et pré
 </section>
 <section id="réponses" class="level2" data-number="1.7">
 <h2 data-number="1.7" class="anchored" data-anchor-id="réponses"><span class="header-section-number">1.7</span> Réponses</h2>
+<div class="callout callout-style-default callout-tip callout-titled" title="Afficher les réponses">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Afficher les réponses
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ol type="1">
 <li><strong>Faux.</strong> <span class="math inline">\(\mathbb{E}(\bar Y) = \mu\)</span> par linéarité de l’espérance, quelle que soit la dépendance. C’est la <strong>variance</strong> de <span class="math inline">\(\bar Y\)</span> qui change (<a href="#eq-c1-varmoy" class="quarto-xref">équation&nbsp;<span>1.3</span></a>) et, avec elle, la validité des intervalles de confiance et des tests construits avec <span class="math inline">\(S^2/n\)</span>.</li>
 <li><strong>(b).</strong> Le théorème suppose un espace homogène, des coûts de transport et des préférences localement non saturées. Les réponses (a), (c) et (d) sont, au contraire, des manières d’échapper au théorème.</li>
@@ -867,6 +1059,9 @@ Figure&nbsp;1.3: Effet d’échelle : temps d’accès à pied aux soins et pré
 <li><strong>Vrai</strong> (20,2 % et 20,2 %). Si <span class="math inline">\(p_k\)</span> est la part et <span class="math inline">\(P_k\)</span> la population de l’unité <span class="math inline">\(k\)</span>, <span class="math inline">\(\sum_k P_k p_k / \sum_k P_k\)</span> est le nombre total d’habitants concernés divisé par la population totale, quel que soit le regroupement des unités. La moyenne simple n’a pas cette propriété.</li>
 <li><span class="math inline">\(\rho\)</span> mesure une interaction substantielle : la valeur de <span class="math inline">\(y\)</span> dans une unité dépend de celle de ses voisines (diffusion, concurrence). <span class="math inline">\(\lambda\)</span> mesure la dépendance de facteurs omis : c’est une nuisance. Les MCO sont biaisés (et non convergents) pour le modèle SAR, où <span class="math inline">\(Wy\)</span> est omis et endogène ; pour le modèle SEM, ils restent sans biais mais leurs écarts types sont faux.</li>
 </ol>
+</div>
+</div>
+</div>
 </section>
 <section id="bibliographie-commentée" class="level2" data-number="1.8">
 <h2 data-number="1.8" class="anchored" data-anchor-id="bibliographie-commentée"><span class="header-section-number">1.8</span> Bibliographie commentée</h2>
@@ -886,6 +1081,19 @@ Figure&nbsp;1.3: Effet d’échelle : temps d’accès à pied aux soins et pré
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -957,7 +1165,7 @@ Figure&nbsp;1.3: Effet d’échelle : temps d’accès à pied aux soins et pré
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/ensae-sep-isep3\.github\.io\/statistique-spatiale\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

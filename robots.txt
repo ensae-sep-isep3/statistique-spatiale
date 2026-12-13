@@ -1,0 +1,1 @@
+Sitemap: https://ensae-sep-isep3.github.io/statistique-spatiale/sitemap.xml
