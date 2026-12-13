@@ -1263,7 +1263,7 @@
     "href": "tp.html",
     "title": "Travaux pratiques",
     "section": "",
-    "text": "Projet\nChaque TP se fait en R et en Python (et, pour certains, dans Google Earth Engine) sur les données du Sénégal fournies dans le dépôt de la classe. Les carnets à compléter, les scripts et les données sont dans le dépôt GitHub de la promotion (https://github.com/ensae-sep-isep3/sep-ensae-2027), réservé aux étudiants inscrits. Les TP3, TP5 et TP7 sont rendus et notés ; les TP8 et TP9 se font en autonomie et préparent le projet.\nSujet et grille d’évaluation : PDF. Le projet réunit les outils des cinq chapitres et s’appuie sur l’application interactive du TP9.",
+    "text": "Projet\nChaque TP se fait en R et en Python (et, pour certains, dans Google Earth Engine) sur les données du Sénégal fournies dans le dépôt de la classe. Les carnets à compléter, les scripts et les données sont dans le dépôt GitHub de la promotion (https://github.com/ensae-sep-isep3/sep-ensae-2027), réservé aux étudiants inscrits. Les TP3, TP5 et TP7 sont rendus et notés ; les TP8 et TP9 se font en autonomie et préparent le projet.\nSujet et grille d’évaluation : PDF. Le projet réunit les outils des cinq chapitres et s’appuie sur l’application interactive du TP9.\nLe projet se fait par binôme, sur un des sept thèmes de la page Projets par binôme. Ces thèmes et cette taille de groupe remplacent ceux du sujet PDF ; les livrables, le calendrier et la grille d’évaluation du sujet restent valables.",
     "crumbs": [
       "Pratiquer",
       "Travaux pratiques"
@@ -1278,6 +1278,94 @@
     "crumbs": [
       "Pratiquer",
       "Travaux pratiques"
+    ]
+  },
+  {
+    "objectID": "projets.html",
+    "href": "projets.html",
+    "title": "Projets par binôme : sept thèmes",
+    "section": "",
+    "text": "Alerte précoce sur l’insécurité alimentaire\nLe projet se fait par binôme. Chaque binôme choisit un des sept thèmes ci-dessous, un thème par binôme. Chaque thème part d’un problème que des programmes de financement de l’innovation en Afrique jugent prioritaire (sécurité alimentaire, adaptation au climat, santé, inclusion). Il le traduit en une question de statistique exploratoire spatiale, à traiter avec les outils du cours.\nQuestion. Où se concentrent les anomalies de pluie et de végétation ? Ces concentrations recoupent-elles les zones classées en phase IPC 3 ou plus ?\nProgrammes qui inspirent le thème. L’accélérateur d’innovation du PAM (préparation aux urgences, résilience) ; le programme AI4D (agriculture et sécurité alimentaire) ; l’AESPP, qui cherche des usages de l’observation de la Terre en agriculture.\nDonnées. Pluies CHIRPS, végétation MODIS NDVI, phases IPC de FEWS NET, limites geoBoundaries ADM2.\nMéthodes. Anomalies standardisées par unité ; Moran et LISA par année ; points chauds Gi* ; persistance des points chauds d’une année à l’autre.\nLivrable propre au thème. Une série de cartes de points chauds et un tableau de concordance entre ces points et les phases IPC.",
+    "crumbs": [
+      "Pratiquer",
+      "Projets par binôme : sept thèmes"
+    ]
+  },
+  {
+    "objectID": "projets.html#prévoir-les-rendements-agricoles-par-télédétection",
+    "href": "projets.html#prévoir-les-rendements-agricoles-par-télédétection",
+    "title": "Projets par binôme : sept thèmes",
+    "section": "Prévoir les rendements agricoles par télédétection",
+    "text": "Prévoir les rendements agricoles par télédétection\nQuestion. Que vaut une prédiction des rendements par région quand on la valide par blocs spatiaux plutôt qu’au hasard ?\nProgrammes qui inspirent le thème. Le Launchpad AgriTech timbuktoo du PNUD, le défi AYuTe de Heifer, le West Africa Agri-Food Challenge.\nDonnées. Rendements infranationaux (HarvestStat Africa si le pays y figure, sinon FAOSTAT au niveau national pour situer les ordres de grandeur) ; indices de végétation ou plongements satellitaires ; CHIRPS.\nMéthodes. Forêt aléatoire ; validation croisée aléatoire comparée à une validation par groupes de régions (chapitre 6) ; Moran des résidus.\nLivrable propre au thème. Le tableau des R² selon le type de validation et la carte des résidus.\nPoint d’attention. Les séries de rendements sont courtes et parfois lacunaires. Le binôme vérifie la couverture avant de s’engager et documente les unités manquantes.",
+    "crumbs": [
+      "Pratiquer",
+      "Projets par binôme : sept thèmes"
+    ]
+  },
+  {
+    "objectID": "projets.html#chaleur-inondations-et-santé-des-enfants",
+    "href": "projets.html#chaleur-inondations-et-santé-des-enfants",
+    "title": "Projets par binôme : sept thèmes",
+    "section": "Chaleur, inondations et santé des enfants",
+    "text": "Chaleur, inondations et santé des enfants\nQuestion. Quelle part des enfants de moins de cinq ans vit à la fois dans une zone exposée à la chaleur ou aux inondations et loin d’un centre de santé ?\nProgramme qui inspire le thème. L’appel « climat et santé » du fonds d’investissement de l’UNICEF : cartographie des aléas et scores de vulnérabilité des structures de santé.\nDonnées. Températures ERA5-Land, surfaces en eau du JRC, établissements de healthsites.io, temps d’accès aux soins, population par âge WorldPop.\nMéthodes. Statistiques zonales ; indice composite d’exposition et d’accès ; Moran et LISA bivarié entre exposition et accès.\nLivrable propre au thème. Une carte de vulnérabilité et un test de sensibilité aux poids de l’indice : les unités prioritaires changent-elles quand les poids changent ?",
+    "crumbs": [
+      "Pratiquer",
+      "Projets par binôme : sept thèmes"
+    ]
+  },
+  {
+    "objectID": "projets.html#accès-aux-marchés-et-prix-alimentaires",
+    "href": "projets.html#accès-aux-marchés-et-prix-alimentaires",
+    "title": "Projets par binôme : sept thèmes",
+    "section": "Accès aux marchés et prix alimentaires",
+    "text": "Accès aux marchés et prix alimentaires\nQuestion. Les prix des céréales sont-ils autocorrélés dans l’espace ? L’éloignement des routes est-il associé aux écarts de prix ?\nProgrammes qui inspirent le thème. L’accélérateur du PAM (chaîne d’approvisionnement, petits exploitants) ; I&P Accélération FARM ; le Global AgriInno Challenge de la FAO (meilleure production).\nDonnées. Prix du PAM publiés sur HDX, avec les coordonnées des marchés ; routes OpenStreetMap ; surface de friction du Malaria Atlas Project.\nMéthodes. Matrices W par distance et par k plus proches voisins (chapitre 4) ; Moran et corrélogramme des prix ; régression des prix sur le temps d’accès et Moran de ses résidus.\nLivrable propre au thème. Des cartes des prix par marché et une comparaison des conclusions selon la matrice W retenue.",
+    "crumbs": [
+      "Pratiquer",
+      "Projets par binôme : sept thèmes"
+    ]
+  },
+  {
+    "objectID": "projets.html#couverture-mobile-et-inclusion-financière",
+    "href": "projets.html#couverture-mobile-et-inclusion-financière",
+    "title": "Projets par binôme : sept thèmes",
+    "section": "Couverture mobile et inclusion financière",
+    "text": "Couverture mobile et inclusion financière\nQuestion. Les écarts d’usage du mobile money entre régions suivent-ils la couverture du réseau et la densité de population ?\nProgrammes qui inspirent le thème. Le GSMA Innovation Fund (guichet « IA et santé financière ») ; le Prix Orange de l’Entrepreneur Social (POESAM).\nDonnées. Antennes OpenCelliD ; indicateurs régionaux de la DHS ; population WorldPop.\nMéthodes. Régression globale et Moran de ses résidus ; pour aller plus loin, un modèle local (chapitre 6) dont les coefficients sont cartographiés.\nLivrable propre au thème. La carte des résidus et, le cas échéant, celle des coefficients locaux.\nPoint d’attention. Certaines données DHS demandent une inscription gratuite. Les antennes OpenCelliD sont collectées par des contributeurs : leur densité dépend aussi de l’activité de ces contributeurs.",
+    "crumbs": [
+      "Pratiquer",
+      "Projets par binôme : sept thèmes"
+    ]
+  },
+  {
+    "objectID": "projets.html#zones-agro-climatiques-homogènes",
+    "href": "projets.html#zones-agro-climatiques-homogènes",
+    "title": "Projets par binôme : sept thèmes",
+    "section": "Zones agro-climatiques homogènes",
+    "text": "Zones agro-climatiques homogènes\nQuestion. Quels blocs contigus et homogènes obtient-on à partir du climat, des sols et des plongements satellitaires ? Que perd-on en imposant la contiguïté ?\nProgrammes qui inspirent le thème. L’AESPP (données Copernicus et observation de la Terre) ; le défi YouthADAPT (adaptation) ; AI4D (climat et agriculture).\nDonnées. CHIRPS ; SoilGrids ; plongements satellitaires annuels.\nMéthodes. k-means comparé à une classification de Ward sous contrainte de contiguïté (chapitre 6) ; classification des plongements (chapitre 7).\nLivrable propre au thème. Une carte de régionalisation, la part d’inertie expliquée pour chaque méthode et une description des zones obtenues.",
+    "crumbs": [
+      "Pratiquer",
+      "Projets par binôme : sept thèmes"
+    ]
+  },
+  {
+    "objectID": "projets.html#inégalités-spatiales-de-genre-dans-léducation",
+    "href": "projets.html#inégalités-spatiales-de-genre-dans-léducation",
+    "title": "Projets par binôme : sept thèmes",
+    "section": "Inégalités spatiales de genre dans l’éducation",
+    "text": "Inégalités spatiales de genre dans l’éducation\nQuestion. Où se trouvent les poches de faible scolarisation des filles ? Coïncident-elles avec un éloignement des écoles ?\nProgrammes qui inspirent le thème. AI4D (réduction des inégalités) ; CAP Innovation de l’OIF (éducation et compétences) ; la Cartier Women’s Initiative ; le défi YouthADAPT, qui vise la moitié d’entreprises dirigées par des femmes.\nDonnées. Indicateurs et surfaces modélisées de la DHS ; écoles OpenStreetMap ; population WorldPop.\nMéthodes. LISA et Gi* ; distance moyenne aux écoles par unité ; sensibilité des clusters au choix de la matrice W.\nLivrable propre au thème. Une carte des clusters et un tableau qui montre comment ils changent avec W.\nPoint d’attention. Les surfaces DHS sont des estimations modélisées, avec leur propre incertitude (chapitre 3) : le binôme la rapporte.",
+    "crumbs": [
+      "Pratiquer",
+      "Projets par binôme : sept thèmes"
+    ]
+  },
+  {
+    "objectID": "projets.html#les-programmes-cités",
+    "href": "projets.html#les-programmes-cités",
+    "title": "Projets par binôme : sept thèmes",
+    "section": "Les programmes cités",
+    "text": "Les programmes cités\nCes programmes ont servi à repérer des problèmes jugés prioritaires. Les citer ne vaut pas recommandation, et leurs dates et conditions changent : consultez leurs pages officielles.\n\nAccélérateur d’innovation du PAM\nAI4D Innovation Scaling Challenge\nAfrica-EU Space Partnership Programme (AESPP)\nPNUD, Launchpad AgriTech timbuktoo\nHeifer, défi AYuTe Sénégal\nWest Africa Agri-Food Challenge\nUNICEF, appel climat et santé 2026\nI&P Accélération FARM\nFAO, Global AgriInno Challenge 2026\nGSMA Innovation Fund\nPrix Orange de l’Entrepreneur Social (POESAM)\nDéfi YouthADAPT\nOIF, CAP Innovation\nCartier Women’s Initiative",
+    "crumbs": [
+      "Pratiquer",
+      "Projets par binôme : sept thèmes"
     ]
   },
   {
