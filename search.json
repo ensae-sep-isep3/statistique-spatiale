@@ -1263,7 +1263,7 @@
     "href": "tp.html",
     "title": "Travaux pratiques",
     "section": "",
-    "text": "Projet\nChaque TP se fait en R et en Python (et, pour certains, dans Google Earth Engine) sur les données du Sénégal fournies dans le dépôt de la classe. Les carnets à compléter, les scripts et les données sont dans le dépôt GitHub de la promotion (https://github.com/ensae-sep-isep3/sep-ensae-2027), réservé aux étudiants inscrits. Les TP3, TP5 et TP7 sont rendus et notés ; les TP8 et TP9 se font en autonomie et préparent le projet.\nSujet et grille d’évaluation : PDF. Le projet réunit les outils des cinq chapitres et s’appuie sur l’application interactive du TP9.\nLe projet se fait par binôme, sur un des sept thèmes de la page Projets par binôme. Ces thèmes et cette taille de groupe remplacent ceux du sujet PDF ; les livrables, le calendrier et la grille d’évaluation du sujet restent valables.",
+    "text": "Projet\nChaque TP se fait en R et en Python (et, pour certains, dans Google Earth Engine) sur les données du Sénégal fournies dans le dépôt de la classe. Les carnets à compléter, les scripts et les données sont dans le dépôt GitHub de la promotion (https://github.com/ensae-sep-isep3/sep-ensae-2027), réservé aux étudiants inscrits. Les TP3, TP5 et TP7 sont rendus et notés ; les TP8 et TP9 se font en autonomie et préparent le projet.\nSujet et grille d’évaluation : PDF. Le projet réunit les outils des cinq chapitres et s’appuie sur l’application interactive du TP9.\nLe projet se fait par binôme, sur un des sept thèmes du sujet (version 2). La page Projets par binôme détaille les données et les méthodes de chaque thème.",
     "crumbs": [
       "Pratiquer",
       "Travaux pratiques"
